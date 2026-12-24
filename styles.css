@@ -1111,6 +1111,43 @@ body.locked {
   object-fit: cover;
 }
 
+/* SECTION 5: HAPPY MARRIED LIFE WISH */
+.wish-section {
+  padding: 20px 18px 46px;
+}
+
+.wish-card {
+  text-align: center;
+  padding: 34px 22px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #ffffff 0%, #eaf4fa 55%, #dcebf6 100%);
+  border: 2px solid rgba(201, 162, 89, 0.55);
+  box-shadow: var(--shadow-soft);
+}
+
+.wish-script {
+  font-size: clamp(2.1rem, 8vw, 2.75rem);
+  background: linear-gradient(135deg, #6e4f1b, #c9a259, #7d591d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.wish-gu {
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ice-900);
+  line-height: 1.65;
+}
+
+.wish-sub {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 /* SECTION 6: FOOTER */
 .invite-footer {
   text-align: center;
