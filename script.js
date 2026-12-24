@@ -371,7 +371,7 @@
   const toastMsg = document.getElementById('toast-msg');
 
   whatsappBtn.addEventListener('click', () => {
-    const msg = `॥ શ્રી ગણેશાય નમઃ ॥\nશુભ વિવાહ: બિપીન & ભાવના\nતારીખ: ૧૧ ફેબ્રુઆરી ૨૦૨૭, ગુરુવાર\nઅમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.\n${window.location.href}`;
+    const msg = `॥ જય ભીમ ॥\nશુભ વિવાહ: બિપીન & ભાવના\nતારીખ: ૧૧ ફેબ્રુઆરી ૨૦૨૭, ગુરુવાર\nઅમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.\n${window.location.href}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
 
