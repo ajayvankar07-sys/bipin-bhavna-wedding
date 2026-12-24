@@ -59,79 +59,178 @@
 
     <!-- Interactive Corset / Lace-up Satin Ribbon -->
     <button id="ribbon-trigger" class="ribbon-trigger" type="button" aria-label="રિબન ખોલવા અહીં ટચ કરો">
-      <svg id="corset-ribbon-svg" class="corset-ribbon-svg" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
+      <svg id="corset-ribbon-svg" class="corset-ribbon-svg" viewBox="0 0 280 370" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#4e80a3" />
-            <stop offset="30%" stop-color="#8cb8d6" />
-            <stop offset="50%" stop-color="#b5d6ec" />
-            <stop offset="75%" stop-color="#6e9fc0" />
-            <stop offset="100%" stop-color="#3f6e8f" />
+          <!-- Deep realistic satin silk shading -->
+          <linearGradient id="satinH" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#214661" />
+            <stop offset="18%" stop-color="#4e84a9" />
+            <stop offset="36%" stop-color="#b7dbf2" />
+            <stop offset="48%" stop-color="#f2faff" />
+            <stop offset="60%" stop-color="#87b6d6" />
+            <stop offset="82%" stop-color="#3c6e91" />
+            <stop offset="100%" stop-color="#1c3c52" />
           </linearGradient>
-          <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f6e3b5" />
-            <stop offset="50%" stop-color="#c9a259" />
-            <stop offset="100%" stop-color="#8e6c2f" />
+          <linearGradient id="satinV" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1c3c52" />
+            <stop offset="22%" stop-color="#4b81a6" />
+            <stop offset="44%" stop-color="#c4e2f5" />
+            <stop offset="52%" stop-color="#f7fcff" />
+            <stop offset="66%" stop-color="#6fa2c5" />
+            <stop offset="88%" stop-color="#2f5e80" />
+            <stop offset="100%" stop-color="#19354a" />
           </linearGradient>
-          <filter id="ribbonShadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b3c53" flood-opacity="0.32"/>
+          <radialGradient id="satinLoopL" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#f2faff" />
+            <stop offset="28%" stop-color="#a8d1ec" />
+            <stop offset="58%" stop-color="#4b80a6" />
+            <stop offset="88%" stop-color="#234a66" />
+            <stop offset="100%" stop-color="#163044" />
+          </radialGradient>
+          <radialGradient id="satinLoopR" cx="62%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#f2faff" />
+            <stop offset="28%" stop-color="#a8d1ec" />
+            <stop offset="58%" stop-color="#4b80a6" />
+            <stop offset="88%" stop-color="#234a66" />
+            <stop offset="100%" stop-color="#163044" />
+          </radialGradient>
+          <radialGradient id="satinKnot" cx="42%" cy="34%" r="62%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="30%" stop-color="#b4d9f1" />
+            <stop offset="68%" stop-color="#477ca2" />
+            <stop offset="100%" stop-color="#1d3d54" />
+          </radialGradient>
+          <!-- Realistic antique brass/gold ring -->
+          <radialGradient id="goldEyelet" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff4d1" />
+            <stop offset="32%" stop-color="#d8b36a" />
+            <stop offset="70%" stop-color="#8b6729" />
+            <stop offset="100%" stop-color="#4d3611" />
+          </radialGradient>
+          <!-- Realistic glossy pearl -->
+          <radialGradient id="pearlGrad" cx="32%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="40%" stop-color="#f8f2e6" />
+            <stop offset="78%" stop-color="#d8ceb9" />
+            <stop offset="100%" stop-color="#9e927c" />
+          </radialGradient>
+          <radialGradient id="iceGem" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="30%" stop-color="#b8def5" />
+            <stop offset="72%" stop-color="#4f8ab3" />
+            <stop offset="100%" stop-color="#1e4460" />
+          </radialGradient>
+          <filter id="deepShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f2433" flood-opacity="0.46"/>
+          </filter>
+          <filter id="softCast" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0e2230" flood-opacity="0.38"/>
           </filter>
         </defs>
 
-        <!-- Metallic Eyelets (3 pairs) -->
-        <g class="eyelets">
-          <circle cx="82" cy="36" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
-          <circle cx="82" cy="36" r="3" fill="#2c5069"/>
-          <circle cx="178" cy="36" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
-          <circle cx="178" cy="36" r="3" fill="#2c5069"/>
+        <!-- Realistic Recessed Metallic Eyelets (3 pairs) -->
+        <g class="eyelets" filter="url(#softCast)">
+          <circle cx="84" cy="36" r="9.5" fill="url(#goldEyelet)"/>
+          <circle cx="84" cy="36" r="5" fill="#172f42"/>
+          <circle cx="84" cy="36" r="3.6" fill="#091520"/>
+          <circle cx="196" cy="36" r="9.5" fill="url(#goldEyelet)"/>
+          <circle cx="196" cy="36" r="5" fill="#172f42"/>
+          <circle cx="196" cy="36" r="3.6" fill="#091520"/>
 
-          <circle cx="88" cy="96" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
-          <circle cx="88" cy="96" r="3" fill="#2c5069"/>
-          <circle cx="172" cy="96" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
-          <circle cx="172" cy="96" r="3" fill="#2c5069"/>
+          <circle cx="92" cy="100" r="9.5" fill="url(#goldEyelet)"/>
+          <circle cx="92" cy="100" r="5" fill="#172f42"/>
+          <circle cx="92" cy="100" r="3.6" fill="#091520"/>
+          <circle cx="188" cy="100" r="9.5" fill="url(#goldEyelet)"/>
+          <circle cx="188" cy="100" r="5" fill="#172f42"/>
+          <circle cx="188" cy="100" r="3.6" fill="#091520"/>
 
-          <circle cx="96" cy="156" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
-          <circle cx="96" cy="156" r="3" fill="#2c5069"/>
-          <circle cx="164" cy="156" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
-          <circle cx="164" cy="156" r="3" fill="#2c5069"/>
+          <circle cx="102" cy="164" r="9.5" fill="url(#goldEyelet)"/>
+          <circle cx="102" cy="164" r="5" fill="#172f42"/>
+          <circle cx="102" cy="164" r="3.6" fill="#091520"/>
+          <circle cx="178" cy="164" r="9.5" fill="url(#goldEyelet)"/>
+          <circle cx="178" cy="164" r="5" fill="#172f42"/>
+          <circle cx="178" cy="164" r="3.6" fill="#091520"/>
         </g>
 
-        <!-- Criss-cross Lace Strands -->
-        <g class="lace-strands" filter="url(#ribbonShadow)">
-          <path class="lace-strand s1" d="M82 36 Q130 62 172 96" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path class="lace-strand s2" d="M178 36 Q130 62 88 96" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path class="lace-strand s3" d="M88 96 Q130 124 164 156" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path class="lace-strand s4" d="M172 96 Q130 124 96 156" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
-          <path class="lace-strand s5" d="M96 156 Q116 178 130 190" stroke="url(#ribbonGrad)" stroke-width="10" stroke-linecap="round" fill="none"/>
-          <path class="lace-strand s6" d="M164 156 Q144 178 130 190" stroke="url(#ribbonGrad)" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- Realistic Flat Satin Criss-Cross Strands with Edge Creases -->
+        <g class="lace-strands" filter="url(#deepShadow)">
+          <g class="lace-strand s1">
+            <path d="M84 36 C118 58, 152 76, 188 100" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <path d="M84 34 C118 56, 152 74, 188 98" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="lace-strand s2">
+            <path d="M196 36 C162 58, 128 76, 92 100" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <path d="M196 34 C162 56, 128 74, 92 98" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="lace-strand s3">
+            <path d="M92 100 C122 124, 150 142, 178 164" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <path d="M92 98 C122 122, 150 140, 178 162" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="lace-strand s4">
+            <path d="M188 100 C158 124, 130 142, 102 164" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
+            <path d="M188 98 C158 122, 130 140, 102 162" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="lace-strand s5">
+            <path d="M102 164 C118 182, 130 194, 140 202" stroke="url(#satinV)" stroke-width="12" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="lace-strand s6">
+            <path d="M178 164 C162 182, 150 194, 140 202" stroke="url(#satinV)" stroke-width="12" stroke-linecap="round" fill="none"/>
+          </g>
         </g>
 
-        <!-- Center Bow + Hanging Latkan Tassel -->
-        <g class="ribbon-bow-group" filter="url(#ribbonShadow)">
-          <!-- Tails -->
-          <path d="M126 196 C112 228, 92 256, 78 272 L96 270 C108 250, 120 226, 130 202 Z" fill="url(#ribbonGrad)"/>
-          <path d="M134 196 C148 228, 168 256, 182 272 L164 270 C152 250, 140 226, 130 202 Z" fill="url(#ribbonGrad)"/>
-          <!-- Bow Loops -->
-          <path d="M130 192 C98 164, 52 178, 62 214 C70 240, 108 218, 130 198 Z" fill="url(#ribbonGrad)" stroke="#dff0fa" stroke-width="1"/>
-          <path d="M130 192 C162 164, 208 178, 198 214 C190 240, 152 218, 130 198 Z" fill="url(#ribbonGrad)" stroke="#dff0fa" stroke-width="1"/>
-          <!-- Knot -->
-          <ellipse cx="130" cy="195" rx="14" ry="12" fill="url(#ribbonGrad)" stroke="#eaf5fc" stroke-width="1.2"/>
-          <!-- Gold hanging latkan tassel -->
+        <!-- Realistic Folded Satin Bow + Bridal Pearl & Kundan Latkan Tassel -->
+        <g class="ribbon-bow-group" filter="url(#deepShadow)">
+          <!-- Flowing satin tails with slight curl and highlight -->
+          <path d="M134 212 C118 248, 96 280, 76 302 L98 296 C112 272, 126 244, 138 218 Z" fill="url(#satinV)"/>
+          <path d="M135 216 C120 248, 100 278, 84 298" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="none"/>
+          <path d="M146 212 C162 248, 184 280, 204 302 L182 296 C168 272, 154 244, 142 218 Z" fill="url(#satinV)"/>
+          <path d="M145 216 C160 248, 180 278, 196 298" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="none"/>
+
+          <!-- Inner dark hollow depth inside bow loops -->
+          <path d="M136 204 C98 176, 58 190, 70 222 C78 240, 108 226, 136 210 Z" fill="#17344a" opacity="0.55"/>
+          <path d="M144 204 C182 176, 222 190, 210 222 C202 240, 172 226, 144 210 Z" fill="#17344a" opacity="0.55"/>
+
+          <!-- Left & Right Satin Bow Loops with natural creases -->
+          <path d="M138 202 C100 162, 42 178, 56 224 C66 254, 110 228, 138 208 Z" fill="url(#satinLoopL)"/>
+          <path d="M126 204 C96 184, 68 194, 64 214" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M130 207 C98 206, 76 218, 66 228" stroke="rgba(22,52,74,0.32)" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+          <path d="M142 202 C180 162, 238 178, 224 224 C214 254, 170 228, 142 208 Z" fill="url(#satinLoopR)"/>
+          <path d="M154 204 C184 184, 212 194, 216 214" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M150 207 C182 206, 204 218, 214 228" stroke="rgba(22,52,74,0.32)" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+          <!-- Realistic gathered center knot -->
+          <rect x="123" y="191" width="34" height="28" rx="11" fill="url(#satinKnot)"/>
+          <path d="M129 197 Q140 202 151 197" stroke="rgba(22,52,74,0.28)" stroke-width="1.4" fill="none"/>
+          <path d="M128 210 Q140 215 152 210" stroke="rgba(22,52,74,0.32)" stroke-width="1.4" fill="none"/>
+
+          <!-- Bridal Gold & Pearl Latkan Tassel -->
           <g class="latkan">
-            <line x1="130" y1="206" x2="130" y2="232" stroke="url(#goldRing)" stroke-width="2.5"/>
-            <circle cx="130" cy="234" r="5" fill="#fff7e6" stroke="#c9a259" stroke-width="1.4"/>
-            <path d="M114 256 Q130 232 146 256 Z" fill="url(#goldRing)" stroke="#fff7e6" stroke-width="1"/>
-            <!-- Pearl drops -->
-            <line x1="118" y1="256" x2="114" y2="294" stroke="#c9a259" stroke-width="1.2"/>
-            <line x1="124" y1="256" x2="122" y2="304" stroke="#c9a259" stroke-width="1.2"/>
-            <line x1="130" y1="256" x2="130" y2="312" stroke="#c9a259" stroke-width="1.2"/>
-            <line x1="136" y1="256" x2="138" y2="304" stroke="#c9a259" stroke-width="1.2"/>
-            <line x1="142" y1="256" x2="146" y2="294" stroke="#c9a259" stroke-width="1.2"/>
-            <circle cx="114" cy="296" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
-            <circle cx="122" cy="306" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
-            <circle cx="130" cy="314" r="4" fill="#8cb8d6" stroke="#c9a259" stroke-width="1"/>
-            <circle cx="138" cy="306" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
-            <circle cx="146" cy="296" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
+            <line x1="140" y1="219" x2="140" y2="246" stroke="url(#goldEyelet)" stroke-width="3"/>
+            <circle cx="140" cy="249" r="6.5" fill="url(#pearlGrad)"/>
+            <!-- Beaded cap -->
+            <path d="M120 278 Q140 246 160 278 Z" fill="url(#goldEyelet)"/>
+            <path d="M124 275 Q140 253 156 275" stroke="rgba(255,244,209,0.55)" stroke-width="1.5" fill="none"/>
+            <!-- Pearl strands + gemstone center drop -->
+            <g stroke="#b69045" stroke-width="1.15">
+              <line x1="124" y1="278" x2="119" y2="322"/>
+              <line x1="132" y1="278" x2="130" y2="336"/>
+              <line x1="140" y1="278" x2="140" y2="346"/>
+              <line x1="148" y1="278" x2="150" y2="336"/>
+              <line x1="156" y1="278" x2="161" y2="322"/>
+            </g>
+            <!-- Mini pearls midway -->
+            <circle cx="122" cy="298" r="2.6" fill="url(#pearlGrad)"/>
+            <circle cx="131" cy="306" r="2.6" fill="url(#pearlGrad)"/>
+            <circle cx="140" cy="312" r="2.8" fill="url(#pearlGrad)"/>
+            <circle cx="149" cy="306" r="2.6" fill="url(#pearlGrad)"/>
+            <circle cx="158" cy="298" r="2.6" fill="url(#pearlGrad)"/>
+            <!-- Bottom pearls & crystal drop -->
+            <circle cx="119" cy="324" r="4.2" fill="url(#pearlGrad)"/>
+            <circle cx="130" cy="338" r="4.4" fill="url(#pearlGrad)"/>
+            <circle cx="140" cy="350" r="6" fill="url(#iceGem)" stroke="#e4c37b" stroke-width="1.2"/>
+            <circle cx="150" cy="338" r="4.4" fill="url(#pearlGrad)"/>
+            <circle cx="161" cy="324" r="4.2" fill="url(#pearlGrad)"/>
           </g>
         </g>
       </svg>
@@ -229,7 +328,7 @@
             </p>
             <div class="panel-village-row" id="panel-village-row">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="panel-village">ગામ / સ્થળ: તમારું ગામ અને સરનામું અહીં ઉમેરાશે</span>
+              <span id="panel-village">ગામ: વ્યાર</span>
             </div>
 
             <!-- Events Schedule under selected person -->
@@ -254,27 +353,51 @@
           <div class="door-panel door-left"></div>
           <div class="door-panel door-right"></div>
           <button type="button" id="door-bow-btn" class="door-bow-btn" aria-label="આમંત્રણ પત્ર ખોલવા રિબન પર ટચ કરો">
-            <svg viewBox="0 0 220 130" width="190" height="112" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 240 144" width="210" height="126" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="bowGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#a5cce5"/>
-                  <stop offset="50%" stop-color="#6093b6"/>
-                  <stop offset="100%" stop-color="#3c6b8b"/>
+                <radialGradient id="doorLoopL" cx="38%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f2faff"/>
+                  <stop offset="28%" stop-color="#a8d1ec"/>
+                  <stop offset="58%" stop-color="#4b80a6"/>
+                  <stop offset="88%" stop-color="#234a66"/>
+                  <stop offset="100%" stop-color="#163044"/>
+                </radialGradient>
+                <radialGradient id="doorLoopR" cx="62%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f2faff"/>
+                  <stop offset="28%" stop-color="#a8d1ec"/>
+                  <stop offset="58%" stop-color="#4b80a6"/>
+                  <stop offset="88%" stop-color="#234a66"/>
+                  <stop offset="100%" stop-color="#163044"/>
+                </radialGradient>
+                <linearGradient id="doorTail" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1c3c52"/>
+                  <stop offset="30%" stop-color="#5d94b8"/>
+                  <stop offset="50%" stop-color="#d5ebf9"/>
+                  <stop offset="72%" stop-color="#4f84a8"/>
+                  <stop offset="100%" stop-color="#183448"/>
                 </linearGradient>
-                <filter id="bowShadow2" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#17384d" flood-opacity="0.35"/>
+                <radialGradient id="doorKnot" cx="42%" cy="34%" r="62%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="32%" stop-color="#b4d9f1"/>
+                  <stop offset="68%" stop-color="#477ca2"/>
+                  <stop offset="100%" stop-color="#1d3d54"/>
+                </radialGradient>
+                <filter id="bowShadow2" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f2433" flood-opacity="0.48"/>
                 </filter>
               </defs>
               <g filter="url(#bowShadow2)">
-                <!-- Tails -->
-                <path d="M104 64 C84 92, 64 112, 48 124 L68 122 C82 106, 98 86, 110 68 Z" fill="url(#bowGrad2)"/>
-                <path d="M116 64 C136 92, 156 112, 172 124 L152 122 C138 106, 122 86, 110 68 Z" fill="url(#bowGrad2)"/>
-                <!-- Left loop -->
-                <path d="M110 56 C70 16, 12 34, 24 72 C34 102, 82 82, 110 64 Z" fill="url(#bowGrad2)" stroke="#e4f2fb" stroke-width="1.2"/>
-                <!-- Right loop -->
-                <path d="M110 56 C150 16, 208 34, 196 72 C186 102, 138 82, 110 64 Z" fill="url(#bowGrad2)" stroke="#e4f2fb" stroke-width="1.2"/>
-                <!-- Center knot -->
-                <ellipse cx="110" cy="60" rx="16" ry="14" fill="url(#bowGrad2)" stroke="#f1f8fd" stroke-width="1.5"/>
+                <path d="M114 70 C90 102, 68 122, 48 138 L72 134 C90 116, 108 92, 120 74 Z" fill="url(#doorTail)"/>
+                <path d="M126 70 C150 102, 172 122, 192 138 L168 134 C150 116, 132 92, 120 74 Z" fill="url(#doorTail)"/>
+                <path d="M116 62 C78 24, 24 38, 36 74 C44 96, 86 82, 116 68 Z" fill="#17344a" opacity="0.5"/>
+                <path d="M124 62 C162 24, 216 38, 204 74 C196 96, 154 82, 124 68 Z" fill="#17344a" opacity="0.5"/>
+                <path d="M118 60 C76 16, 14 34, 26 76 C36 108, 86 88, 118 68 Z" fill="url(#doorLoopL)"/>
+                <path d="M104 62 C72 42, 44 50, 38 70" stroke="rgba(255,255,255,0.52)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <path d="M122 60 C164 16, 226 34, 214 76 C204 108, 154 88, 122 68 Z" fill="url(#doorLoopR)"/>
+                <path d="M136 62 C168 42, 196 50, 202 70" stroke="rgba(255,255,255,0.52)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <rect x="102" y="48" width="36" height="30" rx="12" fill="url(#doorKnot)"/>
+                <path d="M108 55 Q120 60 132 55" stroke="rgba(22,52,74,0.28)" stroke-width="1.4" fill="none"/>
+                <path d="M108 68 Q120 73 132 68" stroke="rgba(22,52,74,0.32)" stroke-width="1.4" fill="none"/>
               </g>
             </svg>
             <span class="door-tap-label">આમંત્રણ ખોલવા ટચ કરો</span>
@@ -295,48 +418,88 @@
         <!-- Ornate Champagne Gold Embroidery Hoop SVG -->
         <svg class="hoop-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="hoopGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f5e1b2"/>
-              <stop offset="45%" stop-color="#c9a259"/>
-              <stop offset="100%" stop-color="#9a7635"/>
+            <linearGradient id="hoopMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b6729"/>
+              <stop offset="18%" stop-color="#f7e7bb"/>
+              <stop offset="35%" stop-color="#b98e40"/>
+              <stop offset="55%" stop-color="#fff2cb"/>
+              <stop offset="78%" stop-color="#9b732d"/>
+              <stop offset="100%" stop-color="#5e4315"/>
             </linearGradient>
+            <radialGradient id="linenInside" cx="45%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#f2f8fc"/>
+              <stop offset="100%" stop-color="#dceaf4"/>
+            </radialGradient>
+            <radialGradient id="roseOuter" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#f7fcff"/>
+              <stop offset="45%" stop-color="#bdd9ec"/>
+              <stop offset="82%" stop-color="#75a3c4"/>
+              <stop offset="100%" stop-color="#487596"/>
+            </radialGradient>
+            <radialGradient id="roseIvory" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#f4ece0"/>
+              <stop offset="88%" stop-color="#d7cab4"/>
+              <stop offset="100%" stop-color="#a8987e"/>
+            </radialGradient>
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c3d9db"/>
+              <stop offset="55%" stop-color="#7f9fa4"/>
+              <stop offset="100%" stop-color="#4d6d73"/>
+            </linearGradient>
+            <filter id="hoopDrop" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#143146" flood-opacity="0.28"/>
+            </filter>
           </defs>
-          <!-- Brass clasp at top -->
-          <rect x="172" y="10" width="16" height="16" rx="2" fill="url(#hoopGold)" stroke="#7c5d26" stroke-width="1"/>
-          <line x1="160" y1="18" x2="200" y2="18" stroke="#7c5d26" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="158" cy="18" r="4" fill="#f5e1b2" stroke="#7c5d26" stroke-width="1"/>
-          <circle cx="202" cy="18" r="4" fill="#f5e1b2" stroke="#7c5d26" stroke-width="1"/>
-          <!-- Outer and inner wooden/gold rings -->
-          <circle cx="180" cy="190" r="154" fill="none" stroke="url(#hoopGold)" stroke-width="10"/>
-          <circle cx="180" cy="190" r="144" fill="#f8fcff" fill-opacity="0.94" stroke="#e4cfa1" stroke-width="1.5"/>
-          <!-- Delicate Ice-Blue Floral Clusters (Top-Left) -->
-          <g transform="translate(64, 86)">
-            <ellipse cx="-18" cy="24" rx="14" ry="7" transform="rotate(-48 -18 24)" fill="#a8c7d4" opacity="0.75"/>
-            <ellipse cx="26" cy="-16" rx="13" ry="6" transform="rotate(-12 26 -16)" fill="#a8c7d4" opacity="0.75"/>
-            <ellipse cx="-4" cy="40" rx="11" ry="5" transform="rotate(-70 -4 40)" fill="#b7d2dc" opacity="0.7"/>
-            <circle cx="0" cy="0" r="19" fill="#d3e6f3" stroke="#99bfd8" stroke-width="1"/>
-            <circle cx="0" cy="0" r="12" fill="#e6f2fa" stroke="#a6c8df" stroke-width="1"/>
-            <circle cx="0" cy="0" r="6" fill="#fff7e6"/>
-            <circle cx="22" cy="6" r="11" fill="#e3f0f8" stroke="#9cc0d9" stroke-width="0.9"/>
-            <circle cx="22" cy="6" r="5" fill="#f3e5c7"/>
-            <circle cx="-12" cy="20" r="10" fill="#dbeaf5" stroke="#98bdd7" stroke-width="0.9"/>
-            <circle cx="-12" cy="20" r="4" fill="#fff"/>
-            <circle cx="16" cy="-18" r="4.5" fill="#fff"/>
-            <circle cx="26" cy="-12" r="3.5" fill="#f7e7c1"/>
-            <circle cx="-20" cy="8" r="3.8" fill="#fff"/>
+          <!-- Realistic brass tightening screw clasp -->
+          <g filter="url(#hoopDrop)">
+            <rect x="171" y="9" width="18" height="19" rx="2.5" fill="url(#hoopMetal)" stroke="#5c4114" stroke-width="0.8"/>
+            <line x1="156" y1="18" x2="204" y2="18" stroke="#6d4f1c" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="154" cy="18" r="4.8" fill="url(#hoopMetal)"/>
+            <circle cx="206" cy="18" r="4.8" fill="url(#hoopMetal)"/>
+            <!-- Bevelled metallic gold hoop ring -->
+            <circle cx="180" cy="190" r="154" fill="none" stroke="url(#hoopMetal)" stroke-width="11"/>
+            <circle cx="180" cy="190" r="158.5" fill="none" stroke="rgba(255,248,220,0.65)" stroke-width="1"/>
+            <circle cx="180" cy="190" r="148.5" fill="none" stroke="rgba(78,54,16,0.45)" stroke-width="1.2"/>
+            <!-- Soft linen inside with subtle inner rim shadow -->
+            <circle cx="180" cy="190" r="147" fill="url(#linenInside)"/>
           </g>
-          <!-- Delicate Ice-Blue Floral Clusters (Bottom-Right) -->
-          <g transform="translate(294, 294) rotate(180)">
-            <ellipse cx="-18" cy="24" rx="14" ry="7" transform="rotate(-48 -18 24)" fill="#a8c7d4" opacity="0.75"/>
-            <ellipse cx="26" cy="-16" rx="13" ry="6" transform="rotate(-12 26 -16)" fill="#a8c7d4" opacity="0.75"/>
-            <circle cx="0" cy="0" r="18" fill="#d3e6f3" stroke="#99bfd8" stroke-width="1"/>
-            <circle cx="0" cy="0" r="11" fill="#e6f2fa" stroke="#a6c8df" stroke-width="1"/>
-            <circle cx="0" cy="0" r="5.5" fill="#fff7e6"/>
-            <circle cx="20" cy="7" r="10" fill="#e3f0f8" stroke="#9cc0d9" stroke-width="0.9"/>
-            <circle cx="20" cy="7" r="4.5" fill="#f3e5c7"/>
-            <circle cx="-12" cy="18" r="9.5" fill="#dbeaf5" stroke="#98bdd7" stroke-width="0.9"/>
-            <circle cx="-12" cy="18" r="4" fill="#fff"/>
-            <circle cx="15" cy="-16" r="4" fill="#fff"/>
+          <!-- Layered botanical roses (Top-Left) -->
+          <g transform="translate(64, 86)" filter="url(#hoopDrop)">
+            <ellipse cx="-20" cy="24" rx="17" ry="8" transform="rotate(-48 -20 24)" fill="url(#leafGrad)"/>
+            <ellipse cx="28" cy="-16" rx="15" ry="7" transform="rotate(-12 28 -16)" fill="url(#leafGrad)"/>
+            <ellipse cx="-4" cy="40" rx="13" ry="6" transform="rotate(-70 -4 40)" fill="url(#leafGrad)"/>
+            <ellipse cx="14" cy="-26" rx="12" ry="5.5" transform="rotate(28 14 -26)" fill="url(#leafGrad)"/>
+            <!-- Main ice-blue garden rose -->
+            <path d="M-18 -2 C-24 -16, -6 -24, 6 -16 C20 -20, 26 -4, 18 8 C22 20, 6 26, -6 18 C-20 22, -26 6, -18 -2 Z" fill="url(#roseOuter)"/>
+            <path d="M-11 -1 C-14 -10, -4 -14, 4 -9 C12 -12, 16 -2, 11 5 C13 12, 3 16, -4 11 C-12 13, -15 4, -11 -1 Z" fill="#e6f3fb" opacity="0.82"/>
+            <path d="M-5 0 C-6 -5, 0 -7, 4 -4 C7 -5, 8 1, 5 4 C5 7, 0 8, -4 5 Z" fill="#9cc4df"/>
+            <circle cx="0" cy="0" r="2.6" fill="#fff"/>
+            <!-- Secondary ivory rose -->
+            <circle cx="24" cy="7" r="11.5" fill="url(#roseIvory)"/>
+            <circle cx="24" cy="7" r="6.5" fill="#fffdf8" opacity="0.85"/>
+            <circle cx="24" cy="7" r="3" fill="#d8c6a6"/>
+            <!-- Third bud -->
+            <circle cx="-13" cy="21" r="10.5" fill="url(#roseOuter)"/>
+            <circle cx="-13" cy="21" r="5.5" fill="#eef7fd"/>
+            <!-- Iridescent pearls -->
+            <circle cx="15" cy="-17" r="3.8" fill="url(#roseIvory)"/>
+            <circle cx="27" cy="-10" r="3" fill="url(#roseIvory)"/>
+            <circle cx="-21" cy="8" r="3.4" fill="url(#roseIvory)"/>
+          </g>
+          <!-- Layered botanical roses (Bottom-Right) -->
+          <g transform="translate(294, 294) rotate(180)" filter="url(#hoopDrop)">
+            <ellipse cx="-20" cy="24" rx="17" ry="8" transform="rotate(-48 -20 24)" fill="url(#leafGrad)"/>
+            <ellipse cx="28" cy="-16" rx="15" ry="7" transform="rotate(-12 28 -16)" fill="url(#leafGrad)"/>
+            <path d="M-18 -2 C-24 -16, -6 -24, 6 -16 C20 -20, 26 -4, 18 8 C22 20, 6 26, -6 18 C-20 22, -26 6, -18 -2 Z" fill="url(#roseOuter)"/>
+            <path d="M-11 -1 C-14 -10, -4 -14, 4 -9 C12 -12, 16 -2, 11 5 C13 12, 3 16, -4 11 C-12 13, -15 4, -11 -1 Z" fill="#e6f3fb" opacity="0.82"/>
+            <circle cx="0" cy="0" r="2.6" fill="#fff"/>
+            <circle cx="24" cy="7" r="11.5" fill="url(#roseIvory)"/>
+            <circle cx="24" cy="7" r="6" fill="#fffdf8" opacity="0.85"/>
+            <circle cx="-13" cy="21" r="10.5" fill="url(#roseOuter)"/>
+            <circle cx="-13" cy="21" r="5" fill="#eef7fd"/>
+            <circle cx="15" cy="-17" r="3.6" fill="url(#roseIvory)"/>
           </g>
         </svg>
 
@@ -462,6 +625,21 @@
     <button type="button" id="lightbox-close" class="lightbox-close" aria-label="બંધ કરો">&times;</button>
     <img id="lightbox-img" src="" alt="ફોટો પ્રિવ્યૂ" />
   </div>
+
+  <!-- Auto-Expiry Screen (Activates after 12 Feb 2027, 06:00 AM IST) -->
+  <div id="expired-screen" class="expired-screen" hidden aria-live="polite">
+    <div class="expired-card">
+      <p class="expired-icon" aria-hidden="true">&#128274;</p>
+      <h2>આ નિમંત્રણ પત્રની સમયમર્યાદા પૂર્ણ થઈ ગઈ છે</h2>
+      <p>બિપીન &amp; ભાવનાના શુભ લગ્ન પ્રસંગે આપની શુભેચ્છાઓ બદલ હૃદયપૂર્વક આભાર.</p>
+      <p class="expired-date">12 ફેબ્રુઆરી 2027 પછી આ લિંક બંધ કરી દેવામાં આવી છે.</p>
+    </div>
+  </div>
+
+  <!-- Background Hindi Song from Reference Video -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="assets/bg_song.mp4" type="audio/mp4" />
+  </audio>
 
   <script src="script.js"></script>
 </body>
