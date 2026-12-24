@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>શુભ વિવાહ | બિપીન & ભાવના | ૧૧-૦૨-૨૦૨૭</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Falling petals canvas (always subtly active) -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       SCENE 1: OPENING LACE-UP RIBBON CURTAIN
+       ========================================================= -->
+  <div id="curtain-stage" class="curtain-stage" role="dialog" aria-label="વેडिंग આમંત્રણ રિબન ખોલો">
+    <!-- Left silk curtain -->
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-art"></div>
+      <div class="curtain-edge-shadow left"></div>
+    </div>
+    <!-- Right silk curtain -->
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-art"></div>
+      <div class="curtain-edge-shadow right"></div>
+    </div>
+
+    <!-- Ganesha reveal behind the curtain (Scene 2) -->
+    <div id="ganesha-reveal" class="ganesha-reveal" aria-hidden="true">
+      <div class="ganesha-aura"></div>
+      <img src="assets/ganesha_ice_blue.jpg" alt="શ્રી ગણેશ" class="ganesha-img" />
+      <p class="ganesha-mantra">॥ શ્રી ગણેશાય નમઃ ॥</p>
+      <p class="ganesha-sub">મંગલ લગ્ન કંકોત્રી</p>
+      <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
+    </div>
+
+    <!-- Front header text sitting on top of the closed curtains -->
+    <div id="cover-header" class="cover-header">
+      <div class="cover-ganesh-badge">
+        <svg viewBox="0 0 64 64" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 10c-5 0-9 4-9 9 0 3 1.5 5.5 3.5 7-3 1.5-5 5-5 9 0 6 4.5 11 10.5 11s10.5-5 10.5-11c0-4-2-7.5-5-9 2-1.5 3.5-4 3.5-7 0-5-4-9-9-9z"/>
+          <path d="M32 28c0 6-3 10-7 10s-4-2.5-2-4"/>
+          <path d="M23 19c-5-2-9 2-8 7 1 4 4 6 8 4"/>
+          <path d="M41 19c5-2 9 2 8 7-1 4-4 6-8 4"/>
+          <circle cx="32" cy="14" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="cover-shubh">શુભ વિવાહ</p>
+      <h1 class="cover-names">
+        <span>બિપીન</span>
+        <span class="cover-amp">&amp;</span>
+        <span>ભાવના</span>
+      </h1>
+      <p class="cover-date">૧૧ ફેબ્રુઆરી ૨૦૨૭ &bull; ગુરુવાર</p>
+    </div>
+
+    <!-- Interactive Corset / Lace-up Satin Ribbon -->
+    <button id="ribbon-trigger" class="ribbon-trigger" type="button" aria-label="રિબન ખોલવા અહીં ટચ કરો">
+      <svg id="corset-ribbon-svg" class="corset-ribbon-svg" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4e80a3" />
+            <stop offset="30%" stop-color="#8cb8d6" />
+            <stop offset="50%" stop-color="#b5d6ec" />
+            <stop offset="75%" stop-color="#6e9fc0" />
+            <stop offset="100%" stop-color="#3f6e8f" />
+          </linearGradient>
+          <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f6e3b5" />
+            <stop offset="50%" stop-color="#c9a259" />
+            <stop offset="100%" stop-color="#8e6c2f" />
+          </linearGradient>
+          <filter id="ribbonShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b3c53" flood-opacity="0.32"/>
+          </filter>
+        </defs>
+
+        <!-- Metallic Eyelets (3 pairs) -->
+        <g class="eyelets">
+          <circle cx="82" cy="36" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
+          <circle cx="82" cy="36" r="3" fill="#2c5069"/>
+          <circle cx="178" cy="36" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
+          <circle cx="178" cy="36" r="3" fill="#2c5069"/>
+
+          <circle cx="88" cy="96" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
+          <circle cx="88" cy="96" r="3" fill="#2c5069"/>
+          <circle cx="172" cy="96" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
+          <circle cx="172" cy="96" r="3" fill="#2c5069"/>
+
+          <circle cx="96" cy="156" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
+          <circle cx="96" cy="156" r="3" fill="#2c5069"/>
+          <circle cx="164" cy="156" r="7" fill="url(#goldRing)" stroke="#fff" stroke-width="1"/>
+          <circle cx="164" cy="156" r="3" fill="#2c5069"/>
+        </g>
+
+        <!-- Criss-cross Lace Strands -->
+        <g class="lace-strands" filter="url(#ribbonShadow)">
+          <path class="lace-strand s1" d="M82 36 Q130 62 172 96" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path class="lace-strand s2" d="M178 36 Q130 62 88 96" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path class="lace-strand s3" d="M88 96 Q130 124 164 156" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path class="lace-strand s4" d="M172 96 Q130 124 96 156" stroke="url(#ribbonGrad)" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path class="lace-strand s5" d="M96 156 Q116 178 130 190" stroke="url(#ribbonGrad)" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path class="lace-strand s6" d="M164 156 Q144 178 130 190" stroke="url(#ribbonGrad)" stroke-width="10" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Center Bow + Hanging Latkan Tassel -->
+        <g class="ribbon-bow-group" filter="url(#ribbonShadow)">
+          <!-- Tails -->
+          <path d="M126 196 C112 228, 92 256, 78 272 L96 270 C108 250, 120 226, 130 202 Z" fill="url(#ribbonGrad)"/>
+          <path d="M134 196 C148 228, 168 256, 182 272 L164 270 C152 250, 140 226, 130 202 Z" fill="url(#ribbonGrad)"/>
+          <!-- Bow Loops -->
+          <path d="M130 192 C98 164, 52 178, 62 214 C70 240, 108 218, 130 198 Z" fill="url(#ribbonGrad)" stroke="#dff0fa" stroke-width="1"/>
+          <path d="M130 192 C162 164, 208 178, 198 214 C190 240, 152 218, 130 198 Z" fill="url(#ribbonGrad)" stroke="#dff0fa" stroke-width="1"/>
+          <!-- Knot -->
+          <ellipse cx="130" cy="195" rx="14" ry="12" fill="url(#ribbonGrad)" stroke="#eaf5fc" stroke-width="1.2"/>
+          <!-- Gold hanging latkan tassel -->
+          <g class="latkan">
+            <line x1="130" y1="206" x2="130" y2="232" stroke="url(#goldRing)" stroke-width="2.5"/>
+            <circle cx="130" cy="234" r="5" fill="#fff7e6" stroke="#c9a259" stroke-width="1.4"/>
+            <path d="M114 256 Q130 232 146 256 Z" fill="url(#goldRing)" stroke="#fff7e6" stroke-width="1"/>
+            <!-- Pearl drops -->
+            <line x1="118" y1="256" x2="114" y2="294" stroke="#c9a259" stroke-width="1.2"/>
+            <line x1="124" y1="256" x2="122" y2="304" stroke="#c9a259" stroke-width="1.2"/>
+            <line x1="130" y1="256" x2="130" y2="312" stroke="#c9a259" stroke-width="1.2"/>
+            <line x1="136" y1="256" x2="138" y2="304" stroke="#c9a259" stroke-width="1.2"/>
+            <line x1="142" y1="256" x2="146" y2="294" stroke="#c9a259" stroke-width="1.2"/>
+            <circle cx="114" cy="296" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
+            <circle cx="122" cy="306" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
+            <circle cx="130" cy="314" r="4" fill="#8cb8d6" stroke="#c9a259" stroke-width="1"/>
+            <circle cx="138" cy="306" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
+            <circle cx="146" cy="296" r="3.4" fill="#fff8eb" stroke="#c9a259" stroke-width="0.8"/>
+          </g>
+        </g>
+      </svg>
+      <span class="ribbon-hint">
+        <span class="pulse-dot"></span>
+        રિબન ખોલવા અહીં ટચ કરો
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE INVITATION EXPERIENCE
+       ========================================================= -->
+  <main id="main-invite" class="main-invite">
+
+    <!-- SECTION 1: COUPLE HERO -->
+    <section class="hero-section" id="hero">
+      <div class="hero-photo-wrap">
+        <img src="assets/couple_hero.jpg" alt="બિપીન અને ભાવના" class="hero-photo" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-mantra">॥ શ્રી ગણેશાય નમઃ ॥</p>
+        <p class="hero-label">શુભ વિવાહ</p>
+        <h2 class="hero-names">બિપીન <span class="script-amp">&amp;</span> ભાવના</h2>
+        <div class="hero-date-pill">
+          <span>૧૧ ફેબ્રુઆરી ૨૦૨૭</span>
+          <span class="dot">&bull;</span>
+          <span>ગુરુવાર</span>
+        </div>
+        <a href="#invitation" class="scroll-cue" aria-label="નીચે સ્ક્રોલ કરો">
+          <span>નીચે સ્ક્રોલ કરો</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SECOND RIBBON BOW DOORS + DYNAMIC VAR/KANYA PAKSHA SWITCHER -->
+    <section class="invite-section" id="invitation">
+      <div class="section-heading">
+        <p class="en-script">Our Invitation</p>
+        <h3>અમારું નિમંત્રણ</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
+      </div>
+
+      <div class="door-frame" id="door-frame">
+        <!-- Reveal Card inside doors -->
+        <div class="invite-card-inner">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <img src="assets/ganesha_ice_blue.jpg" alt="શ્રી ગણેશ" class="mini-ganesha" />
+          <p class="card-mantra">॥ શ્રી ગણેશાય નમઃ ॥</p>
+          <p class="card-lead">
+            પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી અમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.
+          </p>
+
+          <!-- Interactive Family Side Selector (Click Groom or Bride photo!) -->
+          <p class="switch-hint">
+            &#10024; <strong>ફોટો પર ક્લિક કરો</strong> અને વર પક્ષ કે કન્યા પક્ષની વિગતો તથા પ્રસંગો જુઓ
+          </p>
+
+          <div class="couple-switcher" role="tablist" aria-label="વર પક્ષ અથવા કન્યા પક્ષ પસંદ કરો">
+            <button type="button" class="portrait-card active" data-side="groom" role="tab" aria-selected="true" aria-controls="details-panel">
+              <div class="portrait-ring">
+                <img src="assets/groom_portrait.jpg" alt="ચિ. બિપીન - વર પક્ષ" />
+              </div>
+              <span class="side-tag">વર પક્ષ</span>
+              <span class="side-name">ચિ. બિપીન</span>
+            </button>
+
+            <div class="switcher-center">
+              <span class="weds-script">weds</span>
+              <span class="sang-gu">સંગ</span>
+            </div>
+
+            <button type="button" class="portrait-card" data-side="bride" role="tab" aria-selected="false" aria-controls="details-panel">
+              <div class="portrait-ring">
+                <img src="assets/bride_portrait.jpg" alt="ચિ. ભાવના - કન્યા પક્ષ" />
+              </div>
+              <span class="side-tag">કન્યા પક્ષ</span>
+              <span class="side-name">ચિ. ભાવના</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Details Panel (switches smoothly on click!) -->
+          <div id="details-panel" class="details-panel" role="tabpanel" aria-live="polite">
+            <div class="panel-badge" id="panel-badge">વર પક્ષની વિગતો</div>
+            <h4 class="panel-title" id="panel-title">ચિ. બિપીન</h4>
+            <p class="panel-parents" id="panel-parents">
+              માતા-પિતા: <strong>જસુબેન</strong> તથા <strong>ટોપણભાઈ પાલાભાઈ જેપાર</strong> નો સુપુત્ર
+            </p>
+            <div class="panel-village-row" id="panel-village-row">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="panel-village">ગામ / સ્થળ: તમારું ગામ અને સરનામું અહીં ઉમેરાશે</span>
+            </div>
+
+            <!-- Events Schedule under selected person -->
+            <div class="events-box">
+              <p class="events-heading" id="events-heading">શુભ પ્રસંગો &bull; વર પક્ષ</p>
+              <div class="events-list" id="events-list">
+                <!-- Populated dynamically by script.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Prominent Wedding Date Footer inside card -->
+          <div class="card-wedding-date">
+            <span class="date-label">શુભ લગ્ન તારીખ</span>
+            <strong class="date-num">૧૧-૦૨-૨૦૨૭</strong>
+            <span class="date-sub">11 ફેબ્રુઆરી 2027, ગુરુવાર</span>
+          </div>
+        </div>
+
+        <!-- Double Silk Doors with Ribbon Bow overlay -->
+        <div class="door-overlay" id="door-overlay">
+          <div class="door-panel door-left"></div>
+          <div class="door-panel door-right"></div>
+          <button type="button" id="door-bow-btn" class="door-bow-btn" aria-label="આમંત્રણ પત્ર ખોલવા રિબન પર ટચ કરો">
+            <svg viewBox="0 0 220 130" width="190" height="112" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bowGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a5cce5"/>
+                  <stop offset="50%" stop-color="#6093b6"/>
+                  <stop offset="100%" stop-color="#3c6b8b"/>
+                </linearGradient>
+                <filter id="bowShadow2" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#17384d" flood-opacity="0.35"/>
+                </filter>
+              </defs>
+              <g filter="url(#bowShadow2)">
+                <!-- Tails -->
+                <path d="M104 64 C84 92, 64 112, 48 124 L68 122 C82 106, 98 86, 110 68 Z" fill="url(#bowGrad2)"/>
+                <path d="M116 64 C136 92, 156 112, 172 124 L152 122 C138 106, 122 86, 110 68 Z" fill="url(#bowGrad2)"/>
+                <!-- Left loop -->
+                <path d="M110 56 C70 16, 12 34, 24 72 C34 102, 82 82, 110 64 Z" fill="url(#bowGrad2)" stroke="#e4f2fb" stroke-width="1.2"/>
+                <!-- Right loop -->
+                <path d="M110 56 C150 16, 208 34, 196 72 C186 102, 138 82, 110 64 Z" fill="url(#bowGrad2)" stroke="#e4f2fb" stroke-width="1.2"/>
+                <!-- Center knot -->
+                <ellipse cx="110" cy="60" rx="16" ry="14" fill="url(#bowGrad2)" stroke="#f1f8fd" stroke-width="1.5"/>
+              </g>
+            </svg>
+            <span class="door-tap-label">આમંત્રણ ખોલવા ટચ કરો</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SAVE THE DATE — EMBROIDERY HOOP CALENDAR & LIVE COUNTDOWN -->
+    <section class="save-date-section" id="save-the-date">
+      <div class="section-heading">
+        <p class="en-script">Save the Date</p>
+        <h3>શુભ તારીખ સાચવી રાખશો</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
+      </div>
+
+      <div class="hoop-wrapper">
+        <!-- Ornate Champagne Gold Embroidery Hoop SVG -->
+        <svg class="hoop-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hoopGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5e1b2"/>
+              <stop offset="45%" stop-color="#c9a259"/>
+              <stop offset="100%" stop-color="#9a7635"/>
+            </linearGradient>
+          </defs>
+          <!-- Brass clasp at top -->
+          <rect x="172" y="10" width="16" height="16" rx="2" fill="url(#hoopGold)" stroke="#7c5d26" stroke-width="1"/>
+          <line x1="160" y1="18" x2="200" y2="18" stroke="#7c5d26" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="158" cy="18" r="4" fill="#f5e1b2" stroke="#7c5d26" stroke-width="1"/>
+          <circle cx="202" cy="18" r="4" fill="#f5e1b2" stroke="#7c5d26" stroke-width="1"/>
+          <!-- Outer and inner wooden/gold rings -->
+          <circle cx="180" cy="190" r="154" fill="none" stroke="url(#hoopGold)" stroke-width="10"/>
+          <circle cx="180" cy="190" r="144" fill="#f8fcff" fill-opacity="0.94" stroke="#e4cfa1" stroke-width="1.5"/>
+          <!-- Delicate Ice-Blue Floral Clusters (Top-Left) -->
+          <g transform="translate(64, 86)">
+            <ellipse cx="-18" cy="24" rx="14" ry="7" transform="rotate(-48 -18 24)" fill="#a8c7d4" opacity="0.75"/>
+            <ellipse cx="26" cy="-16" rx="13" ry="6" transform="rotate(-12 26 -16)" fill="#a8c7d4" opacity="0.75"/>
+            <ellipse cx="-4" cy="40" rx="11" ry="5" transform="rotate(-70 -4 40)" fill="#b7d2dc" opacity="0.7"/>
+            <circle cx="0" cy="0" r="19" fill="#d3e6f3" stroke="#99bfd8" stroke-width="1"/>
+            <circle cx="0" cy="0" r="12" fill="#e6f2fa" stroke="#a6c8df" stroke-width="1"/>
+            <circle cx="0" cy="0" r="6" fill="#fff7e6"/>
+            <circle cx="22" cy="6" r="11" fill="#e3f0f8" stroke="#9cc0d9" stroke-width="0.9"/>
+            <circle cx="22" cy="6" r="5" fill="#f3e5c7"/>
+            <circle cx="-12" cy="20" r="10" fill="#dbeaf5" stroke="#98bdd7" stroke-width="0.9"/>
+            <circle cx="-12" cy="20" r="4" fill="#fff"/>
+            <circle cx="16" cy="-18" r="4.5" fill="#fff"/>
+            <circle cx="26" cy="-12" r="3.5" fill="#f7e7c1"/>
+            <circle cx="-20" cy="8" r="3.8" fill="#fff"/>
+          </g>
+          <!-- Delicate Ice-Blue Floral Clusters (Bottom-Right) -->
+          <g transform="translate(294, 294) rotate(180)">
+            <ellipse cx="-18" cy="24" rx="14" ry="7" transform="rotate(-48 -18 24)" fill="#a8c7d4" opacity="0.75"/>
+            <ellipse cx="26" cy="-16" rx="13" ry="6" transform="rotate(-12 26 -16)" fill="#a8c7d4" opacity="0.75"/>
+            <circle cx="0" cy="0" r="18" fill="#d3e6f3" stroke="#99bfd8" stroke-width="1"/>
+            <circle cx="0" cy="0" r="11" fill="#e6f2fa" stroke="#a6c8df" stroke-width="1"/>
+            <circle cx="0" cy="0" r="5.5" fill="#fff7e6"/>
+            <circle cx="20" cy="7" r="10" fill="#e3f0f8" stroke="#9cc0d9" stroke-width="0.9"/>
+            <circle cx="20" cy="7" r="4.5" fill="#f3e5c7"/>
+            <circle cx="-12" cy="18" r="9.5" fill="#dbeaf5" stroke="#98bdd7" stroke-width="0.9"/>
+            <circle cx="-12" cy="18" r="4" fill="#fff"/>
+            <circle cx="15" cy="-16" r="4" fill="#fff"/>
+          </g>
+        </svg>
+
+        <!-- Calendar inside hoop (February 2027) -->
+        <div class="hoop-calendar">
+          <p class="cal-month">ફેબ્રુઆરી 2027</p>
+          <div class="cal-grid cal-days">
+            <span>સો</span><span>મં</span><span>બુ</span><span>ગુ</span><span>શુ</span><span>શ</span><span>ર</span>
+          </div>
+          <div class="cal-grid cal-dates" id="cal-dates">
+            <!-- Populated by script.js so Feb 1, 2027 aligns to Monday accurately -->
+          </div>
+        </div>
+      </div>
+
+      <p class="countdown-label">ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="cd-item">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-unit">દિવસ</span>
+        </div>
+        <div class="cd-item">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-unit">કલાક</span>
+        </div>
+        <div class="cd-item">
+          <span class="cd-num" id="cd-mins">00</span>
+          <span class="cd-unit">મિનિટ</span>
+        </div>
+        <div class="cd-item">
+          <span class="cd-num" id="cd-secs">00</span>
+          <span class="cd-unit">સેકન્ડ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PHOTO GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading">
+        <p class="en-script">Sweet Memories</p>
+        <h3>યાદગાર પળો</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
+      </div>
+
+      <div class="gallery-grid">
+        <button type="button" class="gallery-item span-2" data-full="assets/couple_hero.jpg">
+          <img src="assets/couple_hero.jpg" alt="બિપીન અને ભાવના - ફોટો 1" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-full="assets/couple_2.jpg">
+          <img src="assets/couple_2.jpg" alt="બિપીન અને ભાવના - ફોટો 2" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-full="assets/couple_3.jpg">
+          <img src="assets/couple_3.jpg" alt="બિપીન અને ભાવના - ફોટો 3" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-full="assets/couple_4.jpg">
+          <img src="assets/couple_4.jpg" alt="બિપીન અને ભાવના - ફોટો 4" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" data-full="assets/couple_5.jpg">
+          <img src="assets/couple_5.jpg" alt="બિપીન અને ભાવના - ફોટો 5" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item span-2" data-full="assets/couple_6.jpg">
+          <img src="assets/couple_6.jpg" alt="બિપીન અને ભાવના - ફોટો 6" loading="lazy" />
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: VIDEO MEMORIES -->
+    <section class="video-section" id="video-memories">
+      <div class="section-heading">
+        <p class="en-script">Our Love Film</p>
+        <h3>ખાસ વિડિયો</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
+      </div>
+
+      <div class="video-frame">
+        <video id="wedding-video" controls playsinline preload="metadata" poster="assets/couple_hero.jpg">
+          <source src="assets/wedding_video.mp4" type="video/mp4" />
+          તમારું બ્રાઉઝર વિડિયો સપોર્ટ કરતું નથી.
+        </video>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FOOTER -->
+    <footer class="invite-footer">
+      <p class="footer-blessing">આપની સ્નેહપૂર્ણ ઉપસ્થિતિ વંદનીય રહેશે.</p>
+      <p class="footer-names">બિપીન &amp; ભાવના</p>
+      <p class="footer-date">૧૧ &bull; ૦૨ &bull; ૨૦૨૭</p>
+      <div class="footer-actions">
+        <button type="button" id="whatsapp-btn" class="action-btn whatsapp">
+          WhatsApp પર શેર કરો
+        </button>
+        <button type="button" id="share-btn" class="action-btn primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          લિંક કોપી કરો
+        </button>
+        <button type="button" id="footer-replay-btn" class="action-btn secondary">
+          &#8635; ફરીથી રિબન ખોલો
+        </button>
+      </div>
+      <p id="toast-msg" class="toast-msg" role="status" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <!-- Floating Controls (Music & Replay) -->
+  <button type="button" id="music-toggle" class="fab fab-left" aria-label="સંગીત ચાલુ કે બંધ કરો" title="સંગીત">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span class="mute-slash" aria-hidden="true"></span>
+  </button>
+
+  <button type="button" id="replay-btn" class="fab fab-right" aria-label="ફરીથી શરૂ કરો" title="ફરીથી જુઓ">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </svg>
+  </button>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="બંધ કરો">&times;</button>
+    <img id="lightbox-img" src="" alt="ફોટો પ્રિવ્યૂ" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
