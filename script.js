@@ -2,6 +2,37 @@
   'use strict';
 
   /* =========================================================
+     0. AUTOMATIC EXPIRY (12 Feb 2027, 06:00 AM IST)
+     After this time, hides the entire card, photos, video & audio
+     ========================================================= */
+  const EXPIRY_TIME = new Date('2027-02-12T06:00:00+05:30').getTime();
+
+  function checkExpiry() {
+    if (Date.now() >= EXPIRY_TIME) {
+      const expiredScreen = document.getElementById('expired-screen');
+      const mainInvite = document.getElementById('main-invite');
+      const curtainStage = document.getElementById('curtain-stage');
+      const bgMusic = document.getElementById('bg-music');
+      const musicBtn = document.getElementById('music-toggle');
+      const replayBtn = document.getElementById('replay-btn');
+      const petals = document.getElementById('petals-canvas');
+      if (bgMusic) { bgMusic.pause(); bgMusic.removeAttribute('src'); }
+      if (mainInvite) mainInvite.remove();
+      if (curtainStage) curtainStage.remove();
+      if (musicBtn) musicBtn.remove();
+      if (replayBtn) replayBtn.remove();
+      if (petals) petals.remove();
+      if (expiredScreen) expiredScreen.hidden = false;
+      document.body.classList.add('locked');
+      return true;
+    }
+    return false;
+  }
+
+  if (checkExpiry()) return;
+  setInterval(checkExpiry, 60000);
+
+  /* =========================================================
      1. FAMILY DETAILS & EVENTS DATA (GUJARATI)
      Easy to edit anytime with village names / extra events!
      ========================================================= */
@@ -10,7 +41,7 @@
       badge: 'વર પક્ષની વિગતો',
       title: 'ચિ. બિપીન',
       parents: 'માતા-પિતા: <strong>જસુબેન</strong> તથા <strong>ટોપણભાઈ પાલાભાઈ જેપાર</strong> નો સુપુત્ર',
-      village: 'ગામ / સ્થળ: વર પક્ષનું ગામ અને સરનામું અહીં ઉમેરાશે',
+      village: 'ગામ: વ્યાર',
       eventsHeading: 'શુભ પ્રસંગો • વર પક્ષ',
       events: [
         {
@@ -38,7 +69,7 @@
       badge: 'કન્યા પક્ષની વિગતો',
       title: 'ચિ. ભાવના',
       parents: 'માતા-પિતા: <strong>ઉમિયાબેન</strong> તથા <strong>કાંતિભાઈ ખજૂરભાઈ પાયણ</strong> ની સુપુત્રી',
-      village: 'ગામ / સ્થળ: કન્યા પક્ષનું ગામ અને સરનામું અહીં ઉમેરાશે',
+      village: 'ગામ: દેવીસર',
       eventsHeading: 'શુભ પ્રસંગો • કન્યા પક્ષ',
       events: [
         {
@@ -50,15 +81,6 @@
           icon: '💍',
           name: 'શુભ લગ્ન (હસ્ત મેળાપ)',
           time: '11 ફેબ્રુઆરી 2027, ગુરુવાર'
-        },
-        {
-          icon: '💃',
-          name: 'દાંડિયા રાસ',
-          time: '11 ફેબ્રુઆરી 2027 • રાત્રે 12:00 વાગ્યે',
-          highlights: [
-            'વર-કન્યાની ગ્રાન્ડ એન્ટ્રી',
-            'પરિવારના ખાસ ડાન્સ પર્ફોર્મન્સ'
-          ]
         }
       ]
     }
@@ -281,59 +303,46 @@
   animatePetals();
 
   /* =========================================================
-     8. SOFT AMBIENT CHIME MUSIC (WEB AUDIO API)
-     Works offline without external MP3 dependencies
+     8. BACKGROUND HINDI SONG (FROM REFERENCE VIDEO)
+     Starts automatically on ribbon tap & toggles with FAB
      ========================================================= */
   const musicBtn = document.getElementById('music-toggle');
-  let audioCtx = null;
+  const bgMusic = document.getElementById('bg-music');
+  const weddingVideo = document.getElementById('wedding-video');
   let musicPlaying = false;
-  let melodyInterval = null;
-  const ragaNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00];
-  let noteIndex = 0;
 
-  function playNote(freq) {
-    if (!audioCtx || !musicPlaying) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.18);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 1.9);
+  if (bgMusic) {
+    bgMusic.volume = 0.85;
   }
 
   function tryStartMusic() {
-    if (musicPlaying) return;
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (!bgMusic || musicPlaying) return;
+    bgMusic.play().then(() => {
       musicPlaying = true;
       musicBtn.classList.add('playing');
-      playNote(ragaNotes[noteIndex++ % ragaNotes.length]);
-      melodyInterval = setInterval(() => {
-        playNote(ragaNotes[noteIndex++ % ragaNotes.length]);
-      }, 1500);
-    } catch {
-      // Ignore autoplay errors gracefully
-    }
+    }).catch(() => {
+      // Browser blocked autoplay; user can tap music button
+    });
   }
 
   function stopMusic() {
+    if (!bgMusic) return;
+    bgMusic.pause();
     musicPlaying = false;
     musicBtn.classList.remove('playing');
-    clearInterval(melodyInterval);
   }
 
   musicBtn.addEventListener('click', () => {
     if (musicPlaying) stopMusic();
     else tryStartMusic();
   });
+
+  // Pause background song when user plays the wedding video
+  if (weddingVideo) {
+    weddingVideo.addEventListener('play', () => {
+      if (musicPlaying) stopMusic();
+    });
+  }
 
   /* =========================================================
      9. GALLERY LIGHTBOX
