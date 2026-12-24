@@ -97,6 +97,19 @@ body.locked {
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
+  filter: contrast(1.08) saturate(1.16) brightness(0.98);
+}
+
+/* Tactile silk lighting sheen overlay */
+.curtain-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 28%, rgba(255,255,255,0.22) 45%, rgba(255,255,255,0) 62%),
+    radial-gradient(ellipse at center, transparent 48%, rgba(16, 40, 58, 0.24) 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .curtain-left .curtain-art { left: 0; }
@@ -156,22 +169,26 @@ body.locked {
 .cover-shubh {
   font-family: 'Noto Serif Gujarati', serif;
   font-size: clamp(1rem, 3.6vw, 1.25rem);
-  color: var(--gold-deep);
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6e4f1b, #c9a259, #7d591d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.08em;
   margin-bottom: 4px;
-  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.9));
 }
 
 .cover-names {
   font-family: 'Noto Serif Gujarati', serif;
-  font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+  font-size: clamp(2.15rem, 8.6vw, 3.3rem);
   font-weight: 700;
-  color: var(--ice-900);
+  color: #132e42;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.96), 0 1px 1px rgba(19, 46, 66, 0.25);
 }
 
 .cover-amp {
@@ -1244,4 +1261,56 @@ body.locked {
   font-size: 1.7rem;
   line-height: 1;
   cursor: pointer;
+}
+
+/* Auto-Expiry Overlay */
+.expired-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #e7f2fa 0%, #c8dfef 100%);
+  text-align: center;
+}
+
+.expired-screen[hidden] {
+  display: none;
+}
+
+.expired-card {
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(201, 162, 89, 0.55);
+  border-radius: 22px;
+  padding: 36px 24px;
+  box-shadow: 0 18px 44px rgba(22, 51, 72, 0.16);
+}
+
+.expired-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.expired-card h2 {
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 1.25rem;
+  color: var(--ice-900);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.expired-card p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.expired-date {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--gold-deep);
+  font-weight: 600;
 }
