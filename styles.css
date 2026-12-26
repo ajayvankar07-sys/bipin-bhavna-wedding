@@ -293,26 +293,25 @@ body.locked {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ice-900);
-  border: 1px solid rgba(201, 162, 89, 0.55);
-  padding: 9px 18px;
+  border: 1px solid rgba(185, 146, 74, 0.55);
+  padding: 9px 20px;
   border-radius: 999px;
+  font-family: 'Noto Serif Gujarati', serif;
   font-size: 0.9rem;
   font-weight: 600;
-  box-shadow: 0 6px 20px rgba(27, 58, 80, 0.14);
-  backdrop-filter: blur(6px);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 16px rgba(27, 58, 80, 0.12);
+  backdrop-filter: blur(8px);
   transition: opacity 0.4s ease;
-  animation: floatHint 2.6s ease-in-out infinite;
 }
 
 .pulse-dot {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 0 rgba(201, 162, 89, 0.65);
-  animation: pulseDot 1.8s infinite;
 }
 
 @keyframes pulseDot {
@@ -394,6 +393,106 @@ body.locked {
 .curtain-stage.opened .ganesha-sub {
   opacity: 1;
   transform: translateY(0);
+}
+
+.ambedkar-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.ambedkar-top-img {
+  width: min(210px, 56vw) !important;
+  margin-bottom: 0;
+}
+
+.ambedkar-signature {
+  position: relative;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+  color: var(--ice-900);
+  letter-spacing: 0.04em;
+  margin-top: -10px;
+  line-height: 1;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.9s ease 0.7s, transform 0.9s ease 0.7s;
+}
+
+.curtain-stage.opened .ambedkar-signature {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.deity-trio {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(360px, 92vw);
+  margin-top: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease 0.95s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+}
+
+.curtain-stage.opened .deity-trio {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.deity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.deity-ring {
+  width: clamp(78px, 22vw, 96px);
+  height: clamp(78px, 22vw, 96px);
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+  box-shadow: 0 6px 18px rgba(22, 51, 72, 0.16);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deity-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eaf4fa;
+  mix-blend-mode: multiply;
+}
+
+.deity-emblem {
+  background: radial-gradient(circle, #ffffff 0%, #e7f2fa 68%, #d2e6f3 100%);
+  border: 2.5px solid var(--gold);
+  padding: 0;
+}
+
+.deity-item figcaption {
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ice-900);
+  line-height: 1.25;
+}
+
+.deity-item figcaption small {
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--gold-deep);
 }
 
 .skip-btn {
@@ -521,10 +620,10 @@ body.locked {
   align-items: center;
   gap: 2px;
   margin-top: 22px;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
   font-size: 0.82rem;
-  animation: floatHint 2.2s ease-in-out infinite;
+  letter-spacing: 0.04em;
 }
 
 /* Shared Section Headings */
@@ -807,17 +906,18 @@ body.locked {
 .event-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  background: #fff;
-  border: 1px solid rgba(168, 206, 230, 0.55);
-  border-left: 4px solid var(--gold);
-  border-radius: 12px;
-  padding: 10px 12px;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(185, 146, 74, 0.32);
+  border-radius: 10px;
+  padding: 12px 14px;
 }
 
 .event-icon {
-  font-size: 1.25rem;
-  line-height: 1.2;
+  font-size: 0.95rem;
+  color: var(--gold);
+  line-height: 1.5;
+  flex-shrink: 0;
 }
 
 .event-info strong {
@@ -1371,8 +1471,9 @@ body.locked {
 }
 
 .action-btn.whatsapp {
-  background: #25d366;
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
+  border: 1px solid rgba(246, 228, 184, 0.55);
 }
 
 .action-btn.secondary {
