@@ -65,7 +65,8 @@ body.locked {
   justify-content: center;
   overflow: hidden;
   background: var(--ice-100);
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  perspective: 1400px;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
 }
 
 .curtain-stage.finished {
@@ -78,15 +79,24 @@ body.locked {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.2%;
+  width: 50.3%;
   overflow: hidden;
   z-index: 3;
-  transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
-  will-change: transform;
+  transform-style: preserve-3d;
+  transition:
+    transform 2.15s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 2.15s ease;
+  will-change: transform, filter;
 }
 
-.curtain-left { left: 0; }
-.curtain-right { right: 0; }
+.curtain-left {
+  left: 0;
+  transform-origin: left center;
+}
+.curtain-right {
+  right: 0;
+  transform-origin: right center;
+}
 
 .curtain-art {
   position: absolute;
@@ -133,12 +143,14 @@ body.locked {
   background: linear-gradient(to right, rgba(36, 79, 109, 0.22), transparent);
 }
 
-/* Open state splits curtains smoothly left & right */
+/* Open state gathers heavy silk curtains smoothly left & right with subtle 3D drape */
 .curtain-stage.opened .curtain-left {
-  transform: translateX(-102%);
+  transform: translateX(-98%) scaleX(0.72) rotateY(-12deg);
+  filter: brightness(0.95);
 }
 .curtain-stage.opened .curtain-right {
-  transform: translateX(102%);
+  transform: translateX(98%) scaleX(0.72) rotateY(12deg);
+  filter: brightness(0.95);
 }
 
 /* Header on closed curtain */
@@ -232,36 +244,40 @@ body.locked {
 }
 
 .lace-strand {
-  transition: opacity 0.35s ease, transform 0.55s ease;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center;
 }
 
 .ribbon-bow-group {
-  transition: transform 0.9s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 0.6s ease;
-  transform-origin: 130px 195px;
+  transition:
+    transform 1.15s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 140px 205px;
 }
 
 .latkan {
-  transform-origin: 130px 206px;
-  animation: gentleSway 3.4s ease-in-out infinite;
+  transform-origin: 140px 219px;
+  animation: gentleSway 3.8s ease-in-out infinite;
 }
 
 @keyframes gentleSway {
-  0%, 100% { transform: rotate(-2.4deg); }
-  50% { transform: rotate(2.4deg); }
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
 }
 
-/* Unlacing animation sequence */
-.curtain-stage.unlacing .s1 { opacity: 0; transform: translateY(-10px); }
-.curtain-stage.unlacing .s2 { opacity: 0; transform: translateY(-8px); transition-delay: 0.08s; }
-.curtain-stage.unlacing .s3 { opacity: 0; transform: translateY(-6px); transition-delay: 0.16s; }
-.curtain-stage.unlacing .s4 { opacity: 0; transform: translateY(-4px); transition-delay: 0.24s; }
-.curtain-stage.unlacing .s5 { opacity: 0; transform: translateY(10px); transition-delay: 0.32s; }
-.curtain-stage.unlacing .s6 { opacity: 0; transform: translateY(10px); transition-delay: 0.32s; }
+/* Smooth staggered silk unlacing sequence */
+.curtain-stage.unlacing .s1 { opacity: 0; transform: translate(-18px, 14px) rotate(-8deg); transition-delay: 0s; }
+.curtain-stage.unlacing .s2 { opacity: 0; transform: translate(18px, 14px) rotate(8deg); transition-delay: 0.08s; }
+.curtain-stage.unlacing .s3 { opacity: 0; transform: translate(-14px, 18px) rotate(-6deg); transition-delay: 0.16s; }
+.curtain-stage.unlacing .s4 { opacity: 0; transform: translate(14px, 18px) rotate(6deg); transition-delay: 0.24s; }
+.curtain-stage.unlacing .s5 { opacity: 0; transform: translate(-10px, 26px) rotate(-5deg); transition-delay: 0.32s; }
+.curtain-stage.unlacing .s6 { opacity: 0; transform: translate(10px, 26px) rotate(5deg); transition-delay: 0.32s; }
 .curtain-stage.unlacing .ribbon-bow-group {
-  transform: translateY(140px) scale(0.92);
+  transform: translateY(110px) scale(0.96);
   opacity: 0;
-  transition-delay: 0.35s;
+  transition-delay: 0.36s;
 }
 .curtain-stage.unlacing .ribbon-hint {
   opacity: 0;
@@ -342,13 +358,13 @@ body.locked {
   width: min(290px, 76vw);
   height: auto;
   mix-blend-mode: multiply;
-  transform: scale(0.86);
+  transform: scale(0.92) translateY(14px);
   opacity: 0;
-  transition: transform 1.2s ease 0.4s, opacity 1.2s ease 0.4s;
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 1.4s ease 0.45s;
 }
 
 .curtain-stage.opened .ganesha-img {
-  transform: scale(1);
+  transform: scale(1) translateY(0);
   opacity: 1;
 }
 
@@ -1021,23 +1037,27 @@ body.locked {
   width: 50.5%;
   background-image: url('assets/ice_blue_curtain_bg.jpg');
   background-size: cover;
-  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  transform-style: preserve-3d;
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .door-left {
   left: 0;
+  transform-origin: left center;
   background-position: left center;
   border-right: 1px solid rgba(201, 162, 89, 0.65);
 }
 
 .door-right {
   right: 0;
+  transform-origin: right center;
   background-position: right center;
   border-left: 1px solid rgba(201, 162, 89, 0.65);
 }
 
-.door-overlay.open .door-left { transform: translateX(-103%); }
-.door-overlay.open .door-right { transform: translateX(103%); }
+.door-overlay.open .door-left { transform: translateX(-98%) scaleX(0.76) rotateY(-10deg); }
+.door-overlay.open .door-right { transform: translateX(98%) scaleX(0.76) rotateY(10deg); }
 
 .door-bow-btn {
   position: relative;
