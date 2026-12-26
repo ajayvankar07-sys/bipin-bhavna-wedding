@@ -543,11 +543,13 @@
   const toastMsg = document.getElementById('toast-msg');
 
   whatsappBtn.addEventListener('click', () => {
+    trackShare();
     const msg = `॥ જય ભીમ ॥\nશુભ વિવાહ: બિપીન & ભાવના\nતારીખ: ૧૧ ફેબ્રુઆરી ૨૦૨૭, ગુરુવાર\nઅમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.\n${window.location.href}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
 
   shareBtn.addEventListener('click', async () => {
+    trackShare();
     const shareData = {
       title: 'શુભ વિવાહ | બિપીન & ભાવના',
       text: '૧૧ ફેબ્રુઆરી ૨૦૨૭ - બિપીન અને ભાવનાના શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.',
@@ -566,4 +568,72 @@
       setTimeout(() => { toastMsg.textContent = ''; }, 2800);
     }
   });
+  /* =========================================================
+     11. PRIVACY-FIRST ANONYMOUS VIEW & SHARE COUNTER
+     No cookies, no personal info — anonymous totals only.
+     Open with ?stats=1 to view the dedicated Owner Stats Card.
+     ========================================================= */
+  const COUNTER_NS = 'bipin-bhavna-wedding-2027';
+  const viewCountEl = document.getElementById('view-count');
+  const shareCountEl = document.getElementById('share-count');
+  const statsBar = document.getElementById('stats-bar');
+  const ownerModal = document.getElementById('owner-stats-modal');
+  const ownerViewsEl = document.getElementById('owner-views');
+  const ownerSharesEl = document.getElementById('owner-shares');
+  const ownerCloseBtn = document.getElementById('owner-stats-close');
+
+  const isOwnerView = new URLSearchParams(window.location.search).get('stats') === '1';
+
+  function displayStats(views, shares) {
+    if (views != null) {
+      if (viewCountEl) viewCountEl.textContent = views;
+      if (ownerViewsEl) ownerViewsEl.textContent = views;
+    }
+    if (shares != null) {
+      if (shareCountEl) shareCountEl.textContent = shares;
+      if (ownerSharesEl) ownerSharesEl.textContent = shares;
+    }
+    if (statsBar) statsBar.hidden = false;
+  }
+
+  async function apiCounter(key, action = 'get') {
+    const url = action === 'up'
+      ? `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}/up`
+      : `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}/`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('counter failed');
+    const data = await res.json();
+    return typeof data.count === 'number' ? data.count : null;
+  }
+
+  async function trackShare() {
+    try {
+      const s = await apiCounter('shares', 'up');
+      displayStats(null, s);
+    } catch {
+      // Ignore offline/network errors silently
+    }
+  }
+
+  async function initStats() {
+    try {
+      const views = await apiCounter('views', isOwnerView ? 'get' : 'up');
+      const shares = await apiCounter('shares', 'get');
+      displayStats(views, shares);
+    } catch {
+      // Graceful fallback if counter service is unreachable
+      displayStats('—', '—');
+    }
+    if (isOwnerView && ownerModal) {
+      ownerModal.hidden = false;
+    }
+  }
+
+  if (ownerCloseBtn && ownerModal) {
+    ownerCloseBtn.addEventListener('click', () => {
+      ownerModal.hidden = true;
+    });
+  }
+
+  initStats();
 })();
