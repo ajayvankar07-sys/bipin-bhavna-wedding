@@ -615,8 +615,31 @@
         </button>
       </div>
       <p id="toast-msg" class="toast-msg" role="status" aria-live="polite"></p>
+      <p id="stats-bar" class="stats-bar" hidden>
+        જોવાયેલ: <strong id="view-count">—</strong> &bull; શેર: <strong id="share-count">—</strong>
+      </p>
     </footer>
   </main>
+
+  <!-- Dedicated Owner Stats View (Open with ?stats=1 at end of link) -->
+  <div id="owner-stats-modal" class="expired-screen" hidden aria-live="polite">
+    <div class="expired-card">
+      <p class="en-script" style="font-size:2rem;color:#457da3;margin-bottom:4px;">Card Analytics</p>
+      <h2>બિપીન &amp; ભાવના &bull; લાઈવ સ્ટેટ્સ</h2>
+      <div class="owner-stats-grid">
+        <div class="owner-stat-box">
+          <strong id="owner-views">—</strong>
+          <span>કુલ જોવાયેલ (Views)</span>
+        </div>
+        <div class="owner-stat-box">
+          <strong id="owner-shares">—</strong>
+          <span>કુલ શેર (Shares)</span>
+        </div>
+      </div>
+      <p class="expired-date" style="margin-top:16px;">કોઈ વ્યક્તિગત ડેટા કે કૂકીઝ સેવ થતા નથી.</p>
+      <button type="button" id="owner-stats-close" class="action-btn primary" style="margin-top:16px;">કાર્ડ જુઓ →</button>
+    </div>
+  </div>
 
   <!-- Floating Controls (Music & Replay) -->
   <button type="button" id="music-toggle" class="fab fab-left" aria-label="સંગીત ચાલુ કે બંધ કરો" title="સંગીત">
