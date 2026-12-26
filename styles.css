@@ -722,6 +722,10 @@ body.locked {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
+.details-panel[hidden] {
+  display: none;
+}
+
 .details-panel.fade-swap {
   opacity: 0;
   transform: translateY(6px);
@@ -827,6 +831,145 @@ body.locked {
   font-size: 0.82rem;
   color: var(--ice-700);
   font-weight: 500;
+}
+
+/* Mameru & Family Tree Accordions */
+.family-extra {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.family-extra[hidden] {
+  display: none;
+}
+
+.family-accordion {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(201, 162, 89, 0.55);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(27, 58, 80, 0.06);
+}
+
+.family-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #edf6fc 0%, #dfeef8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ice-900);
+}
+
+.family-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.family-accordion summary small {
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  background: rgba(246, 228, 184, 0.45);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.family-accordion-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(168, 206, 230, 0.45);
+  text-align: left;
+}
+
+.family-root-card {
+  background: linear-gradient(135deg, rgba(246, 228, 184, 0.3), rgba(209, 230, 244, 0.35));
+  border: 1px solid rgba(201, 162, 89, 0.5);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ice-900);
+  text-align: center;
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.family-subhead {
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+  margin: 10px 0 6px;
+}
+
+.family-branch {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(201, 162, 89, 0.5);
+}
+
+.branch-heading {
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ice-700);
+  margin-bottom: 6px;
+}
+
+.family-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.family-list > li {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  padding: 6px 10px;
+  background: #f6fbfe;
+  border-left: 3px solid var(--ice-400);
+  border-radius: 8px;
+}
+
+.family-list > li.member-highlight {
+  background: linear-gradient(135deg, #fffdf7 0%, #ebf5fc 100%);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+
+.member-children {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(111, 163, 199, 0.4);
+}
+
+.member-children small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.member-children ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.member-children li {
+  font-size: 0.82rem;
+  color: var(--ice-900);
+  font-weight: 600;
 }
 
 .card-wedding-date {
