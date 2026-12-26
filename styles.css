@@ -1088,6 +1088,22 @@ body.locked {
   font-weight: 600;
 }
 
+.groom-name-shine {
+  display: inline-block;
+  font-weight: 700;
+  background: linear-gradient(90deg, #163348 0%, #163348 35%, #b88b32 50%, #163348 65%, #163348 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: groomGoldShimmer 3.2s linear infinite;
+}
+
+@keyframes groomGoldShimmer {
+  0% { background-position: 100% center; }
+  100% { background-position: -120% center; }
+}
+
 .card-wedding-date {
   background: linear-gradient(135deg, var(--ice-700), var(--ice-900));
   color: #fff;
