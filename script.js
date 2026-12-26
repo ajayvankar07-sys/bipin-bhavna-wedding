@@ -45,32 +45,32 @@
       eventsHeading: 'શુભ પ્રસંગો • વર પક્ષ',
       events: [
         {
-          icon: '🌿',
+          icon: '✦',
           name: 'મંડપ રોપણ',
           time: '09 ફેબ્રુઆરી 2027, મંગળવાર'
         },
         {
-          icon: '🪔',
+          icon: '✦',
           name: 'ગાદી મુહૂર્ત',
           time: '10 ફેબ્રુઆરી 2027, બુધવાર • દક્ષાબેનના હસ્તે'
         },
         {
-          icon: '🌼',
+          icon: '✦',
           name: 'હલ્દી (પીઠી)',
           time: '10 ફેબ્રુઆરી 2027, બુધવાર • સાંજે 6:00 વાગ્યે'
         },
         {
-          icon: '💍',
+          icon: '✦',
           name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
           time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સવારે 9:30 વાગ્યે'
         },
         {
-          icon: '🍽️',
+          icon: '✦',
           name: 'કોથ ભોજન સમારંભ',
           time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સાંજે 8:30 વાગ્યે'
         },
         {
-          icon: '💃',
+          icon: '✦',
           name: 'દાંડિયા રાસ',
           time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • રાત્રે 12:30 વાગ્યે',
           highlights: [
@@ -119,7 +119,7 @@
                 subTitle: 'તેમના ૨ દીકરા:',
                 children: [
                   'અજયભાઈ ટોપણભાઈ જેપાર તથા તેમના પત્ની શાંતિબેન અજયભાઈ જેપાર',
-                  '👑 ચિ. બિપીનભાઈ ટોપણભાઈ જેપાર (વરરાજા)'
+                  'ચિ. બિપીનભાઈ ટોપણભાઈ જેપાર (વરરાજા)'
                 ]
               },
               { text: 'ડાયાભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની પ્રેમિલાબેન ડાયાભાઈ જેપાર' },
@@ -162,12 +162,12 @@
       eventsHeading: 'શુભ પ્રસંગો • કન્યા પક્ષ',
       events: [
         {
-          icon: '🌼',
+          icon: '✦',
           name: 'હલ્દી (પીઠી)',
           time: '10 ફેબ્રુઆરી 2027, બુધવાર • સાંજે 6:00 વાગ્યે'
         },
         {
-          icon: '💍',
+          icon: '✦',
           name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
           time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સવારે 9:30 વાગ્યે'
         }
@@ -201,7 +201,7 @@
     setTimeout(() => {
       curtainStage.classList.add('opened');
       boostPetals();
-      revealTimer = setTimeout(finishCurtainReveal, 3600);
+      revealTimer = setTimeout(finishCurtainReveal, 5200);
     }, 650);
   }
 
@@ -304,7 +304,7 @@
             extraHtml += `
               <details class="family-accordion" open>
                 <summary>
-                  <span>&#127873; ${data.mameru.title}</span>
+                  <span>${data.mameru.title}</span>
                   <small>${data.mameru.subtitle}</small>
                 </summary>
                 <div class="family-accordion-body">
@@ -322,7 +322,7 @@
             extraHtml += `
               <details class="family-accordion" open>
                 <summary>
-                  <span>&#128106; ${data.family.title}</span>
+                  <span>${data.family.title}</span>
                   <small>જેપાર પરિવાર</small>
                 </summary>
                 <div class="family-accordion-body">
