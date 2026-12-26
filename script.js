@@ -45,25 +45,114 @@
       eventsHeading: 'શુભ પ્રસંગો • વર પક્ષ',
       events: [
         {
+          icon: '🌿',
+          name: 'મંડપ રોપણ',
+          time: '09 ફેબ્રુઆરી 2027, મંગળવાર'
+        },
+        {
+          icon: '🪔',
+          name: 'ગાદી મુહૂર્ત',
+          time: '10 ફેબ્રુઆરી 2027, બુધવાર • દક્ષાબેનના હસ્તે'
+        },
+        {
           icon: '🌼',
           name: 'હલ્દી (પીઠી)',
           time: '10 ફેબ્રુઆરી 2027, બુધવાર • સાંજે 6:00 વાગ્યે'
         },
         {
           icon: '💍',
-          name: 'શુભ લગ્ન (હસ્ત મેળાપ)',
-          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર'
+          name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
+          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સવારે 9:30 વાગ્યે'
+        },
+        {
+          icon: '🍽️',
+          name: 'કોથ ભોજન સમારંભ',
+          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સાંજે 8:30 વાગ્યે'
         },
         {
           icon: '💃',
           name: 'દાંડિયા રાસ',
-          time: '11 ફેબ્રુઆરી 2027 • રાત્રે 12:00 વાગ્યે',
+          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • રાત્રે 12:30 વાગ્યે',
           highlights: [
+            'ફક્ત ડીજે માથે — કોઈ કલાકાર નહીં',
             'વર-કન્યાની ગ્રાન્ડ એન્ટ્રી',
             'પરિવારના ખાસ ડાન્સ પર્ફોર્મન્સ'
           ]
         }
-      ]
+      ],
+      mameru: {
+        title: 'રૂડું મામેરું',
+        subtitle: 'ગણેશ નગર નિવાસી (સીજુ પરિવાર)',
+        members: [
+          'સ્વ. બુધાભાઈ દાદુભાઈ સીજુ',
+          'સ્વ. ધનબાઈ બુધાભાઈ સીજુ',
+          'નાનાશ્રી પાબાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની પરમાબેન પાબાભાઈ સીજુ',
+          'નાના સ્વ. જુમાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની કાનબાઈ જુમાભાઈ સીજુ',
+          'મામાશ્રી દામજીભાઈ બુધાભાઈ સીજુ',
+          'મામાશ્રી લક્ષ્મીબેન દામજીભાઈ સીજુ',
+          'મામાશ્રી રવિભાઈ પાંચણભાઈ સીજુ'
+        ],
+        cousinsTitle: 'મામા પુત્ર',
+        cousins: [
+          'પ્રવીણભાઈ દામજીભાઈ સીજુ તથા તેમના પત્ની રસીલાબેન પ્રવીણભાઈ સીજુ',
+          'પ્રકાશભાઈ દામજીભાઈ સીજુ તથા તેમના પત્ની આશાબેન પ્રકાશભાઈ સીજુ',
+          'કુમાર મુકેશભાઈ દામજીભાઈ સીજુ'
+        ]
+      },
+      family: {
+        title: 'બિપીનભાઈનું કુટુંબ',
+        roots: 'સ્વ. લખુભાઈ ખેંગારભાઈ જેપાર તથા તેમના પત્ની સ્વ. સામાબેન લખુભાઈ જેપાર',
+        sonsTitle: 'તેમના ૪ સુપુત્રો',
+        sons: [
+          'પાલાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની ભાનાબેન પાલાભાઈ જેપાર',
+          'ધીરાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની સામાબેન ધીરાભાઈ જેપાર',
+          'પૂજાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની પરમાબેન પૂજાભાઈ જેપાર',
+          'સ્વ. ચાપશીભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની સ્વ. હીમાબેન ચાપશીભાઈ જેપાર'
+        ],
+        branches: [
+          {
+            heading: 'પાલાભાઈ લખુભાઈનો પરિવાર (૪ દીકરા)',
+            members: [
+              {
+                text: 'ટોપણભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની જસુબેન ટોપણભાઈ જેપાર',
+                highlight: true,
+                subTitle: 'તેમના ૨ દીકરા:',
+                children: [
+                  'અજયભાઈ ટોપણભાઈ જેપાર તથા તેમના પત્ની શાંતિબેન અજયભાઈ જેપાર',
+                  '👑 ચિ. બિપીનભાઈ ટોપણભાઈ જેપાર (વરરાજા)'
+                ]
+              },
+              { text: 'ડાયાભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની પ્રેમિલાબેન ડાયાભાઈ જેપાર' },
+              { text: 'વીરજીભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની સ્વ. ચંપાબેન વીરજીભાઈ જેપાર' },
+              { text: 'નરશીભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની હીરાબેન નરશીભાઈ જેપાર' }
+            ]
+          },
+          {
+            heading: 'ધીરાભાઈનો પરિવાર (૪ દીકરા)',
+            members: [
+              { text: 'અરવિંદભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની દમયંતીબેન અરવિંદભાઈ જેપાર' },
+              { text: 'હીરજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની ઉમિયાબેન હીરજીભાઈ જેપાર' },
+              { text: 'દેવજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની નીતાબેન દેવજીભાઈ જેપાર' },
+              { text: 'દામજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની પૂનમબેન દામજીભાઈ જેપાર' }
+            ]
+          },
+          {
+            heading: 'પૂજાભાઈનો પરિવાર (૨ દીકરા)',
+            members: [
+              { text: 'માવજીભાઈ પૂજાભાઈ જેપાર તથા તેમના પત્ની કમદાબેન માવજીભાઈ જેપાર' },
+              { text: 'કુમાર જયંતીભાઈ પૂજાભાઈ જેપાર' }
+            ]
+          },
+          {
+            heading: 'સ્વ. ચાપશીભાઈનો પરિવાર (૩ દીકરા)',
+            members: [
+              { text: 'અજયભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની રમીલાબેન અજયભાઈ જેપાર' },
+              { text: 'હરજીભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની રમીલાબેન હરજીભાઈ જેપાર' },
+              { text: 'કાનજીભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની અનિતાબેન કાનજીભાઈ જેપાર' }
+            ]
+          }
+        ]
+      }
     },
     bride: {
       badge: 'કન્યા પક્ષની વિગતો',
@@ -79,8 +168,8 @@
         },
         {
           icon: '💍',
-          name: 'શુભ લગ્ન (હસ્ત મેળાપ)',
-          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર'
+          name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
+          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સવારે 9:30 વાગ્યે'
         }
       ]
     }
@@ -153,16 +242,35 @@
   const eventsHeading = document.getElementById('events-heading');
   const eventsList = document.getElementById('events-list');
 
-  function renderSide(side) {
+  let activeSide = null;
+
+  function hideDetails() {
+    activeSide = null;
+    portraitButtons.forEach(btn => {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-selected', 'false');
+    });
+    detailsPanel.hidden = true;
+  }
+
+  function renderSide(side, scrollIntoView = false) {
     const data = FAMILY_DATA[side];
     if (!data) return;
 
+    // Toggle closed if clicking the already-selected photo
+    if (activeSide === side && !detailsPanel.hidden) {
+      hideDetails();
+      return;
+    }
+
+    activeSide = side;
     portraitButtons.forEach(btn => {
       const isActive = btn.dataset.side === side;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-selected', String(isActive));
     });
 
+    detailsPanel.hidden = false;
     detailsPanel.classList.add('fade-swap');
     setTimeout(() => {
       panelBadge.textContent = data.badge;
@@ -188,14 +296,78 @@
         })
         .join('');
 
+      const familyExtra = document.getElementById('family-extra');
+      if (familyExtra) {
+        if (data.mameru || data.family) {
+          let extraHtml = '';
+          if (data.mameru) {
+            extraHtml += `
+              <details class="family-accordion" open>
+                <summary>
+                  <span>&#127873; ${data.mameru.title}</span>
+                  <small>${data.mameru.subtitle}</small>
+                </summary>
+                <div class="family-accordion-body">
+                  <ul class="family-list">
+                    ${data.mameru.members.map(m => `<li>${m}</li>`).join('')}
+                  </ul>
+                  <p class="family-subhead">${data.mameru.cousinsTitle}</p>
+                  <ul class="family-list">
+                    ${data.mameru.cousins.map(c => `<li>${c}</li>`).join('')}
+                  </ul>
+                </div>
+              </details>`;
+          }
+          if (data.family) {
+            extraHtml += `
+              <details class="family-accordion" open>
+                <summary>
+                  <span>&#128106; ${data.family.title}</span>
+                  <small>જેપાર પરિવાર</small>
+                </summary>
+                <div class="family-accordion-body">
+                  <div class="family-root-card">${data.family.roots}</div>
+                  <p class="family-subhead">${data.family.sonsTitle}</p>
+                  <ul class="family-list">
+                    ${data.family.sons.map(s => `<li>${s}</li>`).join('')}
+                  </ul>
+                  ${data.family.branches.map(br => `
+                    <div class="family-branch">
+                      <p class="branch-heading">${br.heading}</p>
+                      <ul class="family-list">
+                        ${br.members.map(m => `
+                          <li class="${m.highlight ? 'member-highlight' : ''}">
+                            <span>${m.text}</span>
+                            ${m.children ? `
+                              <div class="member-children">
+                                <small>${m.subTitle}</small>
+                                <ul>${m.children.map(ch => `<li>${ch}</li>`).join('')}</ul>
+                              </div>` : ''}
+                          </li>`).join('')}
+                      </ul>
+                    </div>`).join('')}
+                </div>
+              </details>`;
+          }
+          familyExtra.innerHTML = extraHtml;
+          familyExtra.hidden = false;
+        } else {
+          familyExtra.innerHTML = '';
+          familyExtra.hidden = true;
+        }
+      }
+
       detailsPanel.classList.remove('fade-swap');
+      if (scrollIntoView) {
+        detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }, 180);
   }
 
   portraitButtons.forEach(btn => {
-    btn.addEventListener('click', () => renderSide(btn.dataset.side));
+    btn.addEventListener('click', () => renderSide(btn.dataset.side, true));
   });
-  renderSide('groom');
+  hideDetails();
 
   /* =========================================================
      5. FEBRUARY 2027 CALENDAR INSIDE EMBROIDERY HOOP
