@@ -1513,6 +1513,47 @@ body.locked {
   min-height: 20px;
 }
 
+.stats-bar {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: rgba(235, 246, 253, 0.8);
+  letter-spacing: 0.03em;
+}
+
+.stats-bar[hidden] {
+  display: none;
+}
+
+.owner-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.owner-stat-box {
+  background: linear-gradient(155deg, #f4fafe 0%, #e5f1f9 100%);
+  border: 1px solid rgba(185, 146, 74, 0.45);
+  border-radius: 14px;
+  padding: 16px 10px;
+}
+
+.owner-stat-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--ice-900);
+  line-height: 1.05;
+}
+
+.owner-stat-box span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 /* Floating Controls */
 .fab {
   position: fixed;
