@@ -64,40 +64,14 @@
       <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
     </div>
 
-    <!-- Front header text sitting on top of the closed curtains -->
-    <div id="cover-header" class="cover-header">
-      <p class="cover-shubh">શુભ વિવાહ</p>
-      <h1 class="cover-names">
-        <span>બિપીન</span>
-        <span class="cover-amp">&amp;</span>
-        <span>ભાવના</span>
-      </h1>
-      <p class="cover-date">૧૧ ફેબ્રુઆરી ૨૦૨૭ &bull; ગુરુવાર</p>
-    </div>
+    <!-- Horizontal Silk Ribbon Band + Center Satin Bow (inspired by 2nd video) -->
+    <div class="horizontal-ribbon-band left-band" aria-hidden="true"></div>
+    <div class="horizontal-ribbon-band right-band" aria-hidden="true"></div>
 
-    <!-- Interactive Corset / Lace-up Satin Ribbon -->
-    <button id="ribbon-trigger" class="ribbon-trigger" type="button" aria-label="રિબન ખોલવા અહીં ટચ કરો">
-      <svg id="corset-ribbon-svg" class="corset-ribbon-svg" viewBox="0 0 280 370" xmlns="http://www.w3.org/2000/svg">
+    <!-- Interactive Center Satin Bow -->
+    <button id="ribbon-trigger" class="ribbon-trigger center-bow-trigger" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
+      <svg id="corset-ribbon-svg" class="center-bow-svg" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- Deep realistic satin silk shading -->
-          <linearGradient id="satinH" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#214661" />
-            <stop offset="18%" stop-color="#4e84a9" />
-            <stop offset="36%" stop-color="#b7dbf2" />
-            <stop offset="48%" stop-color="#f2faff" />
-            <stop offset="60%" stop-color="#87b6d6" />
-            <stop offset="82%" stop-color="#3c6e91" />
-            <stop offset="100%" stop-color="#1c3c52" />
-          </linearGradient>
-          <linearGradient id="satinV" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#1c3c52" />
-            <stop offset="22%" stop-color="#4b81a6" />
-            <stop offset="44%" stop-color="#c4e2f5" />
-            <stop offset="52%" stop-color="#f7fcff" />
-            <stop offset="66%" stop-color="#6fa2c5" />
-            <stop offset="88%" stop-color="#2f5e80" />
-            <stop offset="100%" stop-color="#19354a" />
-          </linearGradient>
           <radialGradient id="satinLoopL" cx="38%" cy="35%" r="65%">
             <stop offset="0%" stop-color="#f2faff" />
             <stop offset="28%" stop-color="#a8d1ec" />
@@ -112,149 +86,43 @@
             <stop offset="88%" stop-color="#234a66" />
             <stop offset="100%" stop-color="#163044" />
           </radialGradient>
+          <linearGradient id="satinTail" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1c3c52" />
+            <stop offset="30%" stop-color="#5d94b8" />
+            <stop offset="50%" stop-color="#e5f4fc" />
+            <stop offset="72%" stop-color="#4f84a8" />
+            <stop offset="100%" stop-color="#183448" />
+          </linearGradient>
           <radialGradient id="satinKnot" cx="42%" cy="34%" r="62%">
             <stop offset="0%" stop-color="#ffffff" />
             <stop offset="30%" stop-color="#b4d9f1" />
             <stop offset="68%" stop-color="#477ca2" />
             <stop offset="100%" stop-color="#1d3d54" />
           </radialGradient>
-          <!-- Realistic antique brass/gold ring -->
-          <radialGradient id="goldEyelet" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#fff4d1" />
-            <stop offset="32%" stop-color="#d8b36a" />
-            <stop offset="70%" stop-color="#8b6729" />
-            <stop offset="100%" stop-color="#4d3611" />
-          </radialGradient>
-          <!-- Realistic glossy pearl -->
-          <radialGradient id="pearlGrad" cx="32%" cy="28%" r="70%">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="40%" stop-color="#f8f2e6" />
-            <stop offset="78%" stop-color="#d8ceb9" />
-            <stop offset="100%" stop-color="#9e927c" />
-          </radialGradient>
-          <radialGradient id="iceGem" cx="35%" cy="30%" r="68%">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="30%" stop-color="#b8def5" />
-            <stop offset="72%" stop-color="#4f8ab3" />
-            <stop offset="100%" stop-color="#1e4460" />
-          </radialGradient>
           <filter id="deepShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f2433" flood-opacity="0.46"/>
-          </filter>
-          <filter id="softCast" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0e2230" flood-opacity="0.38"/>
+            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f2433" flood-opacity="0.45"/>
           </filter>
         </defs>
-
-        <!-- Realistic Recessed Metallic Eyelets (3 pairs) -->
-        <g class="eyelets" filter="url(#softCast)">
-          <circle cx="84" cy="36" r="9.5" fill="url(#goldEyelet)"/>
-          <circle cx="84" cy="36" r="5" fill="#172f42"/>
-          <circle cx="84" cy="36" r="3.6" fill="#091520"/>
-          <circle cx="196" cy="36" r="9.5" fill="url(#goldEyelet)"/>
-          <circle cx="196" cy="36" r="5" fill="#172f42"/>
-          <circle cx="196" cy="36" r="3.6" fill="#091520"/>
-
-          <circle cx="92" cy="100" r="9.5" fill="url(#goldEyelet)"/>
-          <circle cx="92" cy="100" r="5" fill="#172f42"/>
-          <circle cx="92" cy="100" r="3.6" fill="#091520"/>
-          <circle cx="188" cy="100" r="9.5" fill="url(#goldEyelet)"/>
-          <circle cx="188" cy="100" r="5" fill="#172f42"/>
-          <circle cx="188" cy="100" r="3.6" fill="#091520"/>
-
-          <circle cx="102" cy="164" r="9.5" fill="url(#goldEyelet)"/>
-          <circle cx="102" cy="164" r="5" fill="#172f42"/>
-          <circle cx="102" cy="164" r="3.6" fill="#091520"/>
-          <circle cx="178" cy="164" r="9.5" fill="url(#goldEyelet)"/>
-          <circle cx="178" cy="164" r="5" fill="#172f42"/>
-          <circle cx="178" cy="164" r="3.6" fill="#091520"/>
-        </g>
-
-        <!-- Realistic Flat Satin Criss-Cross Strands with Edge Creases -->
-        <g class="lace-strands" filter="url(#deepShadow)">
-          <g class="lace-strand s1">
-            <path d="M84 36 C118 58, 152 76, 188 100" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
-            <path d="M84 34 C118 56, 152 74, 188 98" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </g>
-          <g class="lace-strand s2">
-            <path d="M196 36 C162 58, 128 76, 92 100" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
-            <path d="M196 34 C162 56, 128 74, 92 98" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </g>
-          <g class="lace-strand s3">
-            <path d="M92 100 C122 124, 150 142, 178 164" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
-            <path d="M92 98 C122 122, 150 140, 178 162" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </g>
-          <g class="lace-strand s4">
-            <path d="M188 100 C158 124, 130 142, 102 164" stroke="url(#satinH)" stroke-width="13" stroke-linecap="round" fill="none"/>
-            <path d="M188 98 C158 122, 130 140, 102 162" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
-          </g>
-          <g class="lace-strand s5">
-            <path d="M102 164 C118 182, 130 194, 140 202" stroke="url(#satinV)" stroke-width="12" stroke-linecap="round" fill="none"/>
-          </g>
-          <g class="lace-strand s6">
-            <path d="M178 164 C162 182, 150 194, 140 202" stroke="url(#satinV)" stroke-width="12" stroke-linecap="round" fill="none"/>
-          </g>
-        </g>
-
-        <!-- Realistic Folded Satin Bow + Bridal Pearl & Kundan Latkan Tassel -->
         <g class="ribbon-bow-group" filter="url(#deepShadow)">
-          <!-- Flowing satin tails with slight curl and highlight -->
-          <path d="M134 212 C118 248, 96 280, 76 302 L98 296 C112 272, 126 244, 138 218 Z" fill="url(#satinV)"/>
-          <path d="M135 216 C120 248, 100 278, 84 298" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="none"/>
-          <path d="M146 212 C162 248, 184 280, 204 302 L182 296 C168 272, 154 244, 142 218 Z" fill="url(#satinV)"/>
-          <path d="M145 216 C160 248, 180 278, 196 298" stroke="rgba(255,255,255,0.38)" stroke-width="2.2" fill="none"/>
-
-          <!-- Inner dark hollow depth inside bow loops -->
-          <path d="M136 204 C98 176, 58 190, 70 222 C78 240, 108 226, 136 210 Z" fill="#17344a" opacity="0.55"/>
-          <path d="M144 204 C182 176, 222 190, 210 222 C202 240, 172 226, 144 210 Z" fill="#17344a" opacity="0.55"/>
-
-          <!-- Left & Right Satin Bow Loops with natural creases -->
-          <path d="M138 202 C100 162, 42 178, 56 224 C66 254, 110 228, 138 208 Z" fill="url(#satinLoopL)"/>
-          <path d="M126 204 C96 184, 68 194, 64 214" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <path d="M130 207 C98 206, 76 218, 66 228" stroke="rgba(22,52,74,0.32)" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-          <path d="M142 202 C180 162, 238 178, 224 224 C214 254, 170 228, 142 208 Z" fill="url(#satinLoopR)"/>
-          <path d="M154 204 C184 184, 212 194, 216 214" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <path d="M150 207 C182 206, 204 218, 214 228" stroke="rgba(22,52,74,0.32)" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-          <!-- Realistic gathered center knot -->
-          <rect x="123" y="191" width="34" height="28" rx="11" fill="url(#satinKnot)"/>
-          <path d="M129 197 Q140 202 151 197" stroke="rgba(22,52,74,0.28)" stroke-width="1.4" fill="none"/>
-          <path d="M128 210 Q140 215 152 210" stroke="rgba(22,52,74,0.32)" stroke-width="1.4" fill="none"/>
-
-          <!-- Bridal Gold & Pearl Latkan Tassel -->
-          <g class="latkan">
-            <line x1="140" y1="219" x2="140" y2="246" stroke="url(#goldEyelet)" stroke-width="3"/>
-            <circle cx="140" cy="249" r="6.5" fill="url(#pearlGrad)"/>
-            <!-- Beaded cap -->
-            <path d="M120 278 Q140 246 160 278 Z" fill="url(#goldEyelet)"/>
-            <path d="M124 275 Q140 253 156 275" stroke="rgba(255,244,209,0.55)" stroke-width="1.5" fill="none"/>
-            <!-- Pearl strands + gemstone center drop -->
-            <g stroke="#b69045" stroke-width="1.15">
-              <line x1="124" y1="278" x2="119" y2="322"/>
-              <line x1="132" y1="278" x2="130" y2="336"/>
-              <line x1="140" y1="278" x2="140" y2="346"/>
-              <line x1="148" y1="278" x2="150" y2="336"/>
-              <line x1="156" y1="278" x2="161" y2="322"/>
-            </g>
-            <!-- Mini pearls midway -->
-            <circle cx="122" cy="298" r="2.6" fill="url(#pearlGrad)"/>
-            <circle cx="131" cy="306" r="2.6" fill="url(#pearlGrad)"/>
-            <circle cx="140" cy="312" r="2.8" fill="url(#pearlGrad)"/>
-            <circle cx="149" cy="306" r="2.6" fill="url(#pearlGrad)"/>
-            <circle cx="158" cy="298" r="2.6" fill="url(#pearlGrad)"/>
-            <!-- Bottom pearls & crystal drop -->
-            <circle cx="119" cy="324" r="4.2" fill="url(#pearlGrad)"/>
-            <circle cx="130" cy="338" r="4.4" fill="url(#pearlGrad)"/>
-            <circle cx="140" cy="350" r="6" fill="url(#iceGem)" stroke="#e4c37b" stroke-width="1.2"/>
-            <circle cx="150" cy="338" r="4.4" fill="url(#pearlGrad)"/>
-            <circle cx="161" cy="324" r="4.2" fill="url(#pearlGrad)"/>
-          </g>
+          <!-- Flowing satin tails -->
+          <path d="M132 76 C108 118, 86 144, 62 166 L90 160 C110 136, 128 106, 140 82 Z" fill="url(#satinTail)"/>
+          <path d="M148 76 C172 118, 194 144, 218 166 L190 160 C170 136, 152 106, 140 82 Z" fill="url(#satinTail)"/>
+          <!-- Inner loop depth -->
+          <path d="M136 66 C88 20, 26 36, 40 82 C50 112, 96 92, 136 74 Z" fill="#17344a" opacity="0.46"/>
+          <path d="M144 66 C192 20, 254 36, 240 82 C230 112, 184 92, 144 74 Z" fill="#17344a" opacity="0.46"/>
+          <!-- Left & Right satin loops -->
+          <path d="M138 64 C84 10, 12 30, 28 84 C40 124, 98 98, 138 72 Z" fill="url(#satinLoopL)"/>
+          <path d="M122 66 C82 40, 48 52, 42 76" stroke="rgba(255,255,255,0.56)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M142 64 C196 10, 268 30, 252 84 C240 124, 182 98, 142 72 Z" fill="url(#satinLoopR)"/>
+          <path d="M158 66 C198 40, 232 52, 238 76" stroke="rgba(255,255,255,0.56)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <!-- Gathered center knot -->
+          <rect x="119" y="50" width="42" height="36" rx="14" fill="url(#satinKnot)"/>
+          <path d="M126 59 Q140 65 154 59" stroke="rgba(22,52,74,0.28)" stroke-width="1.5" fill="none"/>
+          <path d="M126 75 Q140 81 154 75" stroke="rgba(22,52,74,0.32)" stroke-width="1.5" fill="none"/>
         </g>
       </svg>
       <span class="ribbon-hint">
-        <span class="pulse-dot"></span>
-        રિબન ખોલવા અહીં ટચ કરો
+        આમંત્રણ ખોલવા અહીં ટચ કરો
       </span>
     </button>
   </div>
