@@ -102,11 +102,11 @@
         title: 'રૂડું મામેરું',
         subtitle: 'ગણેશ નગર નિવાસી (સીજુ પરિવાર)',
         members: [
-          'સ્વ. બુદ્ધાભાઈ દાદુભાઈ સીજુ',
-          'સ્વ. ધનબાઈ બુદ્ધાભાઈ સીજુ',
+          'સ્વ. બુદ્ધભાઈ દાદુભાઈ સીજુ',
+          'સ્વ. ધનબાઈ બુદ્ધભાઈ સીજુ',
           'નાનાશ્રી પાબાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની પરમાબેન પાબાભાઈ સીજુ',
           'નાના સ્વ. જુમાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની કાનબાઈ જુમાભાઈ સીજુ',
-          'મામાશ્રી દામજીભાઈ બુદ્ધાભાઈ સીજુ',
+          'મામાશ્રી દામજીભાઈ બુદ્ધભાઈ સીજુ',
           'મામાશ્રી લક્ષ્મીબેન દામજીભાઈ સીજુ',
           'મામાશ્રી રવિભાઈ પાંચણભાઈ સીજુ'
         ],
@@ -384,10 +384,36 @@
             : '';
           const particleCount = ev.theme === 'theme-haldi' || ev.theme === 'theme-midnight' ? 12 : 8;
           const particlesHtml = `<div class="story-fx" aria-hidden="true">${Array.from({ length: particleCount }, (_, k) => `<i style="--x:${(k * 9 + 6) % 92}%;--d:${(k * 0.47).toFixed(2)}s;--t:${(3.8 + (k % 4) * 0.9).toFixed(1)}s"></i>`).join('')}</div>`;
+          const dandiyaHtml = ev.name.includes('દાંડિયા રાસ')
+            ? `<div class="dandiya-emblem" aria-hidden="true">
+                <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                  <g class="dandiya-left">
+                    <rect x="33" y="10" width="6" height="52" rx="3" fill="#e6a817"/>
+                    <rect x="33" y="18" width="6" height="5" fill="#c93b5a"/>
+                    <rect x="33" y="30" width="6" height="5" fill="#f6e4b8"/>
+                    <rect x="33" y="42" width="6" height="5" fill="#c93b5a"/>
+                    <circle cx="36" cy="64" r="3.5" fill="#f6e4b8"/>
+                  </g>
+                  <g class="dandiya-right">
+                    <rect x="41" y="10" width="6" height="52" rx="3" fill="#4f93b8"/>
+                    <rect x="41" y="18" width="6" height="5" fill="#f6e4b8"/>
+                    <rect x="41" y="30" width="6" height="5" fill="#c93b5a"/>
+                    <rect x="41" y="42" width="6" height="5" fill="#f6e4b8"/>
+                    <circle cx="44" cy="64" r="3.5" fill="#f6e4b8"/>
+                  </g>
+                  <g class="dandiya-spark" stroke="#ffe599" stroke-width="2" stroke-linecap="round">
+                    <line x1="40" y1="14" x2="40" y2="20"/>
+                    <line x1="28" y1="22" x2="33" y2="25"/>
+                    <line x1="52" y1="22" x2="47" y2="25"/>
+                  </g>
+                </svg>
+              </div>`
+            : '';
           return `
           <article class="story-card ${ev.theme || 'theme-ice'}" style="--i:${idx}">
             ${particlesHtml}
             <div class="story-content">
+              ${dandiyaHtml}
               <div class="story-date-row">
                 <span class="story-day">${ev.day}</span>
                 <span class="story-month">${ev.month}</span>
