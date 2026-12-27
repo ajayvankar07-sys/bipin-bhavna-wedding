@@ -45,39 +45,57 @@
       eventsHeading: 'શુભ પ્રસંગો • વર પક્ષ',
       events: [
         {
-          icon: '✦',
+          day: '09',
+          month: 'ફેબ્રુઆરી 2027, મંગળવાર',
           name: 'મંડપ રોપણ',
-          time: '09 ફેબ્રુઆરી 2027, મંગળવાર'
+          time: 'શુભ મુહૂર્તે',
+          note: 'આશીર્વાદ અને મંગલ શરૂઆત',
+          theme: 'theme-sage'
         },
         {
-          icon: '✦',
+          day: '10',
+          month: 'ફેબ્રુઆરી 2027, બુધવાર',
           name: 'ગાદી મુહૂર્ત',
-          time: '10 ફેબ્રુઆરી 2027, બુધવાર • દક્ષાબેનના હસ્તે'
+          time: 'દક્ષાબેનના હસ્તે',
+          note: 'પરિવારના સ્નેહ અને શુભેચ્છાઓ સાથે',
+          theme: 'theme-ivory'
         },
         {
-          icon: '✦',
+          day: '10',
+          month: 'ફેબ્રુઆરી 2027, બુધવાર',
           name: 'હલ્દી (પીઠી)',
-          time: '10 ફેબ્રુઆરી 2027, બુધવાર • સાંજે 6:00 વાગ્યે'
+          time: 'સાંજે 6:00 વાગ્યે',
+          note: 'સુનહરા રંગો અને ખુશીઓની સાંજ',
+          theme: 'theme-haldi'
         },
         {
-          icon: '✦',
+          day: '11',
+          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
           name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
-          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સવારે 9:30 વાગ્યે'
+          time: 'સવારે 9:30 વાગ્યે',
+          note: 'બે હૃદયોનું પવિત્ર મિલન',
+          theme: 'theme-ice'
         },
         {
-          icon: '✦',
+          day: '11',
+          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
           name: 'કોથ ભોજન સમારંભ',
-          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સાંજે 8:30 વાગ્યે'
+          time: 'સાંજે 8:30 વાગ્યે',
+          note: 'આપશ્રીનું સહકુટુંબ સ્નેહપૂર્ણ સ્વાગત',
+          theme: 'theme-twilight'
         },
         {
-          icon: '✦',
+          day: '11',
+          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
           name: 'દાંડિયા રાસ',
-          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • રાત્રે 12:30 વાગ્યે',
+          time: 'રાત્રે 12:30 વાગ્યે',
+          note: 'સંગીત અને આનંદની રાત્રી',
           highlights: [
             'ફક્ત ડીજે માથે — કોઈ કલાકાર નહીં',
             'વર-કન્યાની ગ્રાન્ડ એન્ટ્રી',
             'પરિવારના ખાસ ડાન્સ પર્ફોર્મન્સ'
-          ]
+          ],
+          theme: 'theme-midnight'
         }
       ],
       mameru: {
@@ -162,14 +180,20 @@
       eventsHeading: 'શુભ પ્રસંગો • કન્યા પક્ષ',
       events: [
         {
-          icon: '✦',
+          day: '10',
+          month: 'ફેબ્રુઆરી 2027, બુધવાર',
           name: 'હલ્દી (પીઠી)',
-          time: '10 ફેબ્રુઆરી 2027, બુધવાર • સાંજે 6:00 વાગ્યે'
+          time: 'સાંજે 6:00 વાગ્યે',
+          note: 'સુનહરા રંગો અને ખુશીઓની સાંજ',
+          theme: 'theme-haldi'
         },
         {
-          icon: '✦',
+          day: '11',
+          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
           name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
-          time: '11 ફેબ્રુઆરી 2027, ગુરુવાર • સવારે 9:30 વાગ્યે'
+          time: 'સવારે 9:30 વાગ્યે',
+          note: 'બે હૃદયોનું પવિત્ર મિલન',
+          theme: 'theme-ice'
         }
       ]
     }
@@ -280,21 +304,26 @@
       eventsHeading.textContent = data.eventsHeading;
 
       eventsList.innerHTML = data.events
-        .map(ev => {
+        .map((ev, idx) => {
           const highlightsHtml = ev.highlights
-            ? `<ul class="event-highlights">${ev.highlights.map(h => `<li>&#10024; ${h}</li>`).join('')}</ul>`
+            ? `<ul class="story-highlights">${ev.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`
             : '';
           return `
-          <div class="event-item">
-            <span class="event-icon" aria-hidden="true">${ev.icon}</span>
-            <div class="event-info">
-              <strong>${ev.name}</strong>
-              <span>${ev.time}</span>
-              ${highlightsHtml}
+          <article class="story-card ${ev.theme || 'theme-ice'}" style="--i:${idx}">
+            <div class="story-date-row">
+              <span class="story-day">${ev.day}</span>
+              <span class="story-month">${ev.month}</span>
             </div>
-          </div>`;
+            <h5 class="story-title">${ev.name}</h5>
+            <p class="story-time">${ev.time}</p>
+            ${ev.note ? `<p class="story-note">${ev.note}</p>` : ''}
+            ${highlightsHtml}
+            <div class="story-ornament" aria-hidden="true">&#10047;</div>
+          </article>`;
         })
         .join('');
+
+      observeStoryCards();
 
       const familyExtra = document.getElementById('family-extra');
       if (familyExtra) {
@@ -362,6 +391,26 @@
         detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }, 180);
+  }
+
+  // Smooth editorial scroll-reveal observer for event scenes
+  let storyObserver = null;
+  function observeStoryCards() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.story-card').forEach(el => el.classList.add('in-view'));
+      return;
+    }
+    if (!storyObserver) {
+      storyObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            storyObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+    }
+    document.querySelectorAll('.story-card').forEach(el => storyObserver.observe(el));
   }
 
   portraitButtons.forEach(btn => {
