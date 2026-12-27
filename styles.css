@@ -1037,39 +1037,52 @@ body.locked {
 }
 
 .family-branch {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(201, 162, 89, 0.5);
+  margin-top: 14px;
+  padding: 14px 14px 12px;
+  background: linear-gradient(165deg, #f9fcff 0%, #edf6fc 100%);
+  border: 1px solid rgba(185, 146, 74, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(27, 58, 80, 0.06);
 }
 
 .branch-heading {
   font-family: 'Noto Serif Gujarati', serif;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  color: var(--ice-700);
-  margin-bottom: 6px;
+  color: var(--ice-900);
+  text-align: center;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(185, 146, 74, 0.42);
 }
 
 .family-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
 }
 
 .family-list > li {
-  font-size: 0.83rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.6;
   color: var(--text-main);
-  padding: 6px 10px;
-  background: #f6fbfe;
-  border-left: 3px solid var(--ice-400);
-  border-radius: 8px;
+  padding: 7px 4px;
+  background: transparent;
+  border-bottom: 1px dashed rgba(111, 163, 199, 0.35);
+  border-radius: 0;
+}
+
+.family-list > li:last-child {
+  border-bottom: none;
 }
 
 .family-list > li.member-highlight {
-  background: linear-gradient(135deg, #fffdf7 0%, #ebf5fc 100%);
-  border-left-color: var(--gold);
+  background: linear-gradient(135deg, rgba(255, 252, 240, 0.88) 0%, rgba(235, 245, 252, 0.7) 100%);
+  border: 1px solid rgba(185, 146, 74, 0.45);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 6px;
   font-weight: 600;
 }
 
@@ -1360,10 +1373,11 @@ body.locked {
 }
 
 .story-day {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.65rem;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 2.3rem;
   font-weight: 700;
-  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
   letter-spacing: 0.02em;
 }
 
@@ -1503,11 +1517,12 @@ body.locked {
 
 .cd-num {
   display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.85rem;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 1.6rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ice-900);
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 .cd-unit {
@@ -1717,11 +1732,12 @@ body.locked {
 
 .owner-stat-box strong {
   display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.1rem;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 1.9rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ice-900);
-  line-height: 1.05;
+  line-height: 1.1;
 }
 
 .owner-stat-box span {
