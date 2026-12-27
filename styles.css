@@ -1756,18 +1756,6 @@ body.locked {
 }
 .story-card.theme-ivory .story-day { color: #9c722c; }
 
-.story-card.theme-haldi {
-  background: linear-gradient(165deg, #fffbe8 0%, #fae6a8 100%);
-  color: #4f3610;
-}
-.story-card.theme-haldi .story-day { color: #9d6812; }
-
-.story-card.theme-ice {
-  background: linear-gradient(165deg, #f6fbfe 0%, #d8ebf7 100%);
-  color: #163348;
-}
-.story-card.theme-ice .story-day { color: #8c6a2c; }
-
 .story-card.theme-twilight {
   background: linear-gradient(165deg, #2d4c68 0%, #1a3044 100%);
   color: #f7f3ea;
@@ -1783,6 +1771,53 @@ body.locked {
 }
 .story-card.theme-midnight::before { border-color: rgba(246, 228, 184, 0.3); }
 .story-card.theme-midnight .story-day { color: #f6e4b8; }
+
+/* Animated traditional Gujarati Dandiya sticks emblem */
+.dandiya-emblem {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dandiya-emblem svg {
+  width: 74px;
+  height: 74px;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(246, 228, 184, 0.55));
+}
+
+.dandiya-left {
+  transform-origin: 36px 56px;
+  animation: dandiyaTapL 1.15s ease-in-out infinite;
+}
+
+.dandiya-right {
+  transform-origin: 44px 56px;
+  animation: dandiyaTapR 1.15s ease-in-out infinite;
+}
+
+.dandiya-spark {
+  transform-origin: 40px 26px;
+  animation: dandiyaSpark 1.15s ease-in-out infinite;
+}
+
+@keyframes dandiyaTapL {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes dandiyaTapR {
+  0%, 100% { transform: rotate(16deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+@keyframes dandiyaSpark {
+  0%, 38%, 68%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
 
 /* Hanging Brass-Tag Countdown (inspired by video end scene!) */
 .countdown-grid {
