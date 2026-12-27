@@ -218,6 +218,58 @@ body.locked {
   text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }
 
+/* Horizontal Satin Ribbon Band + Center Bow (2nd video style) */
+.horizontal-ribbon-band {
+  position: fixed;
+  top: 50%;
+  width: 50.4%;
+  height: 22px;
+  transform: translateY(-50%);
+  z-index: 6;
+  background: linear-gradient(180deg, #1d3f58 0%, #5a90b5 22%, #c9e5f7 48%, #f4fbff 54%, #7eb0d1 76%, #264d68 100%);
+  box-shadow: 0 6px 18px rgba(15, 36, 51, 0.34);
+  pointer-events: none;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+}
+
+.horizontal-ribbon-band.left-band {
+  left: 0;
+}
+
+.horizontal-ribbon-band.right-band {
+  right: 0;
+}
+
+.curtain-stage.unlacing .horizontal-ribbon-band.left-band,
+.curtain-stage.opened .horizontal-ribbon-band.left-band {
+  transform: translate(-105%, -50%);
+  opacity: 0;
+}
+
+.curtain-stage.unlacing .horizontal-ribbon-band.right-band,
+.curtain-stage.opened .horizontal-ribbon-band.right-band {
+  transform: translate(105%, -50%);
+  opacity: 0;
+}
+
+.center-bow-trigger {
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 8;
+}
+
+.center-bow-svg {
+  width: clamp(220px, 60vw, 290px);
+  height: auto;
+  overflow: visible;
+}
+
+.curtain-stage.unlacing .center-bow-svg {
+  transform: scale(0.84) translateY(18px);
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
 /* Interactive Lace-Up Ribbon */
 .ribbon-trigger {
   position: relative;
@@ -1337,10 +1389,14 @@ body.locked {
 .story-card {
   position: relative;
   text-align: center;
-  padding: 28px 20px 24px;
-  border-radius: 18px;
-  border: 1px solid rgba(185, 146, 74, 0.38);
-  box-shadow: 0 12px 30px rgba(22, 51, 72, 0.1);
+  padding: 46px 22px 38px;
+  min-height: 215px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: 1px solid rgba(185, 146, 74, 0.42);
+  box-shadow: 0 12px 30px rgba(22, 51, 72, 0.11);
   overflow: hidden;
   opacity: 0;
   transform: translateY(24px) scale(0.98);
@@ -1348,6 +1404,104 @@ body.locked {
     opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* Per-event ambient storybook particles (Haldi falling turmeric, Phere glowing petals, Dandiya stars) */
+.story-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.story-fx i {
+  position: absolute;
+  left: var(--x, 50%);
+  top: -12px;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.68);
+  animation: fxFall var(--t, 4.5s) ease-in-out var(--d, 0s) infinite;
+}
+
+/* Haldi falling golden turmeric petals & shimmer */
+.story-card.theme-haldi .story-fx i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50% 20% 50% 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe676 0%, #e6a817 75%, #c78506 100%);
+  box-shadow: 0 0 8px rgba(230, 168, 23, 0.45);
+}
+
+/* Phere / Hast Melap rising sacred golden sparkles & petals */
+.story-card.theme-ice .story-fx i {
+  top: auto;
+  bottom: -10px;
+  width: 8px;
+  height: 11px;
+  border-radius: 60% 60% 45% 45%;
+  background: radial-gradient(circle at 50% 35%, #fff5d1 0%, #f2c66d 70%, rgba(242, 198, 109, 0.15) 100%);
+  box-shadow: 0 0 10px rgba(242, 198, 109, 0.55);
+  animation-name: fxRise;
+}
+
+/* Dinner warm floating lantern orbs */
+.story-card.theme-twilight .story-fx i {
+  top: auto;
+  bottom: -10px;
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle, #fff3c4 0%, #f2b749 60%, transparent 100%);
+  box-shadow: 0 0 12px rgba(242, 183, 73, 0.65);
+  animation-name: fxRise;
+}
+
+/* Dandiya / DJ twinkling starlight bokeh */
+.story-card.theme-midnight .story-fx i {
+  top: calc(12% + (var(--d, 0s) * 18%));
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #ffffff 0%, #f6e4b8 55%, transparent 100%);
+  box-shadow: 0 0 12px rgba(246, 228, 184, 0.85);
+  animation-name: fxTwinkle;
+}
+
+/* Mandap & Gadhi soft drifting blossoms */
+.story-card.theme-sage .story-fx i,
+.story-card.theme-ivory .story-fx i {
+  width: 7px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 250, 238, 0.82);
+  box-shadow: 0 0 6px rgba(201, 162, 89, 0.35);
+}
+
+@keyframes fxFall {
+  0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+  18% { opacity: 0.92; }
+  50% { transform: translateY(120px) translateX(12px) rotate(110deg); opacity: 0.85; }
+  100% { transform: translateY(270px) translateX(-10px) rotate(240deg); opacity: 0; }
+}
+
+@keyframes fxRise {
+  0% { transform: translateY(10px) translateX(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.9; }
+  65% { transform: translateY(-130px) translateX(-10px) scale(1.05); opacity: 0.8; }
+  100% { transform: translateY(-255px) translateX(12px) scale(0.75); opacity: 0; }
+}
+
+@keyframes fxTwinkle {
+  0%, 100% { transform: scale(0.6); opacity: 0.25; }
+  50% { transform: scale(1.35); opacity: 0.95; }
 }
 
 .story-card.in-view {
