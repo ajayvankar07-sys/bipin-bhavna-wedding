@@ -2,27 +2,21 @@
   'use strict';
 
   /* =========================================================
-     0. AUTOMATIC EXPIRY (12 Feb 2027, 06:00 AM IST)
-     After this time, hides the entire card, photos, video & audio
+     0. AUTO-EXPIRY (12 Feb 2027, 06:00 AM IST)
      ========================================================= */
   const EXPIRY_TIME = new Date('2027-02-12T06:00:00+05:30').getTime();
 
   function checkExpiry() {
     if (Date.now() >= EXPIRY_TIME) {
-      const expiredScreen = document.getElementById('expired-screen');
-      const mainInvite = document.getElementById('main-invite');
-      const curtainStage = document.getElementById('curtain-stage');
+      const expired = document.getElementById('expired-screen');
+      const main = document.getElementById('storybook');
+      const opening = document.getElementById('opening-stage');
       const bgMusic = document.getElementById('bg-music');
-      const musicBtn = document.getElementById('music-toggle');
-      const replayBtn = document.getElementById('replay-btn');
-      const petals = document.getElementById('petals-canvas');
       if (bgMusic) { bgMusic.pause(); bgMusic.removeAttribute('src'); }
-      if (mainInvite) mainInvite.remove();
-      if (curtainStage) curtainStage.remove();
-      if (musicBtn) musicBtn.remove();
-      if (replayBtn) replayBtn.remove();
-      if (petals) petals.remove();
-      if (expiredScreen) expiredScreen.hidden = false;
+      if (main) main.remove();
+      if (opening) opening.remove();
+      document.querySelectorAll('.fab').forEach(el => el.remove());
+      if (expired) expired.hidden = false;
       document.body.classList.add('locked');
       return true;
     }
@@ -33,486 +27,308 @@
   setInterval(checkExpiry, 60000);
 
   /* =========================================================
-     1. FAMILY DETAILS & EVENTS DATA (GUJARATI)
-     Easy to edit anytime with village names / extra events!
+     1. FAMILY DATA & CONTINUOUS FULL-BLEED EVENTS (GUJARATI)
      ========================================================= */
   const FAMILY_DATA = {
     groom: {
-      badge: 'વર પક્ષની વિગતો',
-      title: 'ચિ. બિપીન',
+      role: 'વર પક્ષની વિગતો',
+      name: 'ચિ. બિપીન',
       parents: 'માતા-પિતા: <strong>જસુબેન</strong> તથા <strong>ટોપણભાઈ પાલાભાઈ જેપાર</strong> નો સુપુત્ર',
       village: 'ગામ: વ્યાર',
-      eventsHeading: 'શુભ પ્રસંગો • વર પક્ષ',
       events: [
-        {
-          day: '09',
-          month: 'ફેબ્રુઆરી 2027, મંગળવાર',
-          name: 'મંડપ રોપણ',
-          time: 'શુભ મુહૂર્તે',
-          note: 'આશીર્વાદ અને મંગલ શરૂઆત',
-          theme: 'theme-sage'
-        },
-        {
-          day: '10',
-          month: 'ફેબ્રુઆરી 2027, બુધવાર',
-          name: 'ગઢી મુહૂર્ત',
-          time: 'દક્ષાબેનના હસ્તે',
-          note: 'પરિવારના સ્નેહ અને શુભેચ્છાઓ સાથે',
-          theme: 'theme-ivory'
-        },
-        {
-          day: '10',
-          month: 'ફેબ્રુઆરી 2027, બુધવાર',
-          name: 'હલ્દી (પીઠી)',
-          time: 'સાંજે 6:00 વાગ્યે',
-          note: 'સુનહરા રંગો અને ખુશીઓની સાંજ',
-          theme: 'theme-haldi'
-        },
-        {
-          day: '11',
-          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
-          name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
-          time: 'સવારે 9:30 વાગ્યે',
-          note: 'બે હૃદયોનું પવિત્ર મિલન',
-          theme: 'theme-ice'
-        },
-        {
-          day: '11',
-          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
-          name: 'કોથ ભોજન સમારંભ',
-          time: 'સાંજે 8:30 વાગ્યે',
-          note: 'આપશ્રીનું સહકુટુંબ સ્નેહપૂર્ણ સ્વાગત',
-          theme: 'theme-twilight'
-        },
+        { day: '09', month: 'ફેબ્રુઆરી 2027, મંગળવાર', name: 'મંડપ રોપણ', time: 'શુભ મુહૂર્તે', note: 'આશીર્વાદ અને મંગલ શરૂઆત', cls: 'scene-mandap' },
+        { day: '10', month: 'ફેબ્રુઆરી 2027, બુધવાર', name: 'ગઢી મુહૂર્ત', time: 'દક્ષાબેનના હસ્તે', note: 'પરિવારના સ્નેહ અને શુભેચ્છાઓ સાથે', cls: 'scene-gadhi' },
+        { day: '10', month: 'ફેબ્રુઆરી 2027, બુધવાર', name: 'હલ્દી (પીઠી)', time: 'સાંજે 6:00 વાગ્યે', note: 'સુનહરા રંગો અને ખુશીઓની સાંજ', cls: 'scene-haldi' },
+        { day: '11', month: 'ફેબ્રુઆરી 2027, ગુરુવાર', name: 'હસ્ત મેળાપ (શુભ લગ્ન)', time: 'સવારે 9:30 વાગ્યે', note: 'બે હૃદયોનું પવિત્ર મિલન', cls: 'scene-phere' },
+        { day: '11', month: 'ફેબ્રુઆરી 2027, ગુરુવાર', name: 'કોથ ભોજન સમારંભ', time: 'સાંજે 8:30 વાગ્યે', note: 'આપશ્રીનું સહકુટુંબ સ્નેહપૂર્ણ સ્વાગત', cls: 'scene-dinner' },
         {
           day: '11',
           month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
           name: 'દાંડિયા રાસ',
           time: 'રાત્રે 12:30 વાગ્યે',
           note: 'સંગીત અને આનંદની રાત્રી',
-          highlights: [
-            'ફક્ત ડીજે માથે — કોઈ કલાકાર નહીં',
-            'વર-કન્યાની ગ્રાન્ડ એન્ટ્રી',
-            'પરિવારના ખાસ ડાન્સ પર્ફોર્મન્સ'
-          ],
-          theme: 'theme-midnight'
+          highlights: ['ફક્ત ડીજે માથે — કોઈ કલાકાર નહીં', 'વર-કન્યાની ગ્રાન્ડ એન્ટ્રી', 'પરિવારના ખાસ ડાન્સ પર્ફોર્મન્સ'],
+          cls: 'scene-dj'
         }
       ],
-      mameru: {
-        title: 'રૂડું મામેરું',
-        subtitle: 'ગણેશ નગર નિવાસી (સીજુ પરિવાર)',
-        members: [
-          'સ્વ. બુદ્ધાભાઈ દાદુભાઈ સીજુ',
-          'સ્વ. ધનબાઈ બુદ્ધાભાઈ સીજુ',
-          'નાનાશ્રી પાબાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની પરમાબેન પાબાભાઈ સીજુ',
-          'નાના સ્વ. જુમાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની કાનબાઈ જુમાભાઈ સીજુ',
-          'મામાશ્રી દામજીભાઈ બુદ્ધાભાઈ સીજુ',
-          'મામાશ્રી લક્ષ્મીબેન દામજીભાઈ સીજુ',
-          'મામાશ્રી રવિભાઈ પાંચણભાઈ સીજુ'
-        ],
-        cousinsTitle: 'મામા પુત્ર',
-        cousins: [
-          'પ્રવીણભાઈ દામજીભાઈ સીજુ તથા તેમના પત્ની રસીલાબેન પ્રવીણભાઈ સીજુ',
-          'પ્રકાશભાઈ દામજીભાઈ સીજુ તથા તેમના પત્ની આશાબેન પ્રકાશભાઈ સીજુ',
-          'કુમાર મુકેશભાઈ દામજીભાઈ સીજુ'
-        ]
-      },
-      family: {
-        title: 'બિપીનભાઈનું કુટુંબ',
-        subtitle: 'જેપાર પરિવાર',
-        roots: 'સ્વ. લખુભાઈ ખેંગારભાઈ જેપાર તથા તેમના પત્ની સ્વ. સામાબેન લખુભાઈ જેપાર',
-        sonsTitle: 'તેમના ૪ સુપુત્રો',
-        sons: [
-          'પાલાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની ભાનાબેન પાલાભાઈ જેપાર',
-          'ધીરાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની સામાબેન ધીરાભાઈ જેપાર',
-          'પૂજાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની પરમાબેન પૂજાભાઈ જેપાર',
-          'સ્વ. ચાપશીભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની સ્વ. હીમાબેન ચાપશીભાઈ જેપાર'
-        ],
-        branches: [
-          {
-            heading: 'પાલાભાઈ લખુભાઈનો પરિવાર (૪ દીકરા)',
-            members: [
-              {
-                text: 'ટોપણભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની જસુબેન ટોપણભાઈ જેપાર',
-                highlight: true,
-                subTitle: 'તેમના ૨ દીકરા:',
-                children: [
-                  'અજયભાઈ ટોપણભાઈ જેપાર તથા તેમના પત્ની શાંતિબેન અજયભાઈ જેપાર',
-                  '<span class="groom-name-shine">ચિ. બિપીનભાઈ ટોપણભાઈ જેપાર (વરરાજા) &#128081;</span>'
-                ]
-              },
-              { text: 'ડાયાભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની પ્રેમિલાબેન ડાયાભાઈ જેપાર' },
-              { text: 'વીરજીભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની સ્વ. ચંપાબેન વીરજીભાઈ જેપાર' },
-              { text: 'નરશીભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની હીરાબેન નરશીભાઈ જેપાર' }
-            ]
-          },
-          {
-            heading: 'ધીરાભાઈનો પરિવાર (૪ દીકરા)',
-            members: [
-              { text: 'અરવિંદભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની દમયંતીબેન અરવિંદભાઈ જેપાર' },
-              { text: 'હીરજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની ઉમિયાબેન હીરજીભાઈ જેપાર' },
-              { text: 'દેવજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની નીતાબેન દેવજીભાઈ જેપાર' },
-              { text: 'દામજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની પૂનમબેન દામજીભાઈ જેપાર' }
-            ]
-          },
-          {
-            heading: 'પૂજાભાઈનો પરિવાર (૨ દીકરા)',
-            members: [
-              { text: 'માવજીભાઈ પૂજાભાઈ જેપાર તથા તેમના પત્ની કમદાબેન માવજીભાઈ જેપાર' },
-              { text: 'કુમાર જયંતીભાઈ પૂજાભાઈ જેપાર' }
-            ]
-          },
-          {
-            heading: 'સ્વ. ચાપશીભાઈનો પરિવાર (૩ દીકરા)',
-            members: [
-              { text: 'અજયભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની રમીલાબેન અજયભાઈ જેપાર' },
-              { text: 'હરજીભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની રમીલાબેન હરજીભાઈ જેપાર' },
-              { text: 'કાનજીભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની અનિતાબેન કાનજીભાઈ જેપાર' }
-            ]
-          }
-        ]
-      }
+      boxes: [
+        {
+          heading: 'રૂડું મામેરું',
+          sub: 'ગણેશ નગર નિવાસી (સીજુ પરિવાર)',
+          items: [
+            'સ્વ. બુદ્ધાભાઈ દાદુભાઈ સીજુ',
+            'સ્વ. ધનબાઈ બુદ્ધાભાઈ સીજુ',
+            'નાનાશ્રી પાબાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની પરમાબેન પાબાભાઈ સીજુ',
+            'નાના સ્વ. જુમાભાઈ દાદુભાઈ સીજુ તથા તેમના પત્ની કાનબાઈ જુમાભાઈ સીજુ',
+            'મામાશ્રી દામજીભાઈ બુદ્ધાભાઈ સીજુ',
+            'મામાશ્રી લક્ષ્મીબેન દામજીભાઈ સીજુ',
+            'મામાશ્રી રવિભાઈ પાંચણભાઈ સીજુ'
+          ],
+          subHeading: 'મામા પુત્ર',
+          subItems: [
+            'પ્રવીણભાઈ દામજીભાઈ સીજુ તથા તેમના પત્ની રસીલાબેન પ્રવીણભાઈ સીજુ',
+            'પ્રકાશભાઈ દામજીભાઈ સીજુ તથા તેમના પત્ની આશાબેન પ્રકાશભાઈ સીજુ',
+            'કુમાર મુકેશભાઈ દામજીભાઈ સીજુ'
+          ]
+        },
+        {
+          heading: 'બિપીનભાઈનું કુટુંબ',
+          sub: 'જેપાર પરિવાર',
+          root: 'સ્વ. લખુભાઈ ખેંગારભાઈ જેપાર તથા તેમના પત્ની સ્વ. સામાબેન લખુભાઈ જેપાર',
+          subHeading: 'તેમના ૪ સુપુત્રો',
+          subItems: [
+            'પાલાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની ભાનાબેન પાલાભાઈ જેપાર',
+            'ધીરાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની સામાબેન ધીરાભાઈ જેપાર',
+            'પૂજાભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની પરમાબેન પૂજાભાઈ જેપાર',
+            'સ્વ. ચાપશીભાઈ લખુભાઈ જેપાર તથા તેમના પત્ની સ્વ. હીમાબેન ચાપશીભાઈ જેપાર'
+          ]
+        },
+        {
+          heading: 'પાલાભાઈ લખુભાઈનો પરિવાર (૪ દીકરા)',
+          members: [
+            {
+              text: 'ટોપણભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની જસુબેન ટોપણભાઈ જેપાર',
+              highlight: true,
+              childTitle: 'તેમના ૨ દીકરા:',
+              children: [
+                'અજયભાઈ ટોપણભાઈ જેપાર તથા તેમના પત્ની શાંતિબેન અજયભાઈ જેપાર',
+                '<span class="groom-name-shine">ચિ. બિપીનભાઈ ટોપણભાઈ જેપાર (વરરાજા) &#128081;</span>'
+              ]
+            },
+            { text: 'ડાયાભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની પ્રેમિલાબેન ડાયાભાઈ જેપાર' },
+            { text: 'વીરજીભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની સ્વ. ચંપાબેન વીરજીભાઈ જેપાર' },
+            { text: 'નરશીભાઈ પાલાભાઈ જેપાર તથા તેમના પત્ની હીરાબેન નરશીભાઈ જેપાર' }
+          ]
+        },
+        {
+          heading: 'ધીરાભાઈનો પરિવાર (૪ દીકરા)',
+          items: [
+            'અરવિંદભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની દમયંતીબેન અરવિંદભાઈ જેપાર',
+            'હીરજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની ઉમિયાબેન હીરજીભાઈ જેપાર',
+            'દેવજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની નીતાબેન દેવજીભાઈ જેપાર',
+            'દામજીભાઈ ધીરાભાઈ જેપાર તથા તેમના પત્ની પૂનમબેન દામજીભાઈ જેપાર'
+          ]
+        },
+        {
+          heading: 'પૂજાભાઈનો પરિવાર (૨ દીકરા)',
+          items: [
+            'માવજીભાઈ પૂજાભાઈ જેપાર તથા તેમના પત્ની કમદાબેન માવજીભાઈ જેપાર',
+            'કુમાર જયંતીભાઈ પૂજાભાઈ જેપાર'
+          ]
+        },
+        {
+          heading: 'સ્વ. ચાપશીભાઈનો પરિવાર (૩ દીકરા)',
+          items: [
+            'અજયભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની રમીલાબેન અજયભાઈ જેપાર',
+            'હરજીભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની રમીલાબેન હરજીભાઈ જેપાર',
+            'કાનજીભાઈ ચાપશીભાઈ જેપાર તથા તેમના પત્ની અનિતાબેન કાનજીભાઈ જેપાર'
+          ]
+        }
+      ]
     },
     bride: {
-      badge: 'કન્યા પક્ષની વિગતો',
-      title: 'ચિ. ભાવના',
+      role: 'કન્યા પક્ષની વિગતો',
+      name: 'ચિ. ભાવના',
       parents: 'માતા-પિતા: <strong>ઉમિયાબેન</strong> તથા <strong>કાંતિભાઈ ખજૂરભાઈ પાયણ</strong> ની સુપુત્રી',
       village: 'ગામ: દેવીસર',
-      eventsHeading: 'શુભ પ્રસંગો • કન્યા પક્ષ',
       events: [
-        {
-          day: '10',
-          month: 'ફેબ્રુઆરી 2027, બુધવાર',
-          name: 'ગઢી મુહૂર્ત',
-          time: 'સવારે 10:00 વાગ્યે',
-          note: 'મંગલ શુભારંભ અને આશીર્વાદ',
-          theme: 'theme-ivory'
-        },
-        {
-          day: '10',
-          month: 'ફેબ્રુઆરી 2027, બુધવાર',
-          name: 'હલ્દી (પીઠી)',
-          time: 'સવારે',
-          note: 'સુનહરા રંગો અને ખુશીઓનો પ્રસંગ',
-          theme: 'theme-haldi'
-        },
-        {
-          day: '10',
-          month: 'ફેબ્રુઆરી 2027, બુધવાર',
-          name: 'ભોજન સમારંભ',
-          time: 'રાત્રે 8:00 વાગ્યે',
-          note: 'આપશ્રીનું સહકુટુંબ સ્નેહપૂર્ણ સ્વાગત',
-          theme: 'theme-twilight'
-        },
-        {
-          day: '10',
-          month: 'ફેબ્રુઆરી 2027, બુધવાર',
-          name: 'ડીજે ડાન્સ',
-          time: 'રાત્રે 12:00 વાગ્યે',
-          note: 'સંગીત, નૃત્ય અને આનંદની રાત્રી',
-          theme: 'theme-midnight'
-        },
-        {
-          day: '11',
-          month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
-          name: 'હસ્ત મેળાપ અને લગ્ન ફેરા',
-          time: 'સવારે 9:30 વાગ્યે',
-          note: 'બે હૃદયોનું પવિત્ર મિલન',
-          theme: 'theme-ice'
-        }
+        { day: '10', month: 'ફેબ્રુઆરી 2027, બુધવાર', name: 'ગઢી મુહૂર્ત', time: 'સવારે 10:00 વાગ્યે', note: 'મંગલ શુભારંભ અને આશીર્વાદ', cls: 'scene-gadhi' },
+        { day: '10', month: 'ફેબ્રુઆરી 2027, બુધવાર', name: 'હલ્દી (પીઠી)', time: 'સવારે', note: 'સુનહરા રંગો અને ખુશીઓનો પ્રસંગ', cls: 'scene-haldi' },
+        { day: '10', month: 'ફેબ્રુઆરી 2027, બુધવાર', name: 'ભોજન સમારંભ', time: 'રાત્રે 8:00 વાગ્યે', note: 'આપશ્રીનું સહકુટુંબ સ્નેહપૂર્ણ સ્વાગત', cls: 'scene-dinner' },
+        { day: '10', month: 'ફેબ્રુઆરી 2027, બુધવાર', name: 'ડીજે ડાન્સ', time: 'રાત્રે 12:00 વાગ્યે', note: 'સંગીત, નૃત્ય અને આનંદની રાત્રી', cls: 'scene-dj' },
+        { day: '11', month: 'ફેબ્રુઆરી 2027, ગુરુવાર', name: 'હસ્ત મેળાપ અને લગ્ન ફેરા', time: 'સવારે 9:30 વાગ્યે', note: 'બે હૃદયોનું પવિત્ર મિલન', cls: 'scene-phere' }
       ],
-      mameru: {
-        title: 'રૂડું મામેરું',
-        subtitle: 'ગામ નિરોણા (જોગડિયા પરિવાર)',
-        members: [
-          'સ્વ. નાના આચાર જોગડિયા',
-          'સ્વ. નાની હીરોબેન',
-          'સ્વ. મામા મેઘજી આચાર જોગડિયા',
-          'મામી હીરાબેન મેઘજી જોગડિયા'
-        ],
-        cousinsTitle: 'મામાના દીકરા',
-        cousins: [
-          'મોહન મેઘજી જોગડિયા',
-          'કાનજી મેઘજી જોગડિયા',
-          'નાનજી મેઘજી જોગડિયા',
-          'દિનેશ મેઘજી જોગડિયા તથા તેમના પત્ની ભાવનાબેન દિનેશ જોગડિયા'
-        ]
-      },
-      family: {
-        title: 'ભાવનાનું કુટુંબ',
-        subtitle: 'પાયણ પરિવાર',
-        roots: 'દાદા ખજૂરભાઈ કરસનભાઈ પાયણ તથા દાદી તેજાબેન ખજૂરભાઈ પાયણ',
-        sonsTitle: 'પપ્પા - મમ્મી',
-        sons: [
-          'પપ્પા: કાંતિભાઈ ખજૂરભાઈ પાયણ • મમ્મી: ઉમિયાબેન કાંતિભાઈ પાયણ'
-        ],
-        branches: [
-          {
-            heading: 'ભાઈ - ભાભી',
-            members: [
-              { text: 'મોટા ભાઈ: રમેશભાઈ કાંતિભાઈ પાયણ • ભાભી: હંસાબેન રમેશભાઈ પાયણ' },
-              { text: 'નાનો ભાઈ: જીગ્નેશકુમાર પાયણ' }
-            ]
-          },
-          {
-            heading: 'મોટા પપ્પા - મોટા મમ્મી',
-            members: [
-              { text: 'મોટા પપ્પા: રવજીભાઈ ખજૂરભાઈ પાયણ • મોટા મમ્મી: લક્ષ્મીબેન રવજીભાઈ પાયણ' },
-              { text: 'મોટા પપ્પા: નાનજીભાઈ ખજૂરભાઈ પાયણ' }
-            ]
-          },
-          {
-            heading: 'કાકા - કાકી',
-            members: [
-              { text: 'કાકા: નઉભાઈ ખજૂરભાઈ પાયણ • કાકી: સ્વ. હીરાબેન નઉભાઈ પાયણ' },
-              { text: 'કાકા: ગોવિંદભાઈ ખજૂરભાઈ પાયણ • કાકી: ભાવનાબેન ગોવિંદભાઈ પાયણ' }
-            ]
-          }
-        ]
-      }
+      boxes: [
+        {
+          heading: 'રૂડું મામેરું',
+          sub: 'ગામ નિરોણા (જોગડિયા પરિવાર)',
+          items: [
+            'સ્વ. નાના આચાર જોગડિયા',
+            'સ્વ. નાની હીરોબેન',
+            'સ્વ. મામા મેઘજી આચાર જોગડિયા',
+            'મામી હીરાબેન મેઘજી જોગડિયા'
+          ],
+          subHeading: 'મામાના દીકરા',
+          subItems: [
+            'મોહન મેઘજી જોગડિયા',
+            'કાનજી મેઘજી જોગડિયા',
+            'નાનજી મેઘજી જોગડિયા',
+            'દિનેશ મેઘજી જોગડિયા તથા તેમના પત્ની ભાવનાબેન દિનેશ જોગડિયા'
+          ]
+        },
+        {
+          heading: 'ભાવનાનું કુટુંબ',
+          sub: 'પાયણ પરિવાર',
+          root: 'દાદા ખજૂરભાઈ કરસનભાઈ પાયણ તથા દાદી તેજાબેન ખજૂરભાઈ પાયણ',
+          subHeading: 'પપ્પા - મમ્મી',
+          subItems: [
+            'પપ્પા: કાંતિભાઈ ખજૂરભાઈ પાયણ • મમ્મી: ઉમિયાબેન કાંતિભાઈ પાયણ'
+          ]
+        },
+        {
+          heading: 'ભાઈ - ભાભી',
+          items: [
+            'મોટા ભાઈ: રમેશભાઈ કાંતિભાઈ પાયણ • ભાભી: હંસાબેન રમેશભાઈ પાયણ',
+            'નાનો ભાઈ: જીગ્નેશકુમાર પાયણ'
+          ]
+        },
+        {
+          heading: 'મોટા પપ્પા - મોટા મમ્મી',
+          items: [
+            'મોટા પપ્પા: રવજીભાઈ ખજૂરભાઈ પાયણ • મોટા મમ્મી: લક્ષ્મીબેન રવજીભાઈ પાયણ',
+            'મોટા પપ્પા: નાનજીભાઈ ખજૂરભાઈ પાયણ'
+          ]
+        },
+        {
+          heading: 'કાકા - કાકી',
+          items: [
+            'કાકા: નઉભાઈ ખજૂરભાઈ પાયણ • કાકી: સ્વ. હીરાબેન નઉભાઈ પાયણ',
+            'કાકા: ગોવિંદભાઈ ખજૂરભાઈ પાયણ • કાકી: ભાવનાબેન ગોવિંદભાઈ પાયણ'
+          ]
+        }
+      ]
     }
   };
 
   /* =========================================================
-     2. OPENING LACE-UP RIBBON CURTAIN REVEAL
+     2. SCALLOPED DOOR & RIBBON OPENING SEQUENCE
      ========================================================= */
-  const curtainStage = document.getElementById('curtain-stage');
-  const ribbonTrigger = document.getElementById('ribbon-trigger');
-  const skipGaneshaBtn = document.getElementById('skip-ganesha-btn');
+  const openingStage = document.getElementById('opening-stage');
+  const openBowBtn = document.getElementById('open-bow-btn');
+  const enterCardBtn = document.getElementById('enter-card-btn');
   const replayBtn = document.getElementById('replay-btn');
   const footerReplayBtn = document.getElementById('footer-replay-btn');
+  let timer = null;
 
-  let revealTimer = null;
-
-  function finishCurtainReveal() {
-    clearTimeout(revealTimer);
-    curtainStage.classList.add('finished');
+  function finishOpening() {
+    clearTimeout(timer);
+    openingStage.classList.add('finished');
     document.body.classList.remove('locked');
   }
 
-  function openCurtain() {
-    if (curtainStage.classList.contains('unlacing') || curtainStage.classList.contains('opened')) return;
-    // Start subtle chime on user gesture
+  function startOpening() {
+    if (openingStage.classList.contains('unlacing') || openingStage.classList.contains('opened')) return;
     tryStartMusic();
-
-    curtainStage.classList.add('unlacing');
+    openingStage.classList.add('unlacing');
     setTimeout(() => {
-      curtainStage.classList.add('opened');
-      boostPetals();
-      revealTimer = setTimeout(finishCurtainReveal, 5200);
-    }, 650);
+      openingStage.classList.add('opened');
+      timer = setTimeout(finishOpening, 3400);
+    }, 520);
   }
 
-  function replayCurtain() {
-    clearTimeout(revealTimer);
+  function replayOpening() {
+    clearTimeout(timer);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    curtainStage.classList.remove('finished', 'opened', 'unlacing');
+    openingStage.classList.remove('finished', 'opened', 'unlacing');
     document.body.classList.add('locked');
-    // Reset door bow too so they can enjoy it again
-    doorOverlay.classList.remove('open');
   }
 
-  ribbonTrigger.addEventListener('click', openCurtain);
-  skipGaneshaBtn.addEventListener('click', finishCurtainReveal);
-  replayBtn.addEventListener('click', replayCurtain);
-  footerReplayBtn.addEventListener('click', replayCurtain);
+  openBowBtn.addEventListener('click', startOpening);
+  enterCardBtn.addEventListener('click', finishOpening);
+  replayBtn.addEventListener('click', replayOpening);
+  footerReplayBtn.addEventListener('click', replayOpening);
 
   /* =========================================================
-     3. SECOND RIBBON BOW DOORS ("અમારું નિમંત્રણ")
+     3. CLICK-TO-REVEAL PORTRAIT SWITCHER + FULL-BLEED EVENTS
      ========================================================= */
-  const doorOverlay = document.getElementById('door-overlay');
-  const doorBowBtn = document.getElementById('door-bow-btn');
-
-  doorBowBtn.addEventListener('click', () => {
-    doorOverlay.classList.add('open');
-    boostPetals();
-  });
-
-  /* =========================================================
-     4. INTERACTIVE GROOM / BRIDE PHOTO SWITCHER
-     ========================================================= */
-  const portraitButtons = document.querySelectorAll('.portrait-card');
-  const detailsPanel = document.getElementById('details-panel');
-  const panelBadge = document.getElementById('panel-badge');
-  const panelTitle = document.getElementById('panel-title');
-  const panelParents = document.getElementById('panel-parents');
-  const panelVillage = document.getElementById('panel-village');
-  const eventsHeading = document.getElementById('events-heading');
-  const eventsList = document.getElementById('events-list');
+  const portraitBtns = document.querySelectorAll('.oval-portrait-btn');
+  const dynamicStory = document.getElementById('dynamic-story');
+  const bannerRole = document.getElementById('banner-role');
+  const bannerName = document.getElementById('banner-name');
+  const bannerParents = document.getElementById('banner-parents');
+  const bannerVillage = document.getElementById('banner-village');
+  const fullbleedEvents = document.getElementById('fullbleed-events');
+  const familySection = document.getElementById('family-section');
 
   let activeSide = null;
+  let observer = null;
 
-  function hideDetails() {
-    activeSide = null;
-    portraitButtons.forEach(btn => {
-      btn.classList.remove('active');
-      btn.setAttribute('aria-selected', 'false');
-    });
-    detailsPanel.hidden = true;
-  }
-
-  function renderSide(side, scrollIntoView = false) {
-    const data = FAMILY_DATA[side];
-    if (!data) return;
-
-    // Toggle closed if clicking the already-selected photo
-    if (activeSide === side && !detailsPanel.hidden) {
-      hideDetails();
-      return;
-    }
-
-    activeSide = side;
-    portraitButtons.forEach(btn => {
-      const isActive = btn.dataset.side === side;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', String(isActive));
-    });
-
-    detailsPanel.hidden = false;
-    detailsPanel.classList.add('fade-swap');
-    setTimeout(() => {
-      panelBadge.textContent = data.badge;
-      panelTitle.textContent = data.title;
-      panelParents.innerHTML = data.parents;
-      panelVillage.textContent = data.village;
-      eventsHeading.textContent = data.eventsHeading;
-
-      eventsList.innerHTML = data.events
-        .map((ev, idx) => {
-          const highlightsHtml = ev.highlights
-            ? `<ul class="story-highlights">${ev.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`
-            : '';
-          const particleCount = ev.theme === 'theme-haldi' || ev.theme === 'theme-midnight' ? 12 : 8;
-          const particlesHtml = `<div class="story-fx" aria-hidden="true">${Array.from({ length: particleCount }, (_, k) => `<i style="--x:${(k * 9 + 6) % 92}%;--d:${(k * 0.47).toFixed(2)}s;--t:${(3.8 + (k % 4) * 0.9).toFixed(1)}s"></i>`).join('')}</div>`;
-          return `
-          <article class="story-card ${ev.theme || 'theme-ice'}" style="--i:${idx}">
-            ${particlesHtml}
-            <div class="story-content">
-              <div class="story-date-row">
-                <span class="story-day">${ev.day}</span>
-                <span class="story-month">${ev.month}</span>
-              </div>
-              <h5 class="story-title">${ev.name}</h5>
-              <p class="story-time">${ev.time}</p>
-              ${ev.note ? `<p class="story-note">${ev.note}</p>` : ''}
-              ${highlightsHtml}
-              <div class="story-ornament" aria-hidden="true">&#10047;</div>
-            </div>
-          </article>`;
-        })
-        .join('');
-
-      observeStoryCards();
-
-      const familyExtra = document.getElementById('family-extra');
-      if (familyExtra) {
-        if (data.mameru || data.family) {
-          let extraHtml = '';
-          if (data.mameru) {
-            extraHtml += `
-              <details class="family-accordion" open>
-                <summary>
-                  <span>${data.mameru.title}</span>
-                  <small>${data.mameru.subtitle}</small>
-                </summary>
-                <div class="family-accordion-body">
-                  <ul class="family-list">
-                    ${data.mameru.members.map(m => `<li>${m}</li>`).join('')}
-                  </ul>
-                  <p class="family-subhead">${data.mameru.cousinsTitle}</p>
-                  <ul class="family-list">
-                    ${data.mameru.cousins.map(c => `<li>${c}</li>`).join('')}
-                  </ul>
-                </div>
-              </details>`;
-          }
-          if (data.family) {
-            extraHtml += `
-              <details class="family-accordion" open>
-                <summary>
-                  <span>${data.family.title}</span>
-                  <small>${data.family.subtitle || ''}</small>
-                </summary>
-                <div class="family-accordion-body">
-                  <div class="family-root-card">${data.family.roots}</div>
-                  <p class="family-subhead">${data.family.sonsTitle}</p>
-                  <ul class="family-list">
-                    ${data.family.sons.map(s => `<li>${s}</li>`).join('')}
-                  </ul>
-                  ${data.family.branches.map(br => `
-                    <div class="family-branch">
-                      <p class="branch-heading">${br.heading}</p>
-                      <ul class="family-list">
-                        ${br.members.map(m => `
-                          <li class="${m.highlight ? 'member-highlight' : ''}">
-                            <span>${m.text}</span>
-                            ${m.children ? `
-                              <div class="member-children">
-                                <small>${m.subTitle}</small>
-                                <ul>${m.children.map(ch => `<li>${ch}</li>`).join('')}</ul>
-                              </div>` : ''}
-                          </li>`).join('')}
-                      </ul>
-                    </div>`).join('')}
-                </div>
-              </details>`;
-          }
-          familyExtra.innerHTML = extraHtml;
-          familyExtra.hidden = false;
-        } else {
-          familyExtra.innerHTML = '';
-          familyExtra.hidden = true;
-        }
-      }
-
-      detailsPanel.classList.remove('fade-swap');
-      if (scrollIntoView) {
-        detailsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }, 180);
-  }
-
-  // Smooth editorial scroll-reveal observer for event scenes
-  let storyObserver = null;
-  function observeStoryCards() {
+  function observeScenes() {
+    const cards = document.querySelectorAll('.fb-scene');
     if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.story-card').forEach(el => el.classList.add('in-view'));
+      cards.forEach(c => c.classList.add('in-view'));
       return;
     }
-    if (!storyObserver) {
-      storyObserver = new IntersectionObserver(entries => {
+    if (!observer) {
+      observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
-            storyObserver.unobserve(entry.target);
+            observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14 });
+      }, { threshold: 0.12 });
     }
-    document.querySelectorAll('.story-card').forEach(el => storyObserver.observe(el));
+    cards.forEach(c => observer.observe(c));
   }
 
-  portraitButtons.forEach(btn => {
-    btn.addEventListener('click', () => renderSide(btn.dataset.side, true));
-  });
-  hideDetails();
+  function renderSide(side) {
+    if (activeSide === side && !dynamicStory.hidden) {
+      activeSide = null;
+      dynamicStory.hidden = true;
+      portraitBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      return;
+    }
+    const data = FAMILY_DATA[side];
+    if (!data) return;
+    activeSide = side;
 
-  /* =========================================================
-     5. FEBRUARY 2027 CALENDAR INSIDE EMBROIDERY HOOP
-     Feb 1, 2027 is a Monday (index 0 in Mon-Sun grid)
-     ========================================================= */
-  const calDates = document.getElementById('cal-dates');
-  const WEDDING_DAY = 11;
-  const DAYS_IN_FEB_2027 = 28;
-  let calHtml = '';
-  for (let d = 1; d <= DAYS_IN_FEB_2027; d++) {
-    const cls = d === WEDDING_DAY ? 'wedding-day' : '';
-    calHtml += `<span class="${cls}">${d}</span>`;
+    portraitBtns.forEach(b => {
+      const on = b.dataset.side === side;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+
+    bannerRole.textContent = data.role;
+    bannerName.textContent = data.name;
+    bannerParents.innerHTML = data.parents;
+    bannerVillage.textContent = data.village;
+
+    fullbleedEvents.innerHTML = data.events.map(ev => `
+      <article class="fb-scene ${ev.cls}">
+        <span class="fb-day">${ev.day}</span>
+        <span class="fb-month">${ev.month}</span>
+        <h4 class="fb-title">${ev.name}</h4>
+        <p class="fb-time">${ev.time}</p>
+        ${ev.note ? `<p class="fb-note">${ev.note}</p>` : ''}
+        ${ev.highlights ? `<ul class="fb-highlights">${ev.highlights.map(h => `<li>${h}</li>`).join('')}</ul>` : ''}
+      </article>
+    `).join('');
+
+    familySection.innerHTML = data.boxes.map(box => {
+      const membersHtml = box.members
+        ? `<ul class="box-list">${box.members.map(m => `
+            <li class="${m.highlight ? 'highlight-member' : ''}">
+              <span>${m.text}</span>
+              ${m.children ? `<div class="sub-children"><small>${m.childTitle}</small><ul>${m.children.map(ch => `<li>${ch}</li>`).join('')}</ul></div>` : ''}
+            </li>`).join('')}</ul>`
+        : '';
+      const itemsHtml = box.items
+        ? `<ul class="box-list">${box.items.map(i => `<li>${i}</li>`).join('')}</ul>`
+        : '';
+      const subHtml = box.subItems
+        ? `<p class="sub-label">${box.subHeading}</p><ul class="box-list">${box.subItems.map(i => `<li>${i}</li>`).join('')}</ul>`
+        : '';
+      return `
+        <div class="stationery-box">
+          <h4 class="box-heading">${box.heading}</h4>
+          ${box.sub ? `<p class="box-sub">${box.sub}</p>` : ''}
+          ${box.root ? `<p class="box-root">${box.root}</p>` : ''}
+          ${membersHtml}
+          ${itemsHtml}
+          ${subHtml}
+        </div>`;
+    }).join('');
+
+    dynamicStory.hidden = false;
+    observeScenes();
+    dynamicStory.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  calDates.innerHTML = calHtml;
+
+  portraitBtns.forEach(btn => btn.addEventListener('click', () => renderSide(btn.dataset.side)));
 
   /* =========================================================
-     6. LIVE COUNTDOWN TIMER (11 Feb 2027, 00:00 IST)
+     4. LIVE COUNTDOWN (11 Feb 2027, 00:00 IST)
      ========================================================= */
   const targetTime = new Date('2027-02-11T00:00:00+05:30').getTime();
   const cdDays = document.getElementById('cd-days');
@@ -520,109 +336,32 @@
   const cdMins = document.getElementById('cd-mins');
   const cdSecs = document.getElementById('cd-secs');
 
-  function pad(n) {
-    return String(n).padStart(2, '0');
-  }
+  function pad(n) { return String(n).padStart(2, '0'); }
 
   function updateCountdown() {
-    const now = Date.now();
-    const diff = Math.max(0, targetTime - now);
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-
-    cdDays.textContent = pad(days);
-    cdHours.textContent = pad(hours);
-    cdMins.textContent = pad(mins);
-    cdSecs.textContent = pad(secs);
+    const diff = Math.max(0, targetTime - Date.now());
+    cdDays.textContent = pad(Math.floor(diff / 86400000));
+    cdHours.textContent = pad(Math.floor((diff / 3600000) % 24));
+    cdMins.textContent = pad(Math.floor((diff / 60000) % 60));
+    cdSecs.textContent = pad(Math.floor((diff / 1000) % 60));
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
   /* =========================================================
-     7. FALLING ICE-BLUE & BLUSH PETALS (CANVAS)
-     ========================================================= */
-  const canvas = document.getElementById('petals-canvas');
-  const ctx = canvas.getContext('2d');
-  let petals = [];
-  const petalColors = ['#d4eaf7', '#f7dce3', '#eef6fc', '#f8ebd1', '#b9d9eb'];
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  function makePetal(randomY = true) {
-    return {
-      x: Math.random() * canvas.width,
-      y: randomY ? Math.random() * canvas.height : -20,
-      size: 4.5 + Math.random() * 5.5,
-      speedY: 0.55 + Math.random() * 1.15,
-      speedX: (Math.random() - 0.5) * 0.7,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.03,
-      color: petalColors[Math.floor(Math.random() * petalColors.length)],
-      opacity: 0.55 + Math.random() * 0.4
-    };
-  }
-
-  for (let i = 0; i < 24; i++) petals.push(makePetal(true));
-
-  function boostPetals() {
-    for (let i = 0; i < 18; i++) petals.push(makePetal(false));
-    if (petals.length > 52) petals = petals.slice(-52);
-  }
-
-  function animatePetals() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of petals) {
-      p.y += p.speedY;
-      p.x += p.speedX + Math.sin(p.y * 0.015) * 0.4;
-      p.rot += p.rotSpeed;
-
-      if (p.y > canvas.height + 20) {
-        p.y = -18;
-        p.x = Math.random() * canvas.width;
-      }
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.globalAlpha = p.opacity;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    requestAnimationFrame(animatePetals);
-  }
-  animatePetals();
-
-  /* =========================================================
-     8. BACKGROUND HINDI SONG (FROM REFERENCE VIDEO)
-     Starts automatically on ribbon tap & toggles with FAB
+     5. BACKGROUND MUSIC
      ========================================================= */
   const musicBtn = document.getElementById('music-toggle');
   const bgMusic = document.getElementById('bg-music');
-  const weddingVideo = document.getElementById('wedding-video');
   let musicPlaying = false;
-
-  if (bgMusic) {
-    bgMusic.volume = 0.85;
-  }
+  if (bgMusic) bgMusic.volume = 0.85;
 
   function tryStartMusic() {
     if (!bgMusic || musicPlaying) return;
     bgMusic.play().then(() => {
       musicPlaying = true;
       musicBtn.classList.add('playing');
-    }).catch(() => {
-      // Browser blocked autoplay; user can tap music button
-    });
+    }).catch(() => {});
   }
 
   function stopMusic() {
@@ -632,74 +371,24 @@
     musicBtn.classList.remove('playing');
   }
 
-  musicBtn.addEventListener('click', () => {
-    if (musicPlaying) stopMusic();
-    else tryStartMusic();
-  });
-
-  // Pause background song when user plays the wedding video
-  if (weddingVideo) {
-    weddingVideo.addEventListener('play', () => {
-      if (musicPlaying) stopMusic();
-    });
-  }
+  musicBtn.addEventListener('click', () => (musicPlaying ? stopMusic() : tryStartMusic()));
 
   /* =========================================================
-     9. GALLERY LIGHTBOX
+     6. LIGHTBOX
      ========================================================= */
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxClose = document.getElementById('lightbox-close');
-
-  document.querySelectorAll('.gallery-item').forEach(btn => {
+  document.querySelectorAll('.photo-tile').forEach(btn => {
     btn.addEventListener('click', () => {
       lightboxImg.src = btn.dataset.full;
       lightbox.hidden = false;
     });
   });
-
-  lightboxClose.addEventListener('click', () => { lightbox.hidden = true; });
-  lightbox.addEventListener('click', e => {
-    if (e.target === lightbox) lightbox.hidden = true;
-  });
+  document.getElementById('lightbox-close').addEventListener('click', () => { lightbox.hidden = true; });
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.hidden = true; });
 
   /* =========================================================
-     10. SHARE / COPY LINK BUTTON
-     ========================================================= */
-  const shareBtn = document.getElementById('share-btn');
-  const whatsappBtn = document.getElementById('whatsapp-btn');
-  const toastMsg = document.getElementById('toast-msg');
-
-  whatsappBtn.addEventListener('click', () => {
-    trackShare();
-    const msg = `॥ જય ભીમ ॥\nશુભ વિવાહ: બિપીન & ભાવના\nતારીખ: ૧૧ ફેબ્રુઆરી ૨૦૨૭, ગુરુવાર\nઅમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.\n${window.location.href}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-  });
-
-  shareBtn.addEventListener('click', async () => {
-    trackShare();
-    const shareData = {
-      title: 'શુભ વિવાહ | બિપીન & ભાવના',
-      text: '૧૧ ફેબ્રુઆરી ૨૦૨૭ - બિપીન અને ભાવનાના શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.',
-      url: window.location.href
-    };
-    try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        toastMsg.textContent = '✓ લિંક કોપી થઈ ગઈ છે!';
-        setTimeout(() => { toastMsg.textContent = ''; }, 2800);
-      }
-    } catch {
-      toastMsg.textContent = 'લિંક શેર કરવા URL કોપી કરો.';
-      setTimeout(() => { toastMsg.textContent = ''; }, 2800);
-    }
-  });
-  /* =========================================================
-     11. PRIVACY-FIRST ANONYMOUS VIEW & SHARE COUNTER
-     No cookies, no personal info — anonymous totals only.
-     Open with ?stats=1 to view the dedicated Owner Stats Card.
+     7. SHARE & ANONYMOUS LIVE COUNTER (?stats=1)
      ========================================================= */
   const COUNTER_NS = 'bipin-bhavna-wedding-2027';
   const viewCountEl = document.getElementById('view-count');
@@ -708,20 +397,13 @@
   const ownerModal = document.getElementById('owner-stats-modal');
   const ownerViewsEl = document.getElementById('owner-views');
   const ownerSharesEl = document.getElementById('owner-shares');
-  const ownerCloseBtn = document.getElementById('owner-stats-close');
-
+  const toastMsg = document.getElementById('toast-msg');
   const isOwnerView = new URLSearchParams(window.location.search).get('stats') === '1';
 
-  function displayStats(views, shares) {
-    if (views != null) {
-      if (viewCountEl) viewCountEl.textContent = views;
-      if (ownerViewsEl) ownerViewsEl.textContent = views;
-    }
-    if (shares != null) {
-      if (shareCountEl) shareCountEl.textContent = shares;
-      if (ownerSharesEl) ownerSharesEl.textContent = shares;
-    }
-    if (statsBar) statsBar.hidden = false;
+  function displayStats(v, s) {
+    if (v != null) { viewCountEl.textContent = v; ownerViewsEl.textContent = v; }
+    if (s != null) { shareCountEl.textContent = s; ownerSharesEl.textContent = s; }
+    statsBar.hidden = false;
   }
 
   async function apiCounter(key, action = 'get') {
@@ -729,39 +411,42 @@
       ? `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}/up`
       : `https://api.counterapi.dev/v1/${COUNTER_NS}/${key}/`;
     const res = await fetch(url);
-    if (!res.ok) throw new Error('counter failed');
+    if (!res.ok) throw new Error('err');
     const data = await res.json();
     return typeof data.count === 'number' ? data.count : null;
   }
 
   async function trackShare() {
-    try {
-      const s = await apiCounter('shares', 'up');
-      displayStats(null, s);
-    } catch {
-      // Ignore offline/network errors silently
-    }
+    try { displayStats(null, await apiCounter('shares', 'up')); } catch {}
   }
 
-  async function initStats() {
+  document.getElementById('whatsapp-btn').addEventListener('click', () => {
+    trackShare();
+    const msg = `શુભ વિવાહ: બિપીન & ભાવના\nતારીખ: 11 ફેબ્રુઆરી 2027, ગુરુવાર\nઅમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.\n${window.location.href}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+
+  document.getElementById('share-btn').addEventListener('click', async () => {
+    trackShare();
     try {
-      const views = await apiCounter('views', isOwnerView ? 'get' : 'up');
-      const shares = await apiCounter('shares', 'get');
-      displayStats(views, shares);
+      await navigator.clipboard.writeText(window.location.href);
+      toastMsg.textContent = '✓ લિંક કોપી થઈ ગઈ છે!';
     } catch {
-      // Graceful fallback if counter service is unreachable
+      toastMsg.textContent = 'લિંક શેર કરવા URL કોપી કરો.';
+    }
+    setTimeout(() => { toastMsg.textContent = ''; }, 2800);
+  });
+
+  document.getElementById('owner-stats-close').addEventListener('click', () => { ownerModal.hidden = true; });
+
+  (async () => {
+    try {
+      const v = await apiCounter('views', isOwnerView ? 'get' : 'up');
+      const s = await apiCounter('shares', 'get');
+      displayStats(v, s);
+    } catch {
       displayStats('—', '—');
     }
-    if (isOwnerView && ownerModal) {
-      ownerModal.hidden = false;
-    }
-  }
-
-  if (ownerCloseBtn && ownerModal) {
-    ownerCloseBtn.addEventListener('click', () => {
-      ownerModal.hidden = true;
-    });
-  }
-
-  initStats();
+    if (isOwnerView) ownerModal.hidden = false;
+  })();
 })();
