@@ -409,7 +409,7 @@ body.locked {
   max-height: 36vh;
   object-fit: contain;
   margin-top: -18px;
-  filter: drop-shadow(0 12px 24px rgba(22, 51, 72, 0.16));
+  filter: drop-shadow(0 0 22px rgba(246, 228, 184, 0.72));
   transform: scale(0.92) translateY(12px);
   opacity: 0;
   transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 1.2s ease 0.45s;
@@ -421,18 +421,21 @@ body.locked {
 }
 
 .deity-clean-box {
-  width: clamp(86px, 25vw, 108px);
-  height: clamp(92px, 27vw, 114px);
+  position: relative;
+  width: clamp(88px, 26vw, 110px);
+  height: clamp(94px, 28vw, 116px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  background: radial-gradient(circle at center 58%, rgba(246, 228, 184, 0.42) 0%, rgba(217, 236, 248, 0.16) 52%, transparent 74%);
+  border-radius: 50%;
 }
 
 .deity-clean-box img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(22, 51, 72, 0.16));
+  filter: drop-shadow(0 0 12px rgba(255, 247, 224, 0.65));
 }
 
 .deity-trio {
