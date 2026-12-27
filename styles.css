@@ -1484,6 +1484,38 @@ body.locked {
 .story-card.theme-haldi .story-fx { display: block; }
 .story-card.theme-haldi .story-fx i { width: 9px; height: 7px; border-radius: 70% 20% 60% 30%; background: radial-gradient(circle at 30% 30%, #ffe676 0%, #e6a817 75%, #c78506 100%); box-shadow: 0 0 8px rgba(230, 168, 23, 0.45); opacity: 0.82; }
 
+/* Cinematic real-cloth silk-gather opening transition */
+.curtain-stage {
+  perspective: 1600px;
+}
+
+.curtain-stage.unlacing .cover-tap-cta {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.curtain-stage.opened .curtain-left {
+  transform: translateX(-102%) scaleX(0.58) rotateY(-18deg) skewY(-1deg);
+  filter: brightness(0.92) contrast(1.04);
+  transition: transform 2.25s cubic-bezier(0.22, 1, 0.36, 1), filter 2.25s ease;
+}
+
+.curtain-stage.opened .curtain-right {
+  transform: translateX(102%) scaleX(0.58) rotateY(18deg) skewY(1deg);
+  filter: brightness(0.92) contrast(1.04);
+  transition: transform 2.25s cubic-bezier(0.22, 1, 0.36, 1), filter 2.25s ease;
+}
+
+.curtain-stage.opened .ganesha-reveal {
+  animation: cinemaReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinemaReveal {
+  0% { transform: scale(1.08); opacity: 0.25; filter: blur(4px); }
+  55% { transform: scale(1.015); opacity: 0.96; filter: blur(0px); }
+  100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+}
+
 /* Realistic user-uploaded scalloped ribbon cover doors */
 .curtain-art.real-ribbon-door {
   background-image: url('assets/ribbon_cover_ref.jpg');
