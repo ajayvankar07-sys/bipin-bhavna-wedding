@@ -183,15 +183,39 @@
         {
           day: '10',
           month: 'ફેબ્રુઆરી 2027, બુધવાર',
+          name: 'ગઢી મુહૂર્ત',
+          time: 'સવારે 10:00 વાગ્યે',
+          note: 'મંગલ શુભારંભ અને આશીર્વાદ',
+          theme: 'theme-ivory'
+        },
+        {
+          day: '10',
+          month: 'ફેબ્રુઆરી 2027, બુધવાર',
           name: 'હલ્દી (પીઠી)',
-          time: 'સાંજે 6:00 વાગ્યે',
-          note: 'સુનહરા રંગો અને ખુશીઓની સાંજ',
+          time: 'સવારે',
+          note: 'સુનહરા રંગો અને ખુશીઓનો પ્રસંગ',
           theme: 'theme-haldi'
+        },
+        {
+          day: '10',
+          month: 'ફેબ્રુઆરી 2027, બુધવાર',
+          name: 'ભોજન સમારંભ',
+          time: 'રાત્રે 8:00 વાગ્યે',
+          note: 'આપશ્રીનું સહકુટુંબ સ્નેહપૂર્ણ સ્વાગત',
+          theme: 'theme-twilight'
+        },
+        {
+          day: '10',
+          month: 'ફેબ્રુઆરી 2027, બુધવાર',
+          name: 'ડીજે ડાન્સ',
+          time: 'રાત્રે 12:00 વાગ્યે',
+          note: 'સંગીત, નૃત્ય અને આનંદની રાત્રી',
+          theme: 'theme-midnight'
         },
         {
           day: '11',
           month: 'ફેબ્રુઆરી 2027, ગુરુવાર',
-          name: 'હસ્ત મેળાપ (શુભ લગ્ન)',
+          name: 'હસ્ત મેળાપ અને લગ્ન ફેરા',
           time: 'સવારે 9:30 વાગ્યે',
           note: 'બે હૃદયોનું પવિત્ર મિલન',
           theme: 'theme-ice'
@@ -358,17 +382,22 @@
           const highlightsHtml = ev.highlights
             ? `<ul class="story-highlights">${ev.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`
             : '';
+          const particleCount = ev.theme === 'theme-haldi' || ev.theme === 'theme-midnight' ? 12 : 8;
+          const particlesHtml = `<div class="story-fx" aria-hidden="true">${Array.from({ length: particleCount }, (_, k) => `<i style="--x:${(k * 9 + 6) % 92}%;--d:${(k * 0.47).toFixed(2)}s;--t:${(3.8 + (k % 4) * 0.9).toFixed(1)}s"></i>`).join('')}</div>`;
           return `
           <article class="story-card ${ev.theme || 'theme-ice'}" style="--i:${idx}">
-            <div class="story-date-row">
-              <span class="story-day">${ev.day}</span>
-              <span class="story-month">${ev.month}</span>
+            ${particlesHtml}
+            <div class="story-content">
+              <div class="story-date-row">
+                <span class="story-day">${ev.day}</span>
+                <span class="story-month">${ev.month}</span>
+              </div>
+              <h5 class="story-title">${ev.name}</h5>
+              <p class="story-time">${ev.time}</p>
+              ${ev.note ? `<p class="story-note">${ev.note}</p>` : ''}
+              ${highlightsHtml}
+              <div class="story-ornament" aria-hidden="true">&#10047;</div>
             </div>
-            <h5 class="story-title">${ev.name}</h5>
-            <p class="story-time">${ev.time}</p>
-            ${ev.note ? `<p class="story-note">${ev.note}</p>` : ''}
-            ${highlightsHtml}
-            <div class="story-ornament" aria-hidden="true">&#10047;</div>
           </article>`;
         })
         .join('');
