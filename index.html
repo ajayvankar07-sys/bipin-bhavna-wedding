@@ -17,14 +17,14 @@
        SCENE 1: OPENING LACE-UP RIBBON CURTAIN
        ========================================================= -->
   <div id="curtain-stage" class="curtain-stage" role="dialog" aria-label="વેडिंग આમંત્રણ રિબન ખોલો">
-    <!-- Left silk curtain -->
+    <!-- Left realistic ribbon door -->
     <div class="curtain-panel curtain-left">
-      <div class="curtain-art"></div>
+      <div class="curtain-art real-ribbon-door"></div>
       <div class="curtain-edge-shadow left"></div>
     </div>
-    <!-- Right silk curtain -->
+    <!-- Right realistic ribbon door -->
     <div class="curtain-panel curtain-right">
-      <div class="curtain-art"></div>
+      <div class="curtain-art real-ribbon-door"></div>
       <div class="curtain-edge-shadow right"></div>
     </div>
 
@@ -64,66 +64,10 @@
       <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
     </div>
 
-    <!-- Horizontal Silk Ribbon Band + Center Satin Bow (inspired by 2nd video) -->
-    <div class="horizontal-ribbon-band left-band" aria-hidden="true"></div>
-    <div class="horizontal-ribbon-band right-band" aria-hidden="true"></div>
-
-    <!-- Interactive Center Satin Bow -->
-    <button id="ribbon-trigger" class="ribbon-trigger center-bow-trigger" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
-      <svg id="corset-ribbon-svg" class="center-bow-svg" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="satinLoopL" cx="38%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#f2faff" />
-            <stop offset="28%" stop-color="#a8d1ec" />
-            <stop offset="58%" stop-color="#4b80a6" />
-            <stop offset="88%" stop-color="#234a66" />
-            <stop offset="100%" stop-color="#163044" />
-          </radialGradient>
-          <radialGradient id="satinLoopR" cx="62%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#f2faff" />
-            <stop offset="28%" stop-color="#a8d1ec" />
-            <stop offset="58%" stop-color="#4b80a6" />
-            <stop offset="88%" stop-color="#234a66" />
-            <stop offset="100%" stop-color="#163044" />
-          </radialGradient>
-          <linearGradient id="satinTail" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#1c3c52" />
-            <stop offset="30%" stop-color="#5d94b8" />
-            <stop offset="50%" stop-color="#e5f4fc" />
-            <stop offset="72%" stop-color="#4f84a8" />
-            <stop offset="100%" stop-color="#183448" />
-          </linearGradient>
-          <radialGradient id="satinKnot" cx="42%" cy="34%" r="62%">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="30%" stop-color="#b4d9f1" />
-            <stop offset="68%" stop-color="#477ca2" />
-            <stop offset="100%" stop-color="#1d3d54" />
-          </radialGradient>
-          <filter id="deepShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f2433" flood-opacity="0.45"/>
-          </filter>
-        </defs>
-        <g class="ribbon-bow-group" filter="url(#deepShadow)">
-          <!-- Flowing satin tails -->
-          <path d="M132 76 C108 118, 86 144, 62 166 L90 160 C110 136, 128 106, 140 82 Z" fill="url(#satinTail)"/>
-          <path d="M148 76 C172 118, 194 144, 218 166 L190 160 C170 136, 152 106, 140 82 Z" fill="url(#satinTail)"/>
-          <!-- Inner loop depth -->
-          <path d="M136 66 C88 20, 26 36, 40 82 C50 112, 96 92, 136 74 Z" fill="#17344a" opacity="0.46"/>
-          <path d="M144 66 C192 20, 254 36, 240 82 C230 112, 184 92, 144 74 Z" fill="#17344a" opacity="0.46"/>
-          <!-- Left & Right satin loops -->
-          <path d="M138 64 C84 10, 12 30, 28 84 C40 124, 98 98, 138 72 Z" fill="url(#satinLoopL)"/>
-          <path d="M122 66 C82 40, 48 52, 42 76" stroke="rgba(255,255,255,0.56)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M142 64 C196 10, 268 30, 252 84 C240 124, 182 98, 142 72 Z" fill="url(#satinLoopR)"/>
-          <path d="M158 66 C198 40, 232 52, 238 76" stroke="rgba(255,255,255,0.56)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <!-- Gathered center knot -->
-          <rect x="119" y="50" width="42" height="36" rx="14" fill="url(#satinKnot)"/>
-          <path d="M126 59 Q140 65 154 59" stroke="rgba(22,52,74,0.28)" stroke-width="1.5" fill="none"/>
-          <path d="M126 75 Q140 81 154 75" stroke="rgba(22,52,74,0.32)" stroke-width="1.5" fill="none"/>
-        </g>
-      </svg>
-      <span class="ribbon-hint">
-        આમંત્રણ ખોલવા અહીં ટચ કરો
-      </span>
+    <!-- Interactive B & B Monogram Trigger over the real ribbon cover -->
+    <button id="ribbon-trigger" class="ribbon-trigger real-cover-trigger" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
+      <span class="cover-bb-badge">B &amp; B</span>
+      <span class="ribbon-hint cover-tap-cta">આમંત્રણ ખોલવા ટચ કરો</span>
     </button>
   </div>
 
