@@ -3,254 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>શુભ વિવાહ | બિપીન & ભાવના | 11-02-2027</title>
+  <title>શુભ વિવાહ | બિપીન & ભાવના | ૧૧-૦૨-૨૦૨૭</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="locked">
+  <!-- Falling petals canvas (always subtly active) -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
-       SCENE 1: SCALLOPED BLUSH-FLORAL RIBBON DOORS (00:00–00:03)
+       SCENE 1: OPENING LACE-UP RIBBON CURTAIN
        ========================================================= -->
-  <div id="opening-stage" class="opening-stage" role="dialog" aria-label="આમંત્રણ ખોલો">
-    <!-- Left & Right scalloped ivory-blush floral door panels -->
-    <div class="door-half door-left">
-      <div class="door-floral-art left"></div>
-      <div class="scallop-edge right-edge"></div>
+  <div id="curtain-stage" class="curtain-stage" role="dialog" aria-label="વેडिंग આમંત્રણ રિબન ખોલો">
+    <!-- Left silk curtain -->
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-art"></div>
+      <div class="curtain-edge-shadow left"></div>
     </div>
-    <div class="door-half door-right">
-      <div class="door-floral-art right"></div>
-      <div class="scallop-edge left-edge"></div>
+    <!-- Right silk curtain -->
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-art"></div>
+      <div class="curtain-edge-shadow right"></div>
     </div>
 
-    <!-- Horizontal Satin Ribbon Band -->
-    <div class="ribbon-strip left-strip" aria-hidden="true"></div>
-    <div class="ribbon-strip right-strip" aria-hidden="true"></div>
+    <!-- Devotional reveal behind the curtain (Scene 2) -->
+    <div id="ganesha-reveal" class="ganesha-reveal" aria-hidden="true">
+      <div class="ganesha-aura"></div>
 
-    <!-- Center Silk Bow Trigger -->
-    <button id="open-bow-btn" class="open-bow-btn" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
-      <svg class="bow-svg" viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top Prominent (Largest, Center): Ramdev Pir Baba -->
+      <div class="ramdev-hero">
+        <img src="assets/user_ramdev.png" alt="રામદેવપીર બાબા" class="ramdev-top-img" />
+        <p class="ganesha-mantra">શ્રી રામદેવપીર બાબા</p>
+      </div>
+
+      <!-- Bottom Trio: Dr. Bhimrao Ambedkar, Namo Ganesh, Gautam Buddha -->
+      <div class="deity-trio">
+        <figure class="deity-item">
+          <div class="deity-clean-box">
+            <img src="assets/user_ambedkar.png" alt="ડૉ. ભીમરાવ આંબેડકર" />
+          </div>
+          <figcaption>ડૉ. ભીમરાવ<br/>આંબેડકર</figcaption>
+        </figure>
+        <figure class="deity-item">
+          <div class="deity-clean-box">
+            <img src="assets/user_ganesha.png" alt="નમો ગણેશ" />
+          </div>
+          <figcaption>નમો ગણેશ</figcaption>
+        </figure>
+        <figure class="deity-item">
+          <div class="deity-clean-box">
+            <img src="assets/user_buddha.png" alt="ગૌતમ બુદ્ધ" />
+          </div>
+          <figcaption>ગૌતમ બુદ્ધ</figcaption>
+        </figure>
+      </div>
+
+      <p class="ganesha-sub">મંગલ લગ્ન કંકોત્રી &bull; બિપીન &amp; ભાવના</p>
+      <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
+    </div>
+
+    <!-- Horizontal Silk Ribbon Band + Center Satin Bow (inspired by 2nd video) -->
+    <div class="horizontal-ribbon-band left-band" aria-hidden="true"></div>
+    <div class="horizontal-ribbon-band right-band" aria-hidden="true"></div>
+
+    <!-- Interactive Center Satin Bow -->
+    <button id="ribbon-trigger" class="ribbon-trigger center-bow-trigger" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
+      <svg id="corset-ribbon-svg" class="center-bow-svg" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="blushLoopL" cx="38%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#fff8f3"/>
-            <stop offset="35%" stop-color="#f3dcd1"/>
-            <stop offset="72%" stop-color="#dfaead"/>
-            <stop offset="100%" stop-color="#b9837e"/>
+          <radialGradient id="satinLoopL" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#f2faff" />
+            <stop offset="28%" stop-color="#a8d1ec" />
+            <stop offset="58%" stop-color="#4b80a6" />
+            <stop offset="88%" stop-color="#234a66" />
+            <stop offset="100%" stop-color="#163044" />
           </radialGradient>
-          <radialGradient id="blushLoopR" cx="62%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#fff8f3"/>
-            <stop offset="35%" stop-color="#f3dcd1"/>
-            <stop offset="72%" stop-color="#dfaead"/>
-            <stop offset="100%" stop-color="#b9837e"/>
+          <radialGradient id="satinLoopR" cx="62%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#f2faff" />
+            <stop offset="28%" stop-color="#a8d1ec" />
+            <stop offset="58%" stop-color="#4b80a6" />
+            <stop offset="88%" stop-color="#234a66" />
+            <stop offset="100%" stop-color="#163044" />
           </radialGradient>
-          <linearGradient id="blushTail" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#c99a93"/>
-            <stop offset="32%" stop-color="#f6e4da"/>
-            <stop offset="56%" stop-color="#fffaf6"/>
-            <stop offset="82%" stop-color="#dfbdb4"/>
-            <stop offset="100%" stop-color="#b9867f"/>
+          <linearGradient id="satinTail" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1c3c52" />
+            <stop offset="30%" stop-color="#5d94b8" />
+            <stop offset="50%" stop-color="#e5f4fc" />
+            <stop offset="72%" stop-color="#4f84a8" />
+            <stop offset="100%" stop-color="#183448" />
           </linearGradient>
-          <radialGradient id="blushKnot" cx="42%" cy="34%" r="62%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="40%" stop-color="#f4ded3"/>
-            <stop offset="100%" stop-color="#bf8b85"/>
+          <radialGradient id="satinKnot" cx="42%" cy="34%" r="62%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="30%" stop-color="#b4d9f1" />
+            <stop offset="68%" stop-color="#477ca2" />
+            <stop offset="100%" stop-color="#1d3d54" />
           </radialGradient>
-          <filter id="bowSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5d3b34" flood-opacity="0.28"/>
+          <filter id="deepShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f2433" flood-opacity="0.45"/>
           </filter>
         </defs>
-        <g filter="url(#bowSoftShadow)">
-          <path d="M122 68 C100 106, 78 130, 56 148 L82 142 C102 120, 118 92, 130 74 Z" fill="url(#blushTail)"/>
-          <path d="M138 68 C160 106, 182 130, 204 148 L178 142 C158 120, 142 92, 130 74 Z" fill="url(#blushTail)"/>
-          <path d="M126 58 C82 16, 22 30, 34 72 C44 100, 88 82, 126 66 Z" fill="url(#blushLoopL)"/>
-          <path d="M112 60 C76 38, 46 48, 40 68" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-          <path d="M134 58 C178 16, 238 30, 226 72 C216 100, 172 82, 134 66 Z" fill="url(#blushLoopR)"/>
-          <path d="M148 60 C184 38, 214 48, 220 68" stroke="rgba(255,255,255,0.65)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-          <rect x="111" y="46" width="38" height="32" rx="12" fill="url(#blushKnot)"/>
+        <g class="ribbon-bow-group" filter="url(#deepShadow)">
+          <!-- Flowing satin tails -->
+          <path d="M132 76 C108 118, 86 144, 62 166 L90 160 C110 136, 128 106, 140 82 Z" fill="url(#satinTail)"/>
+          <path d="M148 76 C172 118, 194 144, 218 166 L190 160 C170 136, 152 106, 140 82 Z" fill="url(#satinTail)"/>
+          <!-- Inner loop depth -->
+          <path d="M136 66 C88 20, 26 36, 40 82 C50 112, 96 92, 136 74 Z" fill="#17344a" opacity="0.46"/>
+          <path d="M144 66 C192 20, 254 36, 240 82 C230 112, 184 92, 144 74 Z" fill="#17344a" opacity="0.46"/>
+          <!-- Left & Right satin loops -->
+          <path d="M138 64 C84 10, 12 30, 28 84 C40 124, 98 98, 138 72 Z" fill="url(#satinLoopL)"/>
+          <path d="M122 66 C82 40, 48 52, 42 76" stroke="rgba(255,255,255,0.56)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M142 64 C196 10, 268 30, 252 84 C240 124, 182 98, 142 72 Z" fill="url(#satinLoopR)"/>
+          <path d="M158 66 C198 40, 232 52, 238 76" stroke="rgba(255,255,255,0.56)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <!-- Gathered center knot -->
+          <rect x="119" y="50" width="42" height="36" rx="14" fill="url(#satinKnot)"/>
+          <path d="M126 59 Q140 65 154 59" stroke="rgba(22,52,74,0.28)" stroke-width="1.5" fill="none"/>
+          <path d="M126 75 Q140 81 154 75" stroke="rgba(22,52,74,0.32)" stroke-width="1.5" fill="none"/>
         </g>
       </svg>
+      <span class="ribbon-hint">
+        આમંત્રણ ખોલવા અહીં ટચ કરો
+      </span>
     </button>
-
-    <p class="tap-open-caption">આમંત્રણ ખોલવા અહીં ટચ કરો</p>
-
-    <!-- Scene 2: Monogram Bird & Floral Crest (00:04–00:05) -->
-    <div id="monogram-stage" class="monogram-stage" aria-hidden="true">
-      <div class="monogram-crest-box">
-        <img src="assets/monogram_bird_wreath.jpg" alt="" class="monogram-wreath-img" />
-        <div class="monogram-inner">
-          <span class="mono-letters">B &amp; B</span>
-          <span class="mono-sub">બિપીન &amp; ભાવના</span>
-        </div>
-      </div>
-      <button id="enter-card-btn" class="enter-card-btn" type="button">આગળ વધો →</button>
-    </div>
   </div>
 
   <!-- =========================================================
-       MAIN CONTINUOUS STORYBOOK SCROLL (00:06–00:36)
+       MAIN SCROLLABLE INVITATION EXPERIENCE
        ========================================================= -->
-  <main id="storybook" class="storybook">
+  <main id="main-invite" class="main-invite">
 
-    <!-- SCENE 3: STRIPED GARDEN AWNING + DEVOTIONAL BLESSINGS + NAMES (00:06–00:08) -->
-    <section class="awning-hero">
-      <div class="striped-awning" aria-hidden="true"></div>
-
-      <!-- Original Background-Removed Devotional Portraits -->
-      <div class="blessings-block">
-        <div class="ramdev-center">
-          <img src="assets/user_ramdev.png" alt="શ્રી રામદેવપીર બાબા" class="ramdev-img" />
-          <p class="deity-label">શ્રી રામદેવપીર બાબા</p>
-        </div>
-
-        <div class="deity-row">
-          <figure class="deity-fig">
-            <img src="assets/user_ambedkar.png" alt="ડૉ. ભીમરાવ આંબેડકર" />
-            <figcaption>ડૉ. ભીમરાવ<br/>આંબેડકર</figcaption>
-          </figure>
-          <figure class="deity-fig">
-            <img src="assets/user_ganesha.png" alt="નમો ગણેશ" />
-            <figcaption>નમો ગણેશ</figcaption>
-          </figure>
-          <figure class="deity-fig">
-            <img src="assets/user_buddha.png" alt="ગૌતમ બુદ્ધ" />
-            <figcaption>ગૌતમ બુદ્ધ</figcaption>
-          </figure>
-        </div>
+    <!-- SECTION 1: COUPLE HERO -->
+    <section class="hero-section" id="hero">
+      <div class="hero-photo-wrap">
+        <img src="assets/couple_3.jpg" alt="બિપીન અને ભાવના" class="hero-photo" />
+        <div class="hero-overlay"></div>
       </div>
 
-      <div class="hero-names-block">
-        <p class="hero-shubh">શુભ વિવાહ</p>
-        <h1 class="hero-script-names">બિપીન <span>&amp;</span> ભાવના</h1>
-        <p class="hero-date-line">11 ફેબ્રુઆરી 2027 &bull; ગુરુવાર</p>
-      </div>
-
-      <!-- Couple Hero Photo (Black shirt holding hands) -->
-      <div class="hero-couple-frame">
-        <img src="assets/couple_3.jpg" alt="બિપીન અને ભાવના" />
+      <div class="hero-content">
+        <p class="hero-mantra">॥ જય ભીમ ॥</p>
+        <p class="hero-label">શુભ વિવાહ</p>
+        <h2 class="hero-names">બિપીન <span class="script-amp">&amp;</span> ભાવના</h2>
+        <div class="hero-date-pill">
+          <span>૧૧ ફેબ્રુઆરી ૨૦૨૭</span>
+          <span class="dot">&bull;</span>
+          <span>ગુરુવાર</span>
+        </div>
+        <a href="#invitation" class="scroll-cue" aria-label="નીચે સ્ક્રોલ કરો">
+          <span>નીચે સ્ક્રોલ કરો</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
       </div>
     </section>
 
-    <!-- SCENE 4: FORMAL IVORY INVITATION + CLICK-TO-REVEAL PORTRAITS (00:09–00:13) -->
-    <section class="formal-invite-section" id="invitation">
-      <div class="ivory-card">
-        <p class="invite-mantra">મંગલ લગ્ન કંકોત્રી</p>
-        <p class="invite-message">
-          પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી તથા વડીલોના આશીર્વાદથી અમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.
-        </p>
+    <!-- SECTION 2: SECOND RIBBON BOW DOORS + DYNAMIC VAR/KANYA PAKSHA SWITCHER -->
+    <section class="invite-section" id="invitation">
+      <div class="section-heading">
+        <p class="en-script">Our Invitation</p>
+        <h3>અમારું નિમંત્રણ</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
+      </div>
 
-        <p class="click-photo-hint">
-          વિગતો અને પ્રસંગો જોવા માટે <strong>બિપીન</strong> અથવા <strong>ભાવના</strong>ના ફોટો પર ક્લિક કરો
-        </p>
+      <div class="door-frame" id="door-frame">
+        <!-- Reveal Card inside doors -->
+        <div class="invite-card-inner">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
 
-        <div class="two-portraits" role="tablist" aria-label="વર પક્ષ અથવા કન્યા પક્ષ પસંદ કરો">
-          <button type="button" class="oval-portrait-btn" data-side="groom" role="tab" aria-selected="false" aria-controls="dynamic-story">
-            <div class="oval-frame">
-              <img src="assets/groom_portrait.jpg" alt="ચિ. બિપીન - વર પક્ષ" />
+          <!-- Bespoke Watercolor Monogram Crest with Songbird (inspired by 2nd video) -->
+          <div class="monogram-crest">
+            <img src="assets/monogram_bird_wreath.jpg" alt="" class="monogram-wreath-img" aria-hidden="true" />
+            <div class="monogram-text">
+              <span class="monogram-initials">B &amp; B</span>
+              <span class="monogram-names">બિપીન &amp; ભાવના</span>
             </div>
-            <span class="oval-role">વર પક્ષ</span>
-            <span class="oval-name">ચિ. બિપીન</span>
-          </button>
+          </div>
+          <p class="card-mantra">॥ જય ભીમ ॥</p>
+          <p class="card-lead">
+            પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી અમારા આંગણે યોજાનાર શુભ લગ્ન પ્રસંગે આપશ્રીને સહકુટુંબ પધારવા હાર્દિક નિમંત્રણ છે.
+          </p>
 
-          <div class="weds-mid">
-            <span class="weds-word">weds</span>
-            <span class="sang-word">સંગ</span>
+          <!-- Interactive Family Side Selector (Click Groom or Bride photo!) -->
+          <p class="switch-hint">
+            &#10024; વિગતો અને પ્રસંગો જોવા માટે <strong>બિપીન</strong> અથવા <strong>ભાવના</strong>ના ફોટો પર ક્લિક કરો
+          </p>
+
+          <div class="couple-switcher" role="tablist" aria-label="વર પક્ષ અથવા કન્યા પક્ષ પસંદ કરો">
+            <button type="button" class="portrait-card" data-side="groom" role="tab" aria-selected="false" aria-controls="details-panel">
+              <div class="portrait-ring">
+                <img src="assets/groom_portrait.jpg" alt="ચિ. બિપીન - વર પક્ષ" />
+              </div>
+              <span class="side-tag">વર પક્ષ</span>
+              <span class="side-name">ચિ. બિપીન</span>
+            </button>
+
+            <div class="switcher-center">
+              <span class="weds-script">weds</span>
+              <span class="sang-gu">સંગ</span>
+            </div>
+
+            <button type="button" class="portrait-card" data-side="bride" role="tab" aria-selected="false" aria-controls="details-panel">
+              <div class="portrait-ring">
+                <img src="assets/bride_portrait.jpg" alt="ચિ. ભાવના - કન્યા પક્ષ" />
+              </div>
+              <span class="side-tag">કન્યા પક્ષ</span>
+              <span class="side-name">ચિ. ભાવના</span>
+            </button>
           </div>
 
-          <button type="button" class="oval-portrait-btn" data-side="bride" role="tab" aria-selected="false" aria-controls="dynamic-story">
-            <div class="oval-frame">
-              <img src="assets/bride_portrait.jpg" alt="ચિ. ભાવના - કન્યા પક્ષ" />
+          <!-- Dynamic Details Panel (HIDDEN until user clicks Groom or Bride photo!) -->
+          <div id="details-panel" class="details-panel" role="tabpanel" aria-live="polite" hidden>
+            <div class="panel-badge" id="panel-badge">વર પક્ષની વિગતો</div>
+            <h4 class="panel-title" id="panel-title">ચિ. બિપીન</h4>
+            <p class="panel-parents" id="panel-parents">
+              માતા-પિતા: <strong>જસુબેન</strong> તથા <strong>ટોપણભાઈ પાલાભાઈ જેપાર</strong> નો સુપુત્ર
+            </p>
+            <div class="panel-village-row" id="panel-village-row">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="panel-village">ગામ: વ્યાર</span>
             </div>
-            <span class="oval-role">કન્યા પક્ષ</span>
-            <span class="oval-name">ચિ. ભાવના</span>
+
+            <!-- Events Schedule under selected person -->
+            <div class="events-box">
+              <p class="events-heading" id="events-heading">શુભ પ્રસંગો &bull; વર પક્ષ</p>
+              <div class="events-list" id="events-list">
+                <!-- Populated dynamically by script.js -->
+              </div>
+            </div>
+
+            <!-- Mameru & Full Family Tree (shown for Groom side) -->
+            <div id="family-extra" class="family-extra"></div>
+          </div>
+
+          <!-- Prominent Wedding Date Footer inside card -->
+          <div class="card-wedding-date">
+            <span class="date-label">શુભ લગ્ન તારીખ</span>
+            <strong class="date-num">૧૧-૦૨-૨૦૨૭</strong>
+            <span class="date-sub">11 ફેબ્રુઆરી 2027, ગુરુવાર</span>
+          </div>
+        </div>
+
+        <!-- Double Silk Doors with Ribbon Bow overlay -->
+        <div class="door-overlay" id="door-overlay">
+          <div class="door-panel door-left"></div>
+          <div class="door-panel door-right"></div>
+          <button type="button" id="door-bow-btn" class="door-bow-btn" aria-label="આમંત્રણ પત્ર ખોલવા રિબન પર ટચ કરો">
+            <svg viewBox="0 0 240 144" width="210" height="126" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="doorLoopL" cx="38%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f2faff"/>
+                  <stop offset="28%" stop-color="#a8d1ec"/>
+                  <stop offset="58%" stop-color="#4b80a6"/>
+                  <stop offset="88%" stop-color="#234a66"/>
+                  <stop offset="100%" stop-color="#163044"/>
+                </radialGradient>
+                <radialGradient id="doorLoopR" cx="62%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f2faff"/>
+                  <stop offset="28%" stop-color="#a8d1ec"/>
+                  <stop offset="58%" stop-color="#4b80a6"/>
+                  <stop offset="88%" stop-color="#234a66"/>
+                  <stop offset="100%" stop-color="#163044"/>
+                </radialGradient>
+                <linearGradient id="doorTail" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1c3c52"/>
+                  <stop offset="30%" stop-color="#5d94b8"/>
+                  <stop offset="50%" stop-color="#d5ebf9"/>
+                  <stop offset="72%" stop-color="#4f84a8"/>
+                  <stop offset="100%" stop-color="#183448"/>
+                </linearGradient>
+                <radialGradient id="doorKnot" cx="42%" cy="34%" r="62%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="32%" stop-color="#b4d9f1"/>
+                  <stop offset="68%" stop-color="#477ca2"/>
+                  <stop offset="100%" stop-color="#1d3d54"/>
+                </radialGradient>
+                <filter id="bowShadow2" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0f2433" flood-opacity="0.48"/>
+                </filter>
+              </defs>
+              <g filter="url(#bowShadow2)">
+                <path d="M114 70 C90 102, 68 122, 48 138 L72 134 C90 116, 108 92, 120 74 Z" fill="url(#doorTail)"/>
+                <path d="M126 70 C150 102, 172 122, 192 138 L168 134 C150 116, 132 92, 120 74 Z" fill="url(#doorTail)"/>
+                <path d="M116 62 C78 24, 24 38, 36 74 C44 96, 86 82, 116 68 Z" fill="#17344a" opacity="0.5"/>
+                <path d="M124 62 C162 24, 216 38, 204 74 C196 96, 154 82, 124 68 Z" fill="#17344a" opacity="0.5"/>
+                <path d="M118 60 C76 16, 14 34, 26 76 C36 108, 86 88, 118 68 Z" fill="url(#doorLoopL)"/>
+                <path d="M104 62 C72 42, 44 50, 38 70" stroke="rgba(255,255,255,0.52)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <path d="M122 60 C164 16, 226 34, 214 76 C204 108, 154 88, 122 68 Z" fill="url(#doorLoopR)"/>
+                <path d="M136 62 C168 42, 196 50, 202 70" stroke="rgba(255,255,255,0.52)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <rect x="102" y="48" width="36" height="30" rx="12" fill="url(#doorKnot)"/>
+                <path d="M108 55 Q120 60 132 55" stroke="rgba(22,52,74,0.28)" stroke-width="1.4" fill="none"/>
+                <path d="M108 68 Q120 73 132 68" stroke="rgba(22,52,74,0.32)" stroke-width="1.4" fill="none"/>
+              </g>
+            </svg>
+            <span class="door-tap-label">આમંત્રણ ખોલવા ટચ કરો</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 5 & 6: DYNAMIC CONTINUOUS FULL-BLEED EVENTS + FAMILY BOXES
-         (HIDDEN UNTIL USER CLICKS BIPIN OR BHAVNA PHOTO!) -->
-    <div id="dynamic-story" class="dynamic-story" hidden aria-live="polite">
-      <div class="selected-side-banner">
-        <p class="banner-role" id="banner-role">વર પક્ષની વિગતો</p>
-        <h2 class="banner-name" id="banner-name">ચિ. બિપીન</h2>
-        <p class="banner-parents" id="banner-parents"></p>
-        <p class="banner-village" id="banner-village"></p>
+    <!-- SECTION 3: SAVE THE DATE — EMBROIDERY HOOP CALENDAR & LIVE COUNTDOWN -->
+    <section class="save-date-section" id="save-the-date">
+      <div class="section-heading">
+        <p class="en-script">Save the Date</p>
+        <h3>શુભ તારીખ સાચવી રાખશો</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
       </div>
 
-      <!-- Full-bleed edge-to-edge continuous storybook event scenes -->
-      <div id="fullbleed-events" class="fullbleed-events"></div>
+      <div class="hoop-wrapper">
+        <!-- Ornate Champagne Gold Embroidery Hoop SVG -->
+        <svg class="hoop-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hoopMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b6729"/>
+              <stop offset="18%" stop-color="#f7e7bb"/>
+              <stop offset="35%" stop-color="#b98e40"/>
+              <stop offset="55%" stop-color="#fff2cb"/>
+              <stop offset="78%" stop-color="#9b732d"/>
+              <stop offset="100%" stop-color="#5e4315"/>
+            </linearGradient>
+            <radialGradient id="linenInside" cx="45%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#f2f8fc"/>
+              <stop offset="100%" stop-color="#dceaf4"/>
+            </radialGradient>
+            <radialGradient id="roseOuter" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#f7fcff"/>
+              <stop offset="45%" stop-color="#bdd9ec"/>
+              <stop offset="82%" stop-color="#75a3c4"/>
+              <stop offset="100%" stop-color="#487596"/>
+            </radialGradient>
+            <radialGradient id="roseIvory" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#f4ece0"/>
+              <stop offset="88%" stop-color="#d7cab4"/>
+              <stop offset="100%" stop-color="#a8987e"/>
+            </radialGradient>
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c3d9db"/>
+              <stop offset="55%" stop-color="#7f9fa4"/>
+              <stop offset="100%" stop-color="#4d6d73"/>
+            </linearGradient>
+            <filter id="hoopDrop" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#143146" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+          <!-- Realistic brass tightening screw clasp -->
+          <g filter="url(#hoopDrop)">
+            <rect x="171" y="9" width="18" height="19" rx="2.5" fill="url(#hoopMetal)" stroke="#5c4114" stroke-width="0.8"/>
+            <line x1="156" y1="18" x2="204" y2="18" stroke="#6d4f1c" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="154" cy="18" r="4.8" fill="url(#hoopMetal)"/>
+            <circle cx="206" cy="18" r="4.8" fill="url(#hoopMetal)"/>
+            <!-- Bevelled metallic gold hoop ring -->
+            <circle cx="180" cy="190" r="154" fill="none" stroke="url(#hoopMetal)" stroke-width="11"/>
+            <circle cx="180" cy="190" r="158.5" fill="none" stroke="rgba(255,248,220,0.65)" stroke-width="1"/>
+            <circle cx="180" cy="190" r="148.5" fill="none" stroke="rgba(78,54,16,0.45)" stroke-width="1.2"/>
+            <!-- Soft linen inside with subtle inner rim shadow -->
+            <circle cx="180" cy="190" r="147" fill="url(#linenInside)"/>
+          </g>
+          <!-- Layered botanical roses (Top-Left) -->
+          <g transform="translate(64, 86)" filter="url(#hoopDrop)">
+            <ellipse cx="-20" cy="24" rx="17" ry="8" transform="rotate(-48 -20 24)" fill="url(#leafGrad)"/>
+            <ellipse cx="28" cy="-16" rx="15" ry="7" transform="rotate(-12 28 -16)" fill="url(#leafGrad)"/>
+            <ellipse cx="-4" cy="40" rx="13" ry="6" transform="rotate(-70 -4 40)" fill="url(#leafGrad)"/>
+            <ellipse cx="14" cy="-26" rx="12" ry="5.5" transform="rotate(28 14 -26)" fill="url(#leafGrad)"/>
+            <!-- Main ice-blue garden rose -->
+            <path d="M-18 -2 C-24 -16, -6 -24, 6 -16 C20 -20, 26 -4, 18 8 C22 20, 6 26, -6 18 C-20 22, -26 6, -18 -2 Z" fill="url(#roseOuter)"/>
+            <path d="M-11 -1 C-14 -10, -4 -14, 4 -9 C12 -12, 16 -2, 11 5 C13 12, 3 16, -4 11 C-12 13, -15 4, -11 -1 Z" fill="#e6f3fb" opacity="0.82"/>
+            <path d="M-5 0 C-6 -5, 0 -7, 4 -4 C7 -5, 8 1, 5 4 C5 7, 0 8, -4 5 Z" fill="#9cc4df"/>
+            <circle cx="0" cy="0" r="2.6" fill="#fff"/>
+            <!-- Secondary ivory rose -->
+            <circle cx="24" cy="7" r="11.5" fill="url(#roseIvory)"/>
+            <circle cx="24" cy="7" r="6.5" fill="#fffdf8" opacity="0.85"/>
+            <circle cx="24" cy="7" r="3" fill="#d8c6a6"/>
+            <!-- Third bud -->
+            <circle cx="-13" cy="21" r="10.5" fill="url(#roseOuter)"/>
+            <circle cx="-13" cy="21" r="5.5" fill="#eef7fd"/>
+            <!-- Iridescent pearls -->
+            <circle cx="15" cy="-17" r="3.8" fill="url(#roseIvory)"/>
+            <circle cx="27" cy="-10" r="3" fill="url(#roseIvory)"/>
+            <circle cx="-21" cy="8" r="3.4" fill="url(#roseIvory)"/>
+          </g>
+          <!-- Layered botanical roses (Bottom-Right) -->
+          <g transform="translate(294, 294) rotate(180)" filter="url(#hoopDrop)">
+            <ellipse cx="-20" cy="24" rx="17" ry="8" transform="rotate(-48 -20 24)" fill="url(#leafGrad)"/>
+            <ellipse cx="28" cy="-16" rx="15" ry="7" transform="rotate(-12 28 -16)" fill="url(#leafGrad)"/>
+            <path d="M-18 -2 C-24 -16, -6 -24, 6 -16 C20 -20, 26 -4, 18 8 C22 20, 6 26, -6 18 C-20 22, -26 6, -18 -2 Z" fill="url(#roseOuter)"/>
+            <path d="M-11 -1 C-14 -10, -4 -14, 4 -9 C12 -12, 16 -2, 11 5 C13 12, 3 16, -4 11 C-12 13, -15 4, -11 -1 Z" fill="#e6f3fb" opacity="0.82"/>
+            <circle cx="0" cy="0" r="2.6" fill="#fff"/>
+            <circle cx="24" cy="7" r="11.5" fill="url(#roseIvory)"/>
+            <circle cx="24" cy="7" r="6" fill="#fffdf8" opacity="0.85"/>
+            <circle cx="-13" cy="21" r="10.5" fill="url(#roseOuter)"/>
+            <circle cx="-13" cy="21" r="5" fill="#eef7fd"/>
+            <circle cx="15" cy="-17" r="3.6" fill="url(#roseIvory)"/>
+          </g>
+        </svg>
 
-      <!-- Clean Editorial Mameru & Distinct Family Boxes -->
-      <section id="family-section" class="family-section"></section>
-    </div>
+        <!-- Calendar inside hoop (February 2027) -->
+        <div class="hoop-calendar">
+          <p class="cal-month">ફેબ્રુઆરી 2027</p>
+          <div class="cal-grid cal-days">
+            <span>સો</span><span>મં</span><span>બુ</span><span>ગુ</span><span>શુ</span><span>શ</span><span>ર</span>
+          </div>
+          <div class="cal-grid cal-dates" id="cal-dates">
+            <!-- Populated by script.js so Feb 1, 2027 aligns to Monday accurately -->
+          </div>
+        </div>
+      </div>
 
-    <!-- SCENE 7: COUPLE GALLERY + HAPPY MARRIED LIFE -->
-    <section class="gallery-wrap" id="gallery">
-      <p class="section-script">Sweet Memories</p>
-      <h3 class="section-gu-title">યાદગાર પળો</h3>
-      <div class="editorial-rule"><span>&#10047;</span></div>
+      <p class="countdown-label">ગુરુવાર, ૧૧ ફેબ્રુઆરી ૨૦૨૭</p>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="cd-item">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-unit">દિવસ</span>
+        </div>
+        <div class="cd-item">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-unit">કલાક</span>
+        </div>
+        <div class="cd-item">
+          <span class="cd-num" id="cd-mins">00</span>
+          <span class="cd-unit">મિનિટ</span>
+        </div>
+        <div class="cd-item">
+          <span class="cd-num" id="cd-secs">00</span>
+          <span class="cd-unit">સેકન્ડ</span>
+        </div>
+      </div>
+    </section>
 
-      <div class="photo-grid">
-        <button type="button" class="photo-tile wide" data-full="assets/couple_3.jpg">
-          <img src="assets/couple_3.jpg" alt="બિપીન અને ભાવના" loading="lazy" />
+    <!-- SECTION 4: PHOTO GALLERY -->
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading">
+        <p class="en-script">Sweet Memories</p>
+        <h3>યાદગાર પળો</h3>
+        <div class="gold-divider"><span>&#10047;</span></div>
+      </div>
+
+      <div class="gallery-grid">
+        <button type="button" class="gallery-item span-2" data-full="assets/couple_hero.jpg">
+          <img src="assets/couple_hero.jpg" alt="બિપીન અને ભાવના - ફોટો 1" loading="lazy" />
         </button>
-        <button type="button" class="photo-tile" data-full="assets/couple_2.jpg">
-          <img src="assets/couple_2.jpg" alt="બિપીન અને ભાવના" loading="lazy" />
+        <button type="button" class="gallery-item" data-full="assets/couple_2.jpg">
+          <img src="assets/couple_2.jpg" alt="બિપીન અને ભાવના - ફોટો 2" loading="lazy" />
         </button>
-        <button type="button" class="photo-tile" data-full="assets/couple_4.jpg">
-          <img src="assets/couple_4.jpg" alt="બિપીન અને ભાવના" loading="lazy" />
+        <button type="button" class="gallery-item" data-full="assets/couple_3.jpg">
+          <img src="assets/couple_3.jpg" alt="બિપીન અને ભાવના - ફોટો 3" loading="lazy" />
         </button>
-        <button type="button" class="photo-tile" data-full="assets/couple_5.jpg">
-          <img src="assets/couple_5.jpg" alt="બિપીન અને ભાવના" loading="lazy" />
+        <button type="button" class="gallery-item" data-full="assets/couple_4.jpg">
+          <img src="assets/couple_4.jpg" alt="બિપીન અને ભાવના - ફોટો 4" loading="lazy" />
         </button>
-        <button type="button" class="photo-tile" data-full="assets/couple_6.jpg">
-          <img src="assets/couple_6.jpg" alt="બિપીન અને ભાવના" loading="lazy" />
+        <button type="button" class="gallery-item" data-full="assets/couple_5.jpg">
+          <img src="assets/couple_5.jpg" alt="બિપીન અને ભાવના - ફોટો 5" loading="lazy" />
         </button>
-        <button type="button" class="photo-tile wide" data-full="assets/couple_hero.jpg">
-          <img src="assets/couple_hero.jpg" alt="બિપીન અને ભાવના" loading="lazy" />
+        <button type="button" class="gallery-item span-2" data-full="assets/couple_6.jpg">
+          <img src="assets/couple_6.jpg" alt="બિપીન અને ભાવના - ફોટો 6" loading="lazy" />
         </button>
       </div>
     </section>
 
-    <section class="wish-banner">
-      <p class="section-script wish-gold">Happy Married Life</p>
-      <p class="wish-text">બિપીન &amp; ભાવનાનું દામ્પત્ય જીવન સદા ખુશહાલ અને મંગલમય રહે.</p>
+    <!-- SECTION 5: HAPPY MARRIED LIFE WISH -->
+    <section class="wish-section" id="married-life-wish">
+      <div class="wish-card">
+        <p class="en-script wish-script">Happy Married Life</p>
+        <p class="wish-gu">બિપીન &amp; ભાવનાનું દામ્પત્ય જીવન સદા ખુશહાલ અને મંગલમય રહે.</p>
+        <div class="gold-divider"><span>&#10047;</span></div>
+        <p class="wish-sub">પ્રેમ, વિશ્વાસ અને ખુશીઓથી ભરેલી એક સુંદર નવી શરૂઆત</p>
+      </div>
     </section>
 
-    <!-- SCENE 8: HANGING BRASS-TAG COUNTDOWN (00:35–00:36) -->
-    <footer class="closing-stage">
-      <p class="counting-label">COUNTING DOWN TO</p>
-      <p class="section-script forever-script">Forever</p>
-      <p class="closing-date-text">11 ફેબ્રુઆરી 2027 &bull; ગુરુવાર</p>
-
-      <div class="tags-line">
-        <div class="hanging-tag">
-          <strong id="cd-days">00</strong>
-          <span>દિવસ</span>
-        </div>
-        <div class="hanging-tag">
-          <strong id="cd-hours">00</strong>
-          <span>કલાક</span>
-        </div>
-        <div class="hanging-tag">
-          <strong id="cd-mins">00</strong>
-          <span>મિનિટ</span>
-        </div>
-        <div class="hanging-tag">
-          <strong id="cd-secs">00</strong>
-          <span>સેકન્ડ</span>
-        </div>
-      </div>
-
-      <p class="closing-blessing">આપની સ્નેહપૂર્ણ ઉપસ્થિતિ વંદનીય રહેશે.</p>
-      <p class="closing-hashtag">#BipinWedsBhavna</p>
-
-      <div class="closing-actions">
-        <button type="button" id="whatsapp-btn" class="soft-btn">WhatsApp પર શેર કરો</button>
-        <button type="button" id="share-btn" class="soft-btn">લિંક કોપી કરો</button>
-        <button type="button" id="footer-replay-btn" class="soft-btn subtle">&#8635; ફરીથી જુઓ</button>
+    <!-- SECTION 6: FOOTER -->
+    <footer class="invite-footer">
+      <p class="footer-blessing">આપની સ્નેહપૂર્ણ ઉપસ્થિતિ વંદનીય રહેશે.</p>
+      <p class="footer-names">બિપીન &amp; ભાવના</p>
+      <p class="footer-date">૧૧ &bull; ૦૨ &bull; ૨૦૨૭</p>
+      <div class="footer-actions">
+        <button type="button" id="whatsapp-btn" class="action-btn whatsapp">
+          WhatsApp પર શેર કરો
+        </button>
+        <button type="button" id="share-btn" class="action-btn primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          લિંક કોપી કરો
+        </button>
+        <button type="button" id="footer-replay-btn" class="action-btn secondary">
+          &#8635; ફરીથી રિબન ખોલો
+        </button>
       </div>
       <p id="toast-msg" class="toast-msg" role="status" aria-live="polite"></p>
       <p id="stats-bar" class="stats-bar" hidden>
@@ -259,33 +496,10 @@
     </footer>
   </main>
 
-  <!-- Floating Controls -->
-  <button type="button" id="music-toggle" class="fab fab-left" aria-label="સંગીત ચાલુ કે બંધ કરો" title="સંગીત">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 18V5l12-2v13"/>
-      <circle cx="6" cy="18" r="3"/>
-      <circle cx="18" cy="16" r="3"/>
-    </svg>
-    <span class="mute-slash" aria-hidden="true"></span>
-  </button>
-
-  <button type="button" id="replay-btn" class="fab fab-right" aria-label="ફરીથી શરૂ કરો" title="ફરીથી જુઓ">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-      <path d="M3 3v5h5"/>
-    </svg>
-  </button>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
-    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="બંધ કરો">&times;</button>
-    <img id="lightbox-img" src="" alt="ફોટો પ્રિવ્યૂ" />
-  </div>
-
-  <!-- Owner Stats Modal (?stats=1) -->
-  <div id="owner-stats-modal" class="overlay-screen" hidden aria-live="polite">
-    <div class="overlay-card">
-      <p class="section-script" style="margin-bottom:4px;">Card Analytics</p>
+  <!-- Dedicated Owner Stats View (Open with ?stats=1 at end of link) -->
+  <div id="owner-stats-modal" class="expired-screen" hidden aria-live="polite">
+    <div class="expired-card">
+      <p class="en-script" style="font-size:2rem;color:#457da3;margin-bottom:4px;">Card Analytics</p>
       <h2>બિપીન &amp; ભાવના &bull; લાઈવ સ્ટેટ્સ</h2>
       <div class="owner-stats-grid">
         <div class="owner-stat-box">
@@ -297,21 +511,45 @@
           <span>કુલ શેર (Shares)</span>
         </div>
       </div>
-      <p class="overlay-note">કોઈ વ્યક્તિગત ડેટા કે કૂકીઝ સેવ થતા નથી.</p>
-      <button type="button" id="owner-stats-close" class="soft-btn" style="margin-top:16px;">કાર્ડ જુઓ →</button>
+      <p class="expired-date" style="margin-top:16px;">કોઈ વ્યક્તિગત ડેટા કે કૂકીઝ સેવ થતા નથી.</p>
+      <button type="button" id="owner-stats-close" class="action-btn primary" style="margin-top:16px;">કાર્ડ જુઓ →</button>
     </div>
   </div>
 
-  <!-- Auto-Expiry Screen (12 Feb 2027, 06:00 AM IST) -->
-  <div id="expired-screen" class="overlay-screen" hidden aria-live="polite">
-    <div class="overlay-card">
+  <!-- Floating Controls (Music & Replay) -->
+  <button type="button" id="music-toggle" class="fab fab-left" aria-label="સંગીત ચાલુ કે બંધ કરો" title="સંગીત">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span class="mute-slash" aria-hidden="true"></span>
+  </button>
+
+  <button type="button" id="replay-btn" class="fab fab-right" aria-label="ફરીથી શરૂ કરો" title="ફરીથી જુઓ">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+    </svg>
+  </button>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="બંધ કરો">&times;</button>
+    <img id="lightbox-img" src="" alt="ફોટો પ્રિવ્યૂ" />
+  </div>
+
+  <!-- Auto-Expiry Screen (Activates after 12 Feb 2027, 06:00 AM IST) -->
+  <div id="expired-screen" class="expired-screen" hidden aria-live="polite">
+    <div class="expired-card">
+      <p class="expired-icon" aria-hidden="true">&#128274;</p>
       <h2>આ નિમંત્રણ પત્રની સમયમર્યાદા પૂર્ણ થઈ ગઈ છે</h2>
       <p>બિપીન &amp; ભાવનાના શુભ લગ્ન પ્રસંગે આપની શુભેચ્છાઓ બદલ હૃદયપૂર્વક આભાર.</p>
-      <p class="overlay-note">12 ફેબ્રુઆરી 2027 પછી આ લિંક બંધ કરી દેવામાં આવી છે.</p>
+      <p class="expired-date">12 ફેબ્રુઆરી 2027 પછી આ લિંક બંધ કરી દેવામાં આવી છે.</p>
     </div>
   </div>
 
-  <!-- Background Song -->
+  <!-- Background Wedding Song -->
   <audio id="bg-music" loop preload="auto" playsinline>
     <source src="assets/bg_song.opus" type="audio/ogg; codecs=opus" />
     <source src="assets/bg_song.opus" type="audio/opus" />
