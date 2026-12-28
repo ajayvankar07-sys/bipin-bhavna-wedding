@@ -1945,6 +1945,74 @@ body.locked {
   50% { opacity: 1; transform: scale(1.25); }
 }
 
+/* Traditional Thali (Bhojan) & Joining Hands (Hast Melap) emblems */
+.event-emblem {
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thali-emblem svg {
+  width: 82px;
+  height: 64px;
+  filter: drop-shadow(0 4px 12px rgba(246, 228, 184, 0.35));
+}
+
+.steam {
+  animation: steamRise 2.8s ease-in-out infinite;
+}
+.steam.s2 { animation-delay: 0.6s; }
+.steam.s3 { animation-delay: 1.2s; }
+
+@keyframes steamRise {
+  0% { transform: translateY(4px); opacity: 0; }
+  45% { opacity: 0.85; }
+  100% { transform: translateY(-8px); opacity: 0; }
+}
+
+.hast-emblem svg {
+  width: 108px;
+  height: 62px;
+  filter: drop-shadow(0 2px 10px rgba(201, 162, 89, 0.45));
+}
+
+.hand-left {
+  animation: meetLeft 2.8s ease-in-out infinite;
+}
+.hand-right {
+  animation: meetRight 2.8s ease-in-out infinite;
+}
+.hast-glow {
+  animation: meetGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes meetLeft {
+  0%, 100% { transform: translateX(-6px); }
+  45%, 60% { transform: translateX(2px); }
+}
+@keyframes meetRight {
+  0%, 100% { transform: translateX(6px); }
+  45%, 60% { transform: translateX(-2px); }
+}
+@keyframes meetGlow {
+  0%, 30%, 75%, 100% { opacity: 0.1; transform: scale(0.7); transform-origin: 55px 36px; }
+  50% { opacity: 0.85; transform: scale(1.35); transform-origin: 55px 36px; }
+}
+
+/* Mandap coconut palms & Gadhi two clocks emblems */
+.mandap-emblem svg { width: 108px; height: 72px; }
+.palm-left { transform-origin: 26px 68px; animation: palmSwayL 3.6s ease-in-out infinite; }
+.palm-right { transform-origin: 84px 68px; animation: palmSwayR 3.6s ease-in-out infinite; }
+@keyframes palmSwayL { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes palmSwayR { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-4deg); } }
+
+.gadhi-emblem svg { width: 108px; height: 62px; filter: drop-shadow(0 3px 8px rgba(142, 107, 44, 0.25)); }
+.clock-hand { transform-origin: center; animation: tickSpin 8s linear infinite; }
+.clock-item:first-child .clock-hand { transform-origin: 36px 34px; }
+.clock-item.delay .clock-hand { transform-origin: 74px 34px; }
+@keyframes tickSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
 /* Hanging Brass-Tag Countdown (inspired by video end scene!) */
 .countdown-grid {
   display: grid;
