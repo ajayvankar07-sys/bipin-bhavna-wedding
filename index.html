@@ -14,21 +14,22 @@
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
   <!-- =========================================================
-       SCENE 1: OPENING LACE-UP RIBBON CURTAIN
+       SCENE 1: REAL CINEMA OPENING VIDEO INTERFACE
        ========================================================= -->
-  <div id="curtain-stage" class="curtain-stage" role="dialog" aria-label="વેडिंग આમંત્રણ રિબન ખોલો">
-    <!-- Left realistic ribbon door -->
-    <div class="curtain-panel curtain-left">
-      <div class="curtain-art real-ribbon-door"></div>
-      <div class="curtain-edge-shadow left"></div>
-    </div>
-    <!-- Right realistic ribbon door -->
-    <div class="curtain-panel curtain-right">
-      <div class="curtain-art real-ribbon-door"></div>
-      <div class="curtain-edge-shadow right"></div>
+  <div id="curtain-stage" class="curtain-stage" role="dialog" aria-label="વેડિંગ આમંત્રણ ખોલો">
+    <!-- Real video layer (cropped cleanly to hide phone chrome & template button) -->
+    <div id="opening-video-layer" class="opening-video-layer">
+      <video id="opening-video" class="opening-video" src="assets/opening_video.mp4" muted playsinline preload="auto"></video>
+      <!-- Royal velvet plaque covering 'A N' completely until doors swing open (~2.85s) -->
+      <div id="video-name-plaque" class="video-name-plaque" aria-hidden="true">
+        <span>બિપીન &amp; ભાવના</span>
+      </div>
+      <button id="ribbon-trigger" class="video-tap-overlay" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
+        <span class="ribbon-hint cover-tap-cta">આમંત્રણ ખોલવા ટચ કરો</span>
+      </button>
     </div>
 
-    <!-- Devotional reveal behind the curtain (Scene 2) -->
+    <!-- Devotional reveal behind the video (Scene 2) -->
     <div id="ganesha-reveal" class="ganesha-reveal" aria-hidden="true">
       <div class="ganesha-aura"></div>
 
@@ -63,11 +64,6 @@
       <p class="ganesha-sub">મંગલ લગ્ન કંકોત્રી &bull; બિપીન &amp; ભાવના</p>
       <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
     </div>
-
-    <!-- Interactive trigger over the real ribbon cover (no B & B badge) -->
-    <button id="ribbon-trigger" class="ribbon-trigger real-cover-trigger" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
-      <span class="ribbon-hint cover-tap-cta">આમંત્રણ ખોલવા ટચ કરો</span>
-    </button>
   </div>
 
   <!-- =========================================================
