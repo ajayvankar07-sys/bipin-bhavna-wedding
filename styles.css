@@ -1108,6 +1108,20 @@ body.locked {
   border-bottom: 1px solid rgba(185, 146, 74, 0.42);
 }
 
+.branch-poem {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(246, 228, 184, 0.25), rgba(209, 230, 244, 0.28));
+  border: 1px dashed rgba(185, 146, 74, 0.52);
+  text-align: center;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--ice-900);
+}
+
 .family-list {
   list-style: none;
   display: flex;
