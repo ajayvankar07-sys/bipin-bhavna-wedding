@@ -451,11 +451,87 @@
                 </svg>
               </div>`
             : '';
+          const thaliHtml = ev.name.includes('ભોજન સમારંભ')
+            ? `<div class="event-emblem thali-emblem" aria-hidden="true">
+                <svg viewBox="0 0 90 70" xmlns="http://www.w3.org/2000/svg">
+                  <g class="steam-group" stroke="#f6e4b8" stroke-width="1.6" fill="none" stroke-linecap="round">
+                    <path class="steam s1" d="M32 28 Q29 20 33 12"/>
+                    <path class="steam s2" d="M45 26 Q42 18 46 10"/>
+                    <path class="steam s3" d="M58 28 Q55 20 59 12"/>
+                  </g>
+                  <ellipse cx="45" cy="48" rx="34" ry="13" fill="#d9b468" stroke="#f6e4b8" stroke-width="1.6"/>
+                  <ellipse cx="45" cy="46" rx="28" ry="9" fill="#fdf8ee"/>
+                  <circle cx="32" cy="44" r="5" fill="#e6a817" stroke="#b89154" stroke-width="1"/>
+                  <circle cx="45" cy="42" r="5.5" fill="#c94c4c" stroke="#b89154" stroke-width="1"/>
+                  <circle cx="58" cy="44" r="5" fill="#6f8773" stroke="#b89154" stroke-width="1"/>
+                  <ellipse cx="45" cy="50" rx="8" ry="3.5" fill="#f3e1b4"/>
+                </svg>
+              </div>`
+            : '';
+          const hastHtml = ev.name.includes('હસ્ત મેળાપ')
+            ? `<div class="event-emblem hast-emblem" aria-hidden="true">
+                <svg viewBox="0 0 110 64" xmlns="http://www.w3.org/2000/svg">
+                  <g class="hand-left">
+                    <path d="M10 38 C24 34, 38 30, 50 32 C54 33, 56 38, 52 41 C40 44, 24 46, 10 48 Z" fill="#f2c49e" stroke="#b89154" stroke-width="1.4"/>
+                    <rect x="4" y="34" width="12" height="16" rx="3" fill="#4f8ab3" stroke="#f6e4b8" stroke-width="1"/>
+                  </g>
+                  <g class="hand-right">
+                    <path d="M100 38 C86 34, 72 30, 60 32 C56 33, 54 38, 58 41 C70 44, 86 46, 100 48 Z" fill="#f5cca8" stroke="#b89154" stroke-width="1.4"/>
+                    <rect x="94" y="34" width="12" height="16" rx="3" fill="#c95b6e" stroke="#f6e4b8" stroke-width="1"/>
+                  </g>
+                  <circle class="hast-glow" cx="55" cy="36" r="6" fill="#ffe599" opacity="0.65"/>
+                </svg>
+              </div>`
+            : '';
+          const mandapHtml = ev.name.includes('મંડપ રોપણ')
+            ? `<div class="event-emblem mandap-emblem" aria-hidden="true">
+                <svg viewBox="0 0 110 74" xmlns="http://www.w3.org/2000/svg">
+                  <g class="palm-left">
+                    <path d="M26 68 Q34 42 46 22" stroke="#8e6b2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M46 22 Q32 10 18 18" stroke="#537a5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M46 22 Q44 6 58 8" stroke="#537a5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M46 22 Q58 14 66 26" stroke="#6f8f73" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <circle cx="44" cy="24" r="3" fill="#6b4423"/>
+                    <circle cx="48" cy="25" r="2.8" fill="#6b4423"/>
+                  </g>
+                  <g class="palm-right">
+                    <path d="M84 68 Q76 42 64 22" stroke="#8e6b2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M64 22 Q78 10 92 18" stroke="#537a5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M64 22 Q66 6 52 8" stroke="#537a5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M64 22 Q52 14 44 26" stroke="#6f8f73" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    <circle cx="66" cy="24" r="3" fill="#6b4423"/>
+                    <circle cx="62" cy="25" r="2.8" fill="#6b4423"/>
+                  </g>
+                </svg>
+              </div>`
+            : '';
+          const gadhiHtml = ev.name.includes('ગઢી મુહૂર્ત')
+            ? `<div class="event-emblem gadhi-emblem" aria-hidden="true">
+                <svg viewBox="0 0 110 64" xmlns="http://www.w3.org/2000/svg">
+                  <g class="clock-item">
+                    <circle cx="36" cy="34" r="20" fill="#fffaf0" stroke="#b89154" stroke-width="2.6"/>
+                    <circle cx="36" cy="34" r="16" fill="none" stroke="#e4c991" stroke-width="1"/>
+                    <line x1="36" y1="34" x2="36" y2="24" stroke="#5b3f2b" stroke-width="2" stroke-linecap="round"/>
+                    <line class="clock-hand" x1="36" y1="34" x2="44" y2="34" stroke="#b86f6a" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="36" cy="34" r="2" fill="#8e6b2c"/>
+                    <circle cx="36" cy="11" r="2.5" fill="#b89154"/>
+                  </g>
+                  <g class="clock-item delay">
+                    <circle cx="74" cy="34" r="20" fill="#fffaf0" stroke="#b89154" stroke-width="2.6"/>
+                    <circle cx="74" cy="34" r="16" fill="none" stroke="#e4c991" stroke-width="1"/>
+                    <line x1="74" y1="34" x2="74" y2="24" stroke="#5b3f2b" stroke-width="2" stroke-linecap="round"/>
+                    <line class="clock-hand" x1="74" y1="34" x2="82" y2="34" stroke="#b86f6a" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="74" cy="34" r="2" fill="#8e6b2c"/>
+                    <circle cx="74" cy="11" r="2.5" fill="#b89154"/>
+                  </g>
+                </svg>
+              </div>`
+            : '';
           return `
           <article class="story-card ${ev.theme || 'theme-ice'}" style="--i:${idx}">
             ${particlesHtml}
             <div class="story-content">
-              ${dandiyaHtml}
+              ${mandapHtml}${gadhiHtml}${dandiyaHtml}${thaliHtml}${hastHtml}
               <div class="story-date-row">
                 <span class="story-day">${ev.day}</span>
                 <span class="story-month">${ev.month}</span>
