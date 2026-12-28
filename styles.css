@@ -2023,11 +2023,10 @@ body.locked {
 @keyframes palmSwayL { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
 @keyframes palmSwayR { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-4deg); } }
 
-.gadhi-emblem svg { width: 108px; height: 62px; filter: drop-shadow(0 3px 8px rgba(142, 107, 44, 0.25)); }
-.clock-hand { transform-origin: center; animation: tickSpin 8s linear infinite; }
-.clock-item:first-child .clock-hand { transform-origin: 36px 34px; }
-.clock-item.delay .clock-hand { transform-origin: 74px 34px; }
-@keyframes tickSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.gadhi-emblem svg { width: 112px; height: 72px; filter: drop-shadow(0 4px 10px rgba(142, 107, 44, 0.28)); }
+.matki-item { transform-origin: 36px 64px; animation: matkiGlow 3s ease-in-out infinite; }
+.matki-item.delay { transform-origin: 80px 64px; animation-delay: 0.9s; }
+@keyframes matkiGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 
 /* Hanging Brass-Tag Countdown (inspired by video end scene!) */
 .countdown-grid {
