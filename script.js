@@ -105,10 +105,10 @@
           'સ્વ. બુધ્ધાભાઈ દાદુભાઈ સીજુ',
           'સ્વ. ધનબાઈ બુધ્ધાભાઈ સીજુ',
           'નાનાશ્રી પાબાભાઈ દાદુભાઈ સીજુ • પરમાબેન પાબાભાઈ સીજુ',
-          'નાના સ્વ. જુમાભાઈ દાદુભાઈ સીજુ • કાનબાઈ જુમાભાઈ સીજુ',
+          'નાના સ્વ. જુમાભાઈ ડોસાભાઈ સીજુ • કાનબાઈ જુમાભાઈ સીજુ',
           'મામાશ્રી દામજીભાઈ બુધ્ધાભાઈ સીજુ',
           'મામાશ્રી લક્ષ્મીબેન દામજીભાઈ સીજુ',
-          'મામાશ્રી પચાણભાઈ દાદુભાઈ સીજુ',
+          'મામાશ્રી પચાણભાઈ દાદાભાઈ સીજુ • ધનબાઈ પચાણભાઈ સીજુ',
           'મામાશ્રી રવિભાઈ પચાણભાઈ સીજુ'
         ],
         cousinsTitle: 'મામા પુત્ર',
@@ -289,6 +289,9 @@
      2. OPENING LACE-UP RIBBON CURTAIN REVEAL
      ========================================================= */
   const curtainStage = document.getElementById('curtain-stage');
+  const openingVideoLayer = document.getElementById('opening-video-layer');
+  const openingVideo = document.getElementById('opening-video');
+  const videoNamePlaque = document.getElementById('video-name-plaque');
   const ribbonTrigger = document.getElementById('ribbon-trigger');
   const skipGaneshaBtn = document.getElementById('skip-ganesha-btn');
   const replayBtn = document.getElementById('replay-btn');
@@ -298,29 +301,57 @@
 
   function finishCurtainReveal() {
     clearTimeout(revealTimer);
+    if (openingVideo) openingVideo.pause();
     curtainStage.classList.add('finished');
     document.body.classList.remove('locked');
   }
 
+  function showDevotionalReveal() {
+    if (openingVideoLayer) openingVideoLayer.classList.add('fade-out');
+    curtainStage.classList.add('opened');
+    boostPetals();
+    revealTimer = setTimeout(finishCurtainReveal, 5200);
+  }
+
+  if (openingVideo) {
+    // Smoothly hide 'બિપીન & ભાવના' velvet plaque right as the maroon doors swing open (~2.75s)
+    openingVideo.addEventListener('timeupdate', () => {
+      if (videoNamePlaque) {
+        videoNamePlaque.classList.toggle('hide-plaque', openingVideo.currentTime >= 2.75);
+      }
+    });
+    openingVideo.addEventListener('ended', showDevotionalReveal);
+  }
+
   function openCurtain() {
     if (curtainStage.classList.contains('unlacing') || curtainStage.classList.contains('opened')) return;
-    // Start subtle chime on user gesture
     tryStartMusic();
-
     curtainStage.classList.add('unlacing');
-    setTimeout(() => {
-      curtainStage.classList.add('opened');
-      boostPetals();
-      revealTimer = setTimeout(finishCurtainReveal, 5200);
-    }, 650);
+    if (ribbonTrigger) ribbonTrigger.classList.add('playing');
+
+    if (openingVideo) {
+      openingVideo.currentTime = 0;
+      openingVideo.play().catch(() => {
+        // Fallback if browser blocks video playback
+        showDevotionalReveal();
+      });
+    } else {
+      showDevotionalReveal();
+    }
   }
 
   function replayCurtain() {
     clearTimeout(revealTimer);
     window.scrollTo({ top: 0, behavior: 'instant' });
     curtainStage.classList.remove('finished', 'opened', 'unlacing');
+    if (openingVideoLayer) openingVideoLayer.classList.remove('fade-out');
+    if (ribbonTrigger) ribbonTrigger.classList.remove('playing');
+    if (videoNamePlaque) videoNamePlaque.classList.remove('hide-plaque');
+    if (openingVideo) {
+      openingVideo.pause();
+      openingVideo.currentTime = 0;
+    }
     document.body.classList.add('locked');
-    // Reset door bow too so they can enjoy it again
     doorOverlay.classList.remove('open');
   }
 
