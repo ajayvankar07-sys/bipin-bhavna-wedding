@@ -545,22 +545,32 @@
             : '';
           const gadhiHtml = ev.name.includes('ગઢી મુહૂર્ત')
             ? `<div class="event-emblem gadhi-emblem" aria-hidden="true">
-                <svg viewBox="0 0 110 64" xmlns="http://www.w3.org/2000/svg">
-                  <g class="clock-item">
-                    <circle cx="36" cy="34" r="20" fill="#fffaf0" stroke="#b89154" stroke-width="2.6"/>
-                    <circle cx="36" cy="34" r="16" fill="none" stroke="#e4c991" stroke-width="1"/>
-                    <line x1="36" y1="34" x2="36" y2="24" stroke="#5b3f2b" stroke-width="2" stroke-linecap="round"/>
-                    <line class="clock-hand" x1="36" y1="34" x2="44" y2="34" stroke="#b86f6a" stroke-width="1.6" stroke-linecap="round"/>
-                    <circle cx="36" cy="34" r="2" fill="#8e6b2c"/>
-                    <circle cx="36" cy="11" r="2.5" fill="#b89154"/>
+                <svg viewBox="0 0 116 74" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Left Traditional Auspicious Matki (Gadhi) -->
+                  <g class="matki-item">
+                    <!-- Mango leaves & coconut top -->
+                    <path d="M29 22 Q22 14 18 18 Q24 22 29 24 Z" fill="#4f7c54"/>
+                    <path d="M43 22 Q50 14 54 18 Q48 22 43 24 Z" fill="#4f7c54"/>
+                    <circle cx="36" cy="18" r="6" fill="#7c4a24" stroke="#b89154" stroke-width="1"/>
+                    <!-- Pot neck -->
+                    <rect x="28" y="22" width="16" height="6" rx="2" fill="#c96f3b" stroke="#f3d59c" stroke-width="1"/>
+                    <!-- Pot body -->
+                    <ellipse cx="36" cy="46" rx="19" ry="18" fill="#c25e2e" stroke="#f3d59c" stroke-width="1.6"/>
+                    <!-- Decorative gold & white festive band -->
+                    <path d="M18 44 Q36 52 54 44" stroke="#f6e4b8" stroke-width="2" fill="none"/>
+                    <path d="M20 50 Q36 57 52 50" stroke="#ffe599" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+                    <circle cx="36" cy="39" r="2.2" fill="#ffe599"/>
                   </g>
-                  <g class="clock-item delay">
-                    <circle cx="74" cy="34" r="20" fill="#fffaf0" stroke="#b89154" stroke-width="2.6"/>
-                    <circle cx="74" cy="34" r="16" fill="none" stroke="#e4c991" stroke-width="1"/>
-                    <line x1="74" y1="34" x2="74" y2="24" stroke="#5b3f2b" stroke-width="2" stroke-linecap="round"/>
-                    <line class="clock-hand" x1="74" y1="34" x2="82" y2="34" stroke="#b86f6a" stroke-width="1.6" stroke-linecap="round"/>
-                    <circle cx="74" cy="34" r="2" fill="#8e6b2c"/>
-                    <circle cx="74" cy="11" r="2.5" fill="#b89154"/>
+                  <!-- Right Traditional Auspicious Matki (Gadhi) -->
+                  <g class="matki-item delay">
+                    <path d="M73 22 Q66 14 62 18 Q68 22 73 24 Z" fill="#4f7c54"/>
+                    <path d="M87 22 Q94 14 98 18 Q92 22 87 24 Z" fill="#4f7c54"/>
+                    <circle cx="80" cy="18" r="6" fill="#7c4a24" stroke="#b89154" stroke-width="1"/>
+                    <rect x="72" y="22" width="16" height="6" rx="2" fill="#c96f3b" stroke="#f3d59c" stroke-width="1"/>
+                    <ellipse cx="80" cy="46" rx="19" ry="18" fill="#c25e2e" stroke="#f3d59c" stroke-width="1.6"/>
+                    <path d="M62 44 Q80 52 98 44" stroke="#f6e4b8" stroke-width="2" fill="none"/>
+                    <path d="M64 50 Q80 57 96 50" stroke="#ffe599" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>
+                    <circle cx="80" cy="39" r="2.2" fill="#ffe599"/>
                   </g>
                 </svg>
               </div>`
