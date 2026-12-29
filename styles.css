@@ -1579,36 +1579,51 @@ body.locked {
   will-change: transform;
 }
 
-/* Royal velvet maroon plaque completely covering 'A N' letters */
-.video-name-plaque {
+/* Two gold-framed portraits completely covering 'A' and 'N' on the maroon doors */
+.video-portraits-overlay {
   position: absolute;
-  top: 28.5%;
+  top: 29%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(210px, 50vw);
-  padding: 10px 16px;
-  text-align: center;
-  border-radius: 6px;
-  background: radial-gradient(circle at center, #5e0810 0%, #44040a 78%, #2e0206 100%);
-  border: 1px solid rgba(232, 196, 122, 0.65);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  width: min(260px, 64vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   z-index: 8;
   pointer-events: none;
-  transition: opacity 0.35s ease;
 }
 
-.video-name-plaque.hide-plaque {
+.vp-side {
+  width: clamp(82px, 22vw, 108px);
+  height: clamp(82px, 22vw, 108px);
+  border-radius: 50%;
+  padding: 3.5px;
+  background: linear-gradient(135deg, #fff1c9, #d4a653, #8b6523);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.vp-side img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.16);
+  display: block;
+}
+
+/* Smooth keyframe parting outward left & right along with the swinging velvet doors */
+.video-portraits-overlay.hide-plaque .vp-left {
+  transform: translateX(-140%) scale(0.92);
   opacity: 0;
 }
 
-.video-name-plaque span {
-  font-family: 'Noto Serif Gujarati', serif;
-  font-size: clamp(1rem, 4.2vw, 1.3rem);
-  font-weight: 700;
-  color: #f6e0b0;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-  white-space: nowrap;
+.video-portraits-overlay.hide-plaque .vp-right {
+  transform: translateX(140%) scale(0.92);
+  opacity: 0;
 }
 
 .video-tap-overlay {
