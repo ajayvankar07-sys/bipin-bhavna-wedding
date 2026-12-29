@@ -20,9 +20,14 @@
     <!-- Real video layer (cropped cleanly to hide phone chrome & template button) -->
     <div id="opening-video-layer" class="opening-video-layer">
       <video id="opening-video" class="opening-video" src="assets/opening_video.mp4" muted playsinline preload="auto"></video>
-      <!-- Royal velvet plaque covering 'A N' completely until doors swing open (~2.85s) -->
-      <div id="video-name-plaque" class="video-name-plaque" aria-hidden="true">
-        <span>બિપીન &amp; ભાવના</span>
+      <!-- Two gold-framed couple portraits completely covering 'A' (left) and 'N' (right) until doors part -->
+      <div id="video-name-plaque" class="video-portraits-overlay" aria-hidden="true">
+        <div class="vp-side vp-left">
+          <img src="assets/groom_portrait.jpg" alt="" />
+        </div>
+        <div class="vp-side vp-right">
+          <img src="assets/bride_portrait.jpg" alt="" />
+        </div>
       </div>
       <button id="ribbon-trigger" class="video-tap-overlay" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
         <span class="ribbon-hint cover-tap-cta">આમંત્રણ ખોલવા ટચ કરો</span>
