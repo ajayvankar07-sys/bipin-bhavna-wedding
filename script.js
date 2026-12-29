@@ -171,12 +171,12 @@
             ]
           },
           {
-            heading: 'રામાભાઈ પાલાભાઈ જેપારનો પરિવાર (૩ દીકરા)',
+            heading: 'રામજીભાઈ પાલાભાઈ જેપારનો પરિવાર (૩ દીકરા)',
             members: [
-              { text: 'રામાભાઈ પાલાભાઈ જેપાર • વાલુબેન રામાભાઈ જેપાર', highlight: true },
-              { text: 'સીજીભાઈ રામાભાઈ જેપાર • વાલુબેન સીજીભાઈ જેપાર' },
-              { text: 'કુમાર ગોપાલભાઈ રામાભાઈ જેપાર' },
-              { text: 'મનોજભાઈ રામાભાઈ જેપાર' }
+              { text: 'રામજીભાઈ પાલાભાઈ જેપાર • વાલુબેન રામજીભાઈ જેપાર' },
+              { text: 'સવજીભાઈ રામજીભાઈ જેપાર • વાલુબેન સવજીભાઈ જેપાર' },
+              { text: 'કુમાર ગોપાલભાઈ રામજીભાઈ જેપાર' },
+              { text: 'મનોજભાઈ રામજીભાઈ જેપાર' }
             ]
           },
           {
@@ -369,10 +369,10 @@
   }
 
   if (openingVideo) {
-    // Smoothly hide 'બિપીન & ભાવના' velvet plaque right as the maroon doors swing open (~2.75s)
+    // Smoothly hide 'બિપીન & ભાવના' velvet plaque right as the maroon doors finish parting (~2.95s)
     openingVideo.addEventListener('timeupdate', () => {
       if (videoNamePlaque) {
-        videoNamePlaque.classList.toggle('hide-plaque', openingVideo.currentTime >= 2.75);
+        videoNamePlaque.classList.toggle('hide-plaque', openingVideo.currentTime >= 2.95);
       }
     });
     openingVideo.addEventListener('ended', showDevotionalReveal);
