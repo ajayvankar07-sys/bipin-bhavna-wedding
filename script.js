@@ -369,10 +369,10 @@
   }
 
   if (openingVideo) {
-    // Smoothly hide 'બિપીન & ભાવના' velvet plaque right as the maroon doors finish parting (~2.95s)
+    // Keep the solid velvet plaque & portraits covering A/N until doors completely exit (~3.45s)
     openingVideo.addEventListener('timeupdate', () => {
       if (videoNamePlaque) {
-        videoNamePlaque.classList.toggle('hide-plaque', openingVideo.currentTime >= 2.95);
+        videoNamePlaque.classList.toggle('hide-plaque', openingVideo.currentTime >= 3.45);
       }
     });
     openingVideo.addEventListener('ended', showDevotionalReveal);
@@ -383,6 +383,11 @@
     tryStartMusic();
     curtainStage.classList.add('unlacing');
     if (ribbonTrigger) ribbonTrigger.classList.add('playing');
+    if (videoNamePlaque) {
+      videoNamePlaque.classList.remove('tracking');
+      void videoNamePlaque.offsetWidth; // restart keyframe cleanly
+      videoNamePlaque.classList.add('tracking');
+    }
 
     if (openingVideo) {
       openingVideo.currentTime = 0;
@@ -401,7 +406,7 @@
     curtainStage.classList.remove('finished', 'opened', 'unlacing');
     if (openingVideoLayer) openingVideoLayer.classList.remove('fade-out');
     if (ribbonTrigger) ribbonTrigger.classList.remove('playing');
-    if (videoNamePlaque) videoNamePlaque.classList.remove('hide-plaque');
+    if (videoNamePlaque) videoNamePlaque.classList.remove('hide-plaque', 'tracking');
     if (openingVideo) {
       openingVideo.pause();
       openingVideo.currentTime = 0;
