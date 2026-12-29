@@ -1579,24 +1579,48 @@ body.locked {
   will-change: transform;
 }
 
-/* Two gold-framed portraits completely covering 'A' and 'N' on the maroon doors */
+/* Solid velvet maroon plaque + two gold-framed portraits tracking the video zoom from 0.0s to 3.45s */
 .video-portraits-overlay {
   position: absolute;
-  top: 29%;
+  top: 24.5%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(260px, 64vw);
+  transform: translate(-50%, -50%) scale(1);
+  width: min(340px, 84vw);
+  min-height: 148px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at center, #5e0912 0%, #44040a 74%, #2a0206 100%);
+  border: 1.5px solid rgba(232, 196, 122, 0.72);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: space-evenly;
+  gap: 18px;
   z-index: 8;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Smoothly track the opening video's forward zoom & slight upward shift of A / N */
+.video-portraits-overlay.tracking {
+  animation: trackMaroonDoors 3.45s linear forwards;
+}
+
+@keyframes trackMaroonDoors {
+  0%   { transform: translate(-50%, -50%) scale(1);    top: 25.5%; }
+  45%  { transform: translate(-50%, -50%) scale(1.06); top: 23.2%; }
+  78%  { transform: translate(-50%, -50%) scale(1.13); top: 21.5%; }
+  100% { transform: translate(-50%, -50%) scale(1.18); top: 20.5%; }
+}
+
+.video-portraits-overlay.hide-plaque {
+  opacity: 0;
   pointer-events: none;
 }
 
 .vp-side {
-  width: clamp(82px, 22vw, 108px);
-  height: clamp(82px, 22vw, 108px);
+  width: clamp(86px, 24vw, 108px);
+  height: clamp(86px, 24vw, 108px);
   border-radius: 50%;
   padding: 3.5px;
   background: linear-gradient(135deg, #fff1c9, #d4a653, #8b6523);
