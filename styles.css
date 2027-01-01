@@ -1555,7 +1555,7 @@ body.locked {
   inset: 0;
   z-index: 6;
   overflow: hidden;
-  background: #2b090c;
+  background: #f4ded8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1572,11 +1572,7 @@ body.locked {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 49%;
-  transform: scale(1.16);
-  transform-origin: center center;
-  filter: contrast(1.06) saturate(1.08) brightness(1.03);
-  will-change: transform;
+  object-position: center center;
 }
 
 /* Solid velvet maroon plaque + two gold-framed portraits tracking the video zoom from 0.0s to 3.45s */
