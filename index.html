@@ -17,48 +17,47 @@
        SCENE 1: REAL CINEMA OPENING VIDEO INTERFACE
        ========================================================= -->
   <div id="curtain-stage" class="curtain-stage" role="dialog" aria-label="વેડિંગ આમંત્રણ ખોલો">
-    <!-- Clean full-screen 3D wax-seal envelope opening video (0.0s–12.6s, zero text/watermark) -->
+    <!-- Clean full-screen 3D wax-seal envelope opening video (0.0s–13.0s, zero text/watermark) -->
     <div id="opening-video-layer" class="opening-video-layer">
       <video id="opening-video" class="opening-video" src="assets/opening_video.mp4" muted playsinline preload="auto"></video>
+
+      <!-- Devotional portraits revealed directly inside the video's blank floral oval card (6.8s–13.0s) -->
+      <div id="ganesha-reveal" class="ganesha-reveal on-video-frame" aria-hidden="true">
+        <!-- Top Prominent (Largest, Center): Ramdev Pir Baba -->
+        <div class="ramdev-hero">
+          <img src="assets/user_ramdev.png" alt="રામદેવપીર બાબા" class="ramdev-top-img" />
+          <p class="ganesha-mantra">શ્રી રામદેવપીર બાબા</p>
+        </div>
+
+        <!-- Bottom Trio: Dr. Bhimrao Ambedkar, Namo Ganesh, Gautam Buddha -->
+        <div class="deity-trio">
+          <figure class="deity-item">
+            <div class="deity-clean-box">
+              <img src="assets/user_ambedkar.png" alt="ડૉ. ભીમરાવ આંબેડકર" />
+            </div>
+            <figcaption>ડૉ. ભીમરાવ<br/>આંબેડકર</figcaption>
+          </figure>
+          <figure class="deity-item">
+            <div class="deity-clean-box">
+              <img src="assets/user_ganesha.png" alt="નમો ગણેશ" />
+            </div>
+            <figcaption>નમો ગણેશ</figcaption>
+          </figure>
+          <figure class="deity-item">
+            <div class="deity-clean-box">
+              <img src="assets/user_buddha.png" alt="ગૌતમ બુદ્ધ" />
+            </div>
+            <figcaption>ગૌતમ બુદ્ધ</figcaption>
+          </figure>
+        </div>
+
+        <p class="ganesha-sub">મંગલ લગ્ન કંકોત્રી &bull; બિપીન &amp; ભાવના</p>
+        <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
+      </div>
+
       <button id="ribbon-trigger" class="video-tap-overlay" type="button" aria-label="આમંત્રણ ખોલવા અહીં ટચ કરો">
         <span class="ribbon-hint cover-tap-cta">આમંત્રણ ખોલવા ટચ કરો</span>
       </button>
-    </div>
-
-    <!-- Devotional reveal behind the video (Scene 2) -->
-    <div id="ganesha-reveal" class="ganesha-reveal" aria-hidden="true">
-      <div class="ganesha-aura"></div>
-
-      <!-- Top Prominent (Largest, Center): Ramdev Pir Baba -->
-      <div class="ramdev-hero">
-        <img src="assets/user_ramdev.png" alt="રામદેવપીર બાબા" class="ramdev-top-img" />
-        <p class="ganesha-mantra">શ્રી રામદેવપીર બાબા</p>
-      </div>
-
-      <!-- Bottom Trio: Dr. Bhimrao Ambedkar, Namo Ganesh, Gautam Buddha -->
-      <div class="deity-trio">
-        <figure class="deity-item">
-          <div class="deity-clean-box">
-            <img src="assets/user_ambedkar.png" alt="ડૉ. ભીમરાવ આંબેડકર" />
-          </div>
-          <figcaption>ડૉ. ભીમરાવ<br/>આંબેડકર</figcaption>
-        </figure>
-        <figure class="deity-item">
-          <div class="deity-clean-box">
-            <img src="assets/user_ganesha.png" alt="નમો ગણેશ" />
-          </div>
-          <figcaption>નમો ગણેશ</figcaption>
-        </figure>
-        <figure class="deity-item">
-          <div class="deity-clean-box">
-            <img src="assets/user_buddha.png" alt="ગૌતમ બુદ્ધ" />
-          </div>
-          <figcaption>ગૌતમ બુદ્ધ</figcaption>
-        </figure>
-      </div>
-
-      <p class="ganesha-sub">મંગલ લગ્ન કંકોત્રી &bull; બિપીન &amp; ભાવના</p>
-      <button id="skip-ganesha-btn" class="skip-btn" type="button">આગળ વધો →</button>
     </div>
   </div>
 
