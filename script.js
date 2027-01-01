@@ -369,13 +369,24 @@
   }
 
   if (openingVideo) {
-    // Keep the solid velvet plaque & portraits covering A/N until doors completely exit (~3.45s)
+    // Transition smoothly at 13.0s (clean floral frame, before any text appears at 14s)
+    let transitioned = false;
     openingVideo.addEventListener('timeupdate', () => {
-      if (videoNamePlaque) {
-        videoNamePlaque.classList.toggle('hide-plaque', openingVideo.currentTime >= 3.45);
+      if (!transitioned && openingVideo.currentTime >= 13.0) {
+        transitioned = true;
+        openingVideo.pause();
+        showDevotionalReveal();
       }
     });
-    openingVideo.addEventListener('ended', showDevotionalReveal);
+    openingVideo.addEventListener('ended', () => {
+      if (!transitioned) {
+        transitioned = true;
+        showDevotionalReveal();
+      }
+    });
+    openingVideo.addEventListener('seeking', () => {
+      if (openingVideo.currentTime < 1) transitioned = false;
+    });
   }
 
   function openCurtain() {
