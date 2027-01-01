@@ -1550,6 +1550,74 @@ body.locked {
 }
 
 /* Real cinema opening video layer (crops phone UI cleanly) */
+/* Devotional portraits rendered directly inside the envelope video's blank floral oval card */
+.ganesha-reveal.on-video-frame {
+  background: transparent !important;
+  z-index: 9;
+  padding: 20px 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ganesha-reveal.on-video-frame.on-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.ganesha-reveal.on-video-frame .ramdev-top-img {
+  opacity: 1;
+  transform: scale(1);
+  width: min(195px, 48vw);
+  max-height: 25vh;
+  margin-top: 0;
+}
+
+.ganesha-reveal.on-video-frame .ganesha-mantra,
+.ganesha-reveal.on-video-frame .ganesha-sub,
+.ganesha-reveal.on-video-frame .deity-trio,
+.ganesha-reveal.on-video-frame .skip-btn {
+  opacity: 1;
+  transform: none;
+}
+
+.ganesha-reveal.on-video-frame .ganesha-mantra {
+  color: #5b3a2e;
+  font-size: clamp(1rem, 3.9vw, 1.28rem);
+  margin-top: 2px;
+  text-shadow: 0 1px 6px rgba(255, 250, 245, 0.9);
+}
+
+.ganesha-reveal.on-video-frame .ganesha-sub {
+  color: #8b5c4d;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+.ganesha-reveal.on-video-frame .deity-trio {
+  width: min(295px, 72vw);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ganesha-reveal.on-video-frame .deity-clean-box {
+  width: clamp(66px, 19vw, 84px);
+  height: clamp(72px, 21vw, 90px);
+}
+
+.ganesha-reveal.on-video-frame .deity-item figcaption {
+  font-size: 0.68rem;
+  color: #5b3a2e;
+}
+
+.ganesha-reveal.on-video-frame .skip-btn {
+  margin-top: 12px;
+  padding: 6px 16px;
+  font-size: 0.78rem;
+}
+
 .opening-video-layer {
   position: absolute;
   inset: 0;
