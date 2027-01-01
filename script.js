@@ -346,7 +346,7 @@
   const curtainStage = document.getElementById('curtain-stage');
   const openingVideoLayer = document.getElementById('opening-video-layer');
   const openingVideo = document.getElementById('opening-video');
-  const videoNamePlaque = document.getElementById('video-name-plaque');
+  const ganeshaReveal = document.getElementById('ganesha-reveal');
   const ribbonTrigger = document.getElementById('ribbon-trigger');
   const skipGaneshaBtn = document.getElementById('skip-ganesha-btn');
   const replayBtn = document.getElementById('replay-btn');
@@ -362,30 +362,37 @@
   }
 
   function showDevotionalReveal() {
-    if (openingVideoLayer) openingVideoLayer.classList.add('fade-out');
-    curtainStage.classList.add('opened');
+    if (ganeshaReveal) ganeshaReveal.classList.add('on-card');
     boostPetals();
-    revealTimer = setTimeout(finishCurtainReveal, 5200);
   }
 
   if (openingVideo) {
-    // Transition smoothly at 13.0s (clean floral frame, before any text appears at 14s)
+    let shownOnCard = false;
     let transitioned = false;
     openingVideo.addEventListener('timeupdate', () => {
+      // Fade the 4 devotional portraits right inside the blank floral oval card at ~6.8s
+      if (!shownOnCard && openingVideo.currentTime >= 6.8) {
+        shownOnCard = true;
+        showDevotionalReveal();
+      }
+      // At 13.0s (before any source text appears at 14s), enter the main card seamlessly
       if (!transitioned && openingVideo.currentTime >= 13.0) {
         transitioned = true;
         openingVideo.pause();
-        showDevotionalReveal();
+        finishCurtainReveal();
       }
     });
     openingVideo.addEventListener('ended', () => {
       if (!transitioned) {
         transitioned = true;
-        showDevotionalReveal();
+        finishCurtainReveal();
       }
     });
     openingVideo.addEventListener('seeking', () => {
-      if (openingVideo.currentTime < 1) transitioned = false;
+      if (openingVideo.currentTime < 1) {
+        shownOnCard = false;
+        transitioned = false;
+      }
     });
   }
 
@@ -394,20 +401,16 @@
     tryStartMusic();
     curtainStage.classList.add('unlacing');
     if (ribbonTrigger) ribbonTrigger.classList.add('playing');
-    if (videoNamePlaque) {
-      videoNamePlaque.classList.remove('tracking');
-      void videoNamePlaque.offsetWidth; // restart keyframe cleanly
-      videoNamePlaque.classList.add('tracking');
-    }
 
     if (openingVideo) {
       openingVideo.currentTime = 0;
       openingVideo.play().catch(() => {
-        // Fallback if browser blocks video playback
         showDevotionalReveal();
+        revealTimer = setTimeout(finishCurtainReveal, 3600);
       });
     } else {
       showDevotionalReveal();
+      revealTimer = setTimeout(finishCurtainReveal, 3600);
     }
   }
 
@@ -417,7 +420,7 @@
     curtainStage.classList.remove('finished', 'opened', 'unlacing');
     if (openingVideoLayer) openingVideoLayer.classList.remove('fade-out');
     if (ribbonTrigger) ribbonTrigger.classList.remove('playing');
-    if (videoNamePlaque) videoNamePlaque.classList.remove('hide-plaque', 'tracking');
+    if (ganeshaReveal) ganeshaReveal.classList.remove('on-card');
     if (openingVideo) {
       openingVideo.pause();
       openingVideo.currentTime = 0;
